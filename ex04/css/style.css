@@ -1,0 +1,63 @@
+
+:root {
+  --xanh-da-troi: #1565C0;  
+  --do: #C62828;            
+}
+
+body {
+  margin: 20px;
+  font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
+}
+
+.bai-viet {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  text-align: center;
+  text-transform: uppercase;      
+  color: var(--xanh-da-troi);
+}
+
+
+h1 span {
+  display: block;         
+  font-size: 0.7em;   
+}
+
+.anh-banner {
+  display: block;
+  width: 100%;         
+  height: 280px;                
+  object-fit: cover;             
+  border-radius: 8px;              
+  margin: 16px 0;
+}
+
+p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+  text-align: justify;
+  display: flow-root;      
+}
+
+p::first-letter {
+  float: left;            
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--do);
+  line-height: 0.85;
+  padding: 0.1rem 0.35rem 0 0;
+}
+
+.thanh-phu {
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  background-color: var(--xanh-da-troi);
+  color: #FFFFFF;
+  text-align: right;     
+  font-size: 14px;
+}

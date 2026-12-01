@@ -1,0 +1,44 @@
+:root {
+  --xanh: #0033CC;    
+  --do: #D40000;    
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
+}
+
+.khung-tho {
+  width: 640px;
+  padding: 24px;
+  text-align: center;             
+  background-color: #FFFDE7;       
+  border: 1px solid #9E9E9E;  
+}
+
+h1 {
+  margin: 0 0 20px;             
+  padding: 6px 0;            
+  font-size: 26px;
+  color: var(--do);               
+  background-color: #FFD9E6;      
+}
+
+p {
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.kho-xanh {
+  color: var(--xanh);            
+}
+
+.kho-do {
+  color: var(--do);           
+}
+
+hr {
+  width: 55%;
+  border: 1px solid var(--xanh);
+}
