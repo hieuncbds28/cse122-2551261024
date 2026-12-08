@@ -1,0 +1,137 @@
+:root {
+  --teal: #0f766e;       
+  --vien: #cbd5e1;        
+  --chu-nhan: #334155;    
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background-color: #E6ECF1;
+  font-family: "Segoe UI", Arial, Tahoma, sans-serif;
+  color: #1e293b;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;                       
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;                     
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+header {
+  padding: 20px 26px;
+  background-color: var(--teal);
+  color: #FFFFFF;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+form {
+  padding: 22px 26px 26px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;        
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.truong {
+  display: flex;
+  flex-direction: column;            
+  gap: 5px;
+}
+
+.dong-day {
+  margin-bottom: 14px;                
+}
+
+label {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--chu-nhan);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;               
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;          
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.dong-dong-y {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.dong-dong-y label {
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.nhom-nut {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;               
+}
+
+.btn-gui {
+  background-color: var(--teal);
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.btn-nhap-lai {
+  background-color: #e2e8f0;
+  color: var(--chu-nhan);
+}
+
+@media (max-width: 600px) {
+  .dong-2-cot {
+    grid-template-columns: 1fr;
+  }
+}
