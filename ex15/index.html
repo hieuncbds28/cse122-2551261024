@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 15 - CSE122: Ứng dụng máy tính bỏ túi, bàn phím lưới CSS Grid 4 cột, hỗ trợ nhập bằng chuột và bàn phím vật lý, có thông báo cho trình đọc màn hình.">
+  <title>Bài 15 — Máy tính bỏ túi | CSE122</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="may-tinh" aria-label="Máy tính bỏ túi">
+
+    <header class="man-hinh">
+      <p class="phep-tinh" id="phep-tinh">&nbsp;</p>
+      <p class="ket-qua" id="ket-qua" role="status" aria-live="polite">0</p>
+    </header>
+
+    <section class="ban-phim" aria-label="Bàn phím máy tính">
+      <button class="nut nut--xoa" type="button" data-key="C">C</button>
+      <button class="nut nut--phep" type="button" data-key="(">(</button>
+      <button class="nut nut--phep" type="button" data-key=")">)</button>
+      <button class="nut nut--phep" type="button" data-key="÷">÷</button>
+
+      <button class="nut nut--so" type="button" data-key="7">7</button>
+      <button class="nut nut--so" type="button" data-key="8">8</button>
+      <button class="nut nut--so" type="button" data-key="9">9</button>
+      <button class="nut nut--phep" type="button" data-key="×">×</button>
+
+      <button class="nut nut--so" type="button" data-key="4">4</button>
+      <button class="nut nut--so" type="button" data-key="5">5</button>
+      <button class="nut nut--so" type="button" data-key="6">6</button>
+      <button class="nut nut--phep" type="button" data-key="-">−</button>
+
+      <button class="nut nut--so" type="button" data-key="1">1</button>
+      <button class="nut nut--so" type="button" data-key="2">2</button>
+      <button class="nut nut--so" type="button" data-key="3">3</button>
+      <button class="nut nut--phep" type="button" data-key="+">+</button>
+
+      <button class="nut nut--so nut--rong" type="button" data-key="0">0</button>
+      <button class="nut nut--so" type="button" data-key=".">.</button>
+      <button class="nut nut--bang" type="button" data-key="=">=</button>
+    </section>
+
+    <p class="thong-bao" id="thong-bao" role="status" aria-live="polite"></p>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
