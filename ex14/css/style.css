@@ -167,3 +167,60 @@ body {
   text-decoration: underline;
 }
 
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .wonders__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .site-header {
+    padding: 22px 16px;
+  }
+
+  .site-header__title {
+    font-size: 24px;
+  }
+
+  .intro,
+  .wonders {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wonders__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(180deg, #122013 0%, #0d160e 100%);
+    color: #e8f5e9;
+  }
+
+  .page,
+  .wonder-card {
+    background-color: #1b2a1c;
+  }
+
+  .intro {
+    color: #a5d6a7;
+  }
+
+  .wonder-card__title {
+    color: #c8e6c9;
+  }
+
+  .wonder-card__meta {
+    color: #9ccc65;
+  }
+}
