@@ -1,0 +1,15 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Phụ thuộc & tệp sinh tự động
+node_modules/
+dist/
+build/
+*.log
