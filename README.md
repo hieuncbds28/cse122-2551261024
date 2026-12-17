@@ -15,12 +15,15 @@ cse122-2551261024/
 │   ├── css/style.css    # Biến màu, lưới 3 cột, responsive, dark mode
 │   ├── js/script.js     # Mảng dữ liệu WONDER_DATA + hàm kết xuất lưới
 │   └── images/          # Ảnh minh họa, tên viết thường, không dấu
-└── ex15/                # Bài 15 — Ứng dụng Máy tính bỏ túi (Calculator)
-    ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
-    ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
-    └── js/script.js     # Bộ tính biểu thức, xử lý chuột và bàn phím vật lý
+├── ex15/                # Bài 15 — Ứng dụng Máy tính bỏ túi (Calculator)
+│   ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
+│   ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
+│   └── js/script.js     # Bộ tính biểu thức, xử lý chuột và bàn phím vật lý
+└── ex16/                # Bài 16 — Ứng dụng Quản lý danh sách việc cần làm
+    ├── index.html       # Tiêu đề, form nhập, <ul> danh sách, dòng đếm việc
+    ├── css/style.css    # Khung 600px, tông tím #6d28d9, trạng thái .done
+    └── js/script.js     # Mảng công việc + thêm/xóa/đánh dấu/cập nhật số đếm
 ```
-
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
 (`.may-tinh`, `.man-hinh`, `.phep-tinh`, `.ket-qua`, ...).
@@ -57,12 +60,27 @@ và `(7 + 3) × 2` cho ra `20`.
 Mỗi lần bấm, vùng `role="status"` sẽ thông báo cho trình đọc màn hình
 ("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ").
 
+## Bài 16 — Quản lý danh sách việc cần làm
+
+Danh sách được giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và mỗi lần thay đổi,
+`js/script.js` dựng lại `<li>` bằng DOM API — không dùng `innerHTML` với chuỗi.
+
+| Thao tác | Cách thực hiện |
+| --- | --- |
+| Thêm việc | Gõ vào ô nhập rồi bấm **Thêm** hoặc phím `Enter` (dùng `<form>`), ô nhập tự xóa trắng |
+| Đánh dấu hoàn thành | Bấm vào dòng công việc hoặc ô kiểm → thêm class `done`, chữ gạch ngang và đổi màu `#9ca3af` |
+| Xóa việc | Bấm nút **Xóa** (`#fee2e2` / `#991c1c`) → phần tử bị loại khỏi mảng và khỏi DOM |
+| Đếm việc còn lại | Dòng `.chan-trang` cập nhật "Còn X việc chưa hoàn thành" sau mỗi thao tác |
+
+Khung ứng dụng `.ung-dung` rộng 600px, nền trắng, bo góc 12px, shadow `0 14px 34px rgba(0,0,0,0.1)`;
+header `.tieu-de` nền `#6d28d9` chữ trắng, padding `18px 24px`.
+
 ## Cách chạy
 
-- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html` hoặc `ex15/index.html` bằng trình duyệt.
+- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html`, `ex15/index.html` hoặc `ex16/index.html` bằng trình duyệt.
 - **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*,
   hoặc chạy `python -m http.server` trong thư mục repo rồi mở
-  `http://localhost:8000/ex15/`.
+  `http://localhost:8000/ex16/`.
 
 ## Sinh viên thực hiện
 
