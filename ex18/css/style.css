@@ -1,0 +1,121 @@
+/* Bài 18 — Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột */
+
+:root {
+  --cam: #e65100;
+  --xanh-la: #2e7d32;
+  --xanh-nen: #f4fbf4;
+  --chu: #222222;
+  --chu-phu: #555555;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: #ffffff;
+  color: var(--chu);
+  font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+  line-height: 1.7;
+}
+
+.bai-viet {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ---------- Tiêu đề 2 dòng ---------- */
+
+.bai-viet__dau h1 {
+  margin: 0 0 18px;
+  color: var(--cam);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bai-viet__dau h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+/* ---------- Bố cục 2 cột: 2fr / 1fr ---------- */
+
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.noi-dung p {
+  margin: 0 0 14px;
+  text-align: justify;
+}
+
+/* Chữ cái đầu tiên của đoạn mở đầu */
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  color: var(--cam);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.85;
+  padding-right: 8px;
+}
+
+.anh-bai {
+  max-width: 100%;
+  border-radius: 8px;
+  color: var(--chu-phu);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ---------- Hộp "Hương vị miền Nam" ---------- */
+
+.huong-vi {
+  margin-top: 26px;
+  padding: 16px 20px;
+  background-color: var(--xanh-nen);
+  border: 2px solid var(--xanh-la);
+  border-radius: 8px;
+}
+
+.huong-vi h2 {
+  margin: 0 0 10px;
+  color: var(--xanh-la);
+  font-size: 18px;
+  font-style: italic;
+}
+
+.am-thuc {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.am-thuc li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 640px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+  }
+
+  .am-thuc {
+    columns: 1;
+  }
+
+  .bai-viet__dau h1 {
+    font-size: 26px;
+  }
+}
