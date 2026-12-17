@@ -1,0 +1,169 @@
+/* Bài 17 — Kiểm tra dữ liệu biểu mẫu bằng JavaScript */
+
+:root {
+  --kem-nen: #fff7ed;
+  --cam-chu: #c2410c;
+  --ok-vien: #16a34a;
+  --loi-vien: #dc2626;
+  --loi-nen: #fef2f2;
+  --vien-thuong: #d1d5db;
+  --chu-chinh: #1f2937;
+  --chu-phu: #6b7280;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: var(--kem-nen);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--chu-chinh);
+}
+
+/* ---------- Khung biểu mẫu ---------- */
+
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  padding: 24px 28px 28px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(194, 65, 12, 0.12);
+}
+
+.the-dk__dau h1 {
+  margin: 0;
+  color: var(--cam-chu);
+  font-size: 22px;
+}
+
+.the-dk__dau p {
+  margin: 4px 0 22px;
+  color: var(--chu-phu);
+  font-size: 13px;
+}
+
+/* ---------- Từng trường ---------- */
+
+.truong {
+  margin-bottom: 14px;
+}
+
+.truong label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.truong input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--vien-thuong);
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--chu-chinh);
+}
+
+.truong input:focus {
+  outline: none;
+  border-color: var(--cam-chu);
+}
+
+/* Ô sai: viền đỏ, nền hồng nhạt */
+.truong input.loi {
+  border-color: var(--loi-vien);
+  background-color: var(--loi-nen);
+}
+
+/* Ô đúng: viền xanh lá, nền trắng */
+.truong input.ok {
+  border-color: var(--ok-vien);
+}
+
+.tb {
+  margin: 6px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+}
+
+.tb.ok {
+  color: var(--ok-vien);
+}
+
+.tb.loi {
+  color: var(--loi-vien);
+}
+
+/* ---------- Nút gửi ---------- */
+
+.nut-dang-ky {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--cam-chu);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.nut-dang-ky:hover {
+  filter: brightness(1.08);
+}
+
+.nut-dang-ky:focus-visible,
+.truong input:focus-visible {
+  outline: 2px solid var(--cam-chu);
+  outline-offset: 2px;
+}
+
+/* ---------- Trạng thái sau khi gửi ---------- */
+
+.trang-thai {
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trang-thai.ok {
+  color: var(--ok-vien);
+}
+
+.trang-thai.loi {
+  color: var(--loi-vien);
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .the-dk {
+    padding: 20px 16px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nut-dang-ky {
+    transition: none;
+  }
+}
