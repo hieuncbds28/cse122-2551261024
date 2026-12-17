@@ -19,10 +19,14 @@ cse122-2551261024/
 │   ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
 │   ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
 │   └── js/script.js     # Bộ tính biểu thức, xử lý chuột và bàn phím vật lý
-└── ex16/                # Bài 16 — Ứng dụng Quản lý danh sách việc cần làm
-    ├── index.html       # Tiêu đề, form nhập, <ul> danh sách, dòng đếm việc
-    ├── css/style.css    # Khung 600px, tông tím #6d28d9, trạng thái .done
-    └── js/script.js     # Mảng công việc + thêm/xóa/đánh dấu/cập nhật số đếm
+├── ex16/                # Bài 16 — Ứng dụng Quản lý danh sách việc cần làm
+│   ├── index.html       # Tiêu đề, form nhập, <ul> danh sách, dòng đếm việc
+│   ├── css/style.css    # Khung 600px, tông tím #6d28d9, trạng thái .done
+│   └── js/script.js     # Mảng công việc + thêm/xóa/đánh dấu/cập nhật số đếm
+└── ex17/                # Bài 17 — Kiểm tra dữ liệu biểu mẫu (Form Validation)
+    ├── index.html       # Form đăng ký 4 trường, mỗi ô kèm dòng thông báo
+    ├── css/style.css    # Trạng thái .ok / .loi, nền kem #fff7ed, nút #c2410c
+    └── js/script.js     # Bảng quy tắc kiểm tra, validate lúc gõ và lúc gửi
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -75,9 +79,28 @@ Danh sách được giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và
 Khung ứng dụng `.ung-dung` rộng 600px, nền trắng, bo góc 12px, shadow `0 14px 34px rgba(0,0,0,0.1)`;
 header `.tieu-de` nền `#6d28d9` chữ trắng, padding `18px 24px`.
 
+## Bài 17 — Kiểm tra dữ liệu biểu mẫu
+
+Form `Đăng ký tài khoản` gồm 4 trường và `js/script.js` dựng bảng quy tắc `quyTac`,
+mỗi quy tắc trả về `null` khi hợp lệ hoặc chuỗi mô tả lỗi khi sai. Form đặt
+`novalidate` để trình duyệt không tự báo lỗi, toàn bộ phản hồi do JavaScript điều khiển.
+
+| Trường | Quy tắc |
+| --- | --- |
+| Họ và tên | Không trống, tối thiểu 2 ký tự |
+| Email | Có `@` và phần tên miền hợp lệ theo biểu thức chính quy |
+| Mật khẩu | Tối thiểu 6 ký tự |
+| Xác nhận mật khẩu | Không trống, khớp chính xác với ô Mật khẩu |
+
+Ô hợp lệ nhận class `ok` (viền `#16a34a`), ô sai nhận class `loi` (viền `#dc2626`,
+nền `#fef2f2`); dòng `.tb` bên dưới hiển thị `✓ Hợp lệ` hoặc `✗ <mô tả lỗi>`.
+Việc kiểm tra chạy cả khi người dùng gõ (`input`) và khi bấm **Đăng ký**, đồng thời
+cập nhật `aria-invalid` và tự chuyển tiêu điểm về ô sai đầu tiên.
+
 ## Cách chạy
 
-- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html`, `ex15/index.html` hoặc `ex16/index.html` bằng trình duyệt.
+- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html`, `ex15/index.html`,
+  `ex16/index.html` hoặc `ex17/index.html` bằng trình duyệt.
 - **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*,
   hoặc chạy `python -m http.server` trong thư mục repo rồi mở
   `http://localhost:8000/ex16/`.
