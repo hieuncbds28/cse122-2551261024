@@ -10,6 +10,11 @@ trong giáo trình. Mỗi thư mục bài có cùng bộ ba tệp `index.html`, 
 ```text
 cse122-2551261024/
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó
+├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
+│   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
+│   ├── css/style.css    # Nền đen #000000, animation nhấp nháy, thẻ lời chào
+│   ├── js/script.js     # Math.floor(n / 10), n % 10 và setInterval 1000 ms
+│   └── images/          # Đề bài không cung cấp 00.gif - 09.gif, haichan.gif
 ├── ex14/                # Bài 14 — Trang chuyên đề "6 Kỳ quan Thiên nhiên Việt Nam"
 │   ├── index.html       # Trang chính, nạp CSS bằng <link rel="stylesheet">
 │   ├── css/style.css    # Biến màu, lưới 3 cột, responsive, dark mode
@@ -39,6 +44,25 @@ cse122-2551261024/
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
 (`.may-tinh`, `.man-hinh`, `.phep-tinh`, `.ket-qua`, ...).
+
+## Bài 13 — Đồng hồ số điện tử
+
+Khung `.dong-ho` nền `#000000`, bo góc 12px, chứa 8 thẻ `<img>`: 6 ảnh chữ số
+`images/00.gif` … `images/09.gif` cho giờ – phút – giây và 2 ảnh `images/haichan.gif`
+làm dấu hai chấm nhấp nháy (`@keyframes nhap-nhay`, chu kỳ 1s).
+
+Mỗi giây, `setInterval(capNhatDongHo, 1000)` gọi lại hàm đọc `new Date()` rồi tách
+từng cặp chữ số:
+
+```js
+hangChuc   = Math.floor(giaTri / 10);  // 22 -> 2
+hangDonVi  = giaTri % 10;              // 22 -> 2
+```
+
+Kèm theo đó, khối `.loi-chao` đổi câu chào theo giờ hệ thống: trước 12h là
+"Chào buổi sáng", 12–14h "Chào buổi trưa", 14–18h "Chào buổi chiều", còn lại
+"Chào buổi tối". Vùng `role="timer"` cũng cập nhật `aria-label` dạng `22:48:51`
+để trình đọc màn hình nắm được giờ.
 
 ## Bài 14 — 6 Kỳ quan Thiên nhiên Việt Nam
 
