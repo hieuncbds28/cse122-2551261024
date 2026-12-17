@@ -1,0 +1,90 @@
+/* Bài 19 — Trang địa danh "Mũi Né – Huyền bí và quyến rũ" */
+
+:root {
+  --vang-dong: #c9a227;
+  --vang-vien: #b78800;
+  --do-dia-danh: #c62828;
+  --chu: #222222;
+  --chu-phu: #555555;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: #ffffff;
+  color: var(--chu);
+  font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+  line-height: 1.7;
+}
+
+/* ---------- Bố cục 2 cột: 300px / 1fr ---------- */
+
+.trang {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cot-trai {
+  margin: 0;
+}
+
+.anh-dia-danh {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  color: var(--chu-phu);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ---------- Cột phải ---------- */
+
+.tieu-de {
+  margin: 0 0 14px;
+  color: var(--vang-dong);
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.noi-dung {
+  padding: 16px 18px;
+  background-color: #fffdf7;
+  border: 2px dashed var(--vang-vien);
+  border-radius: 8px;
+}
+
+.noi-dung p {
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.noi-dung p:last-child {
+  margin-bottom: 0;
+}
+
+.dia-danh {
+  color: var(--do-dia-danh);
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 640px) {
+  .trang {
+    grid-template-columns: 1fr;
+  }
+
+  .tieu-de {
+    font-size: 24px;
+  }
+}
