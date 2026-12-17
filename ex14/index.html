@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 14 - CSE122: Trang chuyên đề giới thiệu 6 kỳ quan thiên nhiên Việt Nam, kết xuất bằng JavaScript từ mảng dữ liệu và lưới CSS Grid 3 cột.">
+  <title>Bài 14 — 6 Kỳ quan Thiên nhiên Việt Nam | CSE122</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header" id="top">
+      <p class="site-header__kicker">Chương 2 · Lập trình Tương tác với JavaScript</p>
+      <h1 class="site-header__title">6 Kỳ quan Thiên nhiên Việt Nam</h1>
+    </header>
+
+    <main>
+      <p class="intro">
+        Việt Nam sở hữu nhiều kỳ quan thiên nhiên được thế giới công nhận — từ vịnh biển,
+        hang động đến những dòng sông và đỉnh núi cao nhất Đông Dương.
+      </p>
+
+      <section class="wonders" aria-labelledby="wonders-heading">
+        <h2 id="wonders-heading" class="visually-hidden">Danh sách sáu kỳ quan</h2>
+
+        <!-- Nội dung được kết xuất từ mảng dữ liệu trong js/script.js -->
+        <div class="wonders__grid" id="wonder-grid"></div>
+
+        <noscript>
+          <div class="wonders__fallback">
+            <p>Trang cần JavaScript để kết xuất lưới kỳ quan. Danh sách gồm:</p>
+            <ol>
+              <li>Vịnh Hạ Long — Quảng Ninh</li>
+              <li>Hang Sơn Đoòng — Quảng Bình</li>
+              <li>Thác Bản Giốc — Cao Bằng</li>
+              <li>Fansipan — Lào Cai</li>
+              <li>Đồng bằng sông Cửu Long — miền Nam</li>
+              <li>Động Phong Nha — Quảng Bình</li>
+            </ol>
+          </div>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bài 14 · CSE122 · MSSV 2551261024</p>
+      <p><a class="site-footer__link" href="#top">Về đầu trang</a></p>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
