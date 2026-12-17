@@ -1,0 +1,97 @@
+/* Bài 13 — Đồng hồ số điện tử thời gian thực */
+
+:root {
+  --den: #000000;
+  --trang: #ffffff;
+  --nen-trang: #f0f0f0;
+  --do-loi-chao: #c62828;
+  --khe-chu-so: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: var(--nen-trang);
+  font-family: "Times New Roman", "Noto Serif", Georgia, serif;
+  color: #222222;
+}
+
+.trang {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ---------- Khung đồng hồ nền đen ---------- */
+
+.dong-ho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--khe-chu-so);
+  padding: 34px 20px;
+  background-color: var(--den);
+  border-radius: 12px;
+}
+
+.chu-so {
+  max-width: 100%;
+}
+
+/* Dấu hai chấm nhấp nháy theo giây */
+.hai-chan {
+  animation: nhap-nhay 1s steps(1, end) infinite;
+}
+
+@keyframes nhap-nhay {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Lời chào theo giờ ---------- */
+
+.card-loi-chao {
+  margin-top: 22px;
+  padding: 44px 20px;
+  background-color: var(--trang);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.loi-chao {
+  margin: 0;
+  color: var(--do-loi-chao);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 480px) {
+  .dong-ho {
+    padding: 24px 12px;
+  }
+
+  .loi-chao {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hai-chan {
+    animation: none;
+  }
+}
