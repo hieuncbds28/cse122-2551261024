@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 17 - CSE122: Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Client-side Validation) cho form đăng ký tài khoản, phản hồi trực quan bằng viền xanh/đỏ và thông báo lỗi dưới từng ô nhập.">
+  <title>Bài 17 — Kiểm tra dữ liệu biểu mẫu | CSE122</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <form class="the-dk" id="the-dk" novalidate>
+
+    <header class="the-dk__dau">
+      <h1>Đăng ký tài khoản</h1>
+      <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+    </header>
+
+    <div class="truong">
+      <label for="ho-ten">Họ và tên</label>
+      <input type="text" id="ho-ten" name="ho-ten" autocomplete="name" aria-describedby="tb-ho-ten">
+      <p class="tb" id="tb-ho-ten" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="truong">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" aria-describedby="tb-email">
+      <p class="tb" id="tb-email" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="truong">
+      <label for="mat-khau">Mật khẩu</label>
+      <input type="password" id="mat-khau" name="mat-khau" autocomplete="new-password" aria-describedby="tb-mat-khau">
+      <p class="tb" id="tb-mat-khau" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="truong">
+      <label for="xac-nhan">Xác nhận mật khẩu</label>
+      <input type="password" id="xac-nhan" name="xac-nhan" autocomplete="new-password" aria-describedby="tb-xac-nhan">
+      <p class="tb" id="tb-xac-nhan" role="status" aria-live="polite"></p>
+    </div>
+
+    <button type="submit" class="nut-dang-ky">Đăng ký</button>
+
+    <p class="trang-thai" id="trang-thai" role="status" aria-live="polite"></p>
+
+  </form>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
