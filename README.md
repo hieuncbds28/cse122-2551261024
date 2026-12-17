@@ -30,9 +30,10 @@ Giao diện được kết xuất từ mảng dữ liệu `WONDER_DATA` trong `j
 5. Đồng bằng sông Cửu Long — Miền Nam
 6. Động Phong Nha — Quảng Bình
 
-Yêu cầu thể hiện: header nền xanh lá `#2E7D32` chữ vàng `#FFE8B8`, đoạn dẫn nhập in nghiêng
-màu `#1B5E20` có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng, ảnh cao 150px dùng
-`object-fit: cover`, thẻ có viền `3px solid #2E7D32`.
+Yêu cầu thể hiện: header nền xanh lá `#2E7D32` chữ vàng `#FFE8B8` căn giữa, đoạn dẫn nhập in
+nghiêng màu `#1B5E20` có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng (khe 18px), thẻ viền
+`1px solid #e6e6e6` bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân
+`3px solid #2E7D32`.
 
 ## Cách chạy
 
