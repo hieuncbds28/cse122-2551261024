@@ -23,10 +23,18 @@ cse122-2551261024/
 │   ├── index.html       # Tiêu đề, form nhập, <ul> danh sách, dòng đếm việc
 │   ├── css/style.css    # Khung 600px, tông tím #6d28d9, trạng thái .done
 │   └── js/script.js     # Mảng công việc + thêm/xóa/đánh dấu/cập nhật số đếm
-└── ex17/                # Bài 17 — Kiểm tra dữ liệu biểu mẫu (Form Validation)
-    ├── index.html       # Form đăng ký 4 trường, mỗi ô kèm dòng thông báo
-    ├── css/style.css    # Trạng thái .ok / .loi, nền kem #fff7ed, nút #c2410c
-    └── js/script.js     # Bảng quy tắc kiểm tra, validate lúc gõ và lúc gửi
+├── ex17/                # Bài 17 — Kiểm tra dữ liệu biểu mẫu (Form Validation)
+│   ├── index.html       # Form đăng ký 4 trường, mỗi ô kèm dòng thông báo
+│   ├── css/style.css    # Trạng thái .ok / .loi, nền kem #fff7ed, nút #c2410c
+│   └── js/script.js     # Bảng quy tắc kiểm tra, validate lúc gõ và lúc gửi
+├── ex18/                # Bài 18 — Bài viết "Bông điên điển" 2 cột
+│   ├── index.html       # Tiêu đề 2 dòng, 2 đoạn văn, aside "Hương vị miền Nam"
+│   ├── css/style.css    # Lưới 2fr/1fr, drop cap, danh sách columns: 2
+│   └── images/          # Đề bài không cung cấp tệp ảnh
+└── ex19/                # Bài 19 — Trang địa danh "Mũi Né"
+    ├── index.html       # Cột trái 300px là ảnh, cột phải là tiêu đề + nội dung
+    ├── css/style.css    # Lưới 300px/1fr, tiêu đề #c9a227 có text-shadow
+    └── images/          # Đề bài không cung cấp tệp ảnh
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -97,10 +105,29 @@ nền `#fef2f2`); dòng `.tb` bên dưới hiển thị `✓ Hợp lệ` hoặc 
 Việc kiểm tra chạy cả khi người dùng gõ (`input`) và khi bấm **Đăng ký**, đồng thời
 cập nhật `aria-invalid` và tự chuyển tiêu điểm về ô sai đầu tiên.
 
+## Bài 18 — Bài viết "Bông điên điển"
+
+Bố cục bài viết dùng `display: grid` với `grid-template-columns: 2fr 1fr` (khe 24px):
+cột trái là hai đoạn văn, cột phải là ảnh `images/dien-dien.jpg` bo góc 8px.
+Chữ cái đầu của đoạn mở đầu được thả lớn bằng `p:first-of-type::first-letter`
+(không dùng `float` cho cả các đoạn sau). Hộp `<aside>` "Hương vị miền Nam" viền
+`2px solid #2E7D32`, nền `#f4fbf4`, tiêu đề in nghiêng, danh sách 7 món ăn chia
+2 cột bằng `columns: 2`. Tiêu đề `<h1>` màu `#E65100` cỡ 30px, dòng phụ nằm trong
+`<span>` với `font-size: 0.6em`, `font-weight: 400`.
+
+## Bài 19 — Trang địa danh "Mũi Né"
+
+Khung `.trang` là lưới `300px 1fr`. Cột trái chứa ảnh đồi cát (bo góc 8px kèm
+`box-shadow`), cột phải có tiêu đề màu vàng đồng `#C9A227` cỡ 28px với `text-shadow`
+và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các địa danh
+"Phan Thiết", "Mũi Né" được làm nổi bật bằng `<strong>` màu `#C62828`.
+
+> Ghi chú: đề bài không kèm tệp ảnh nên trình duyệt hiển thị dòng chữ `alt`
+> ("Bông điên điển", "Đồi cát Mũi Né") — đúng như ảnh mẫu trong đề.
+
 ## Cách chạy
 
-- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html`, `ex15/index.html`,
-  `ex16/index.html` hoặc `ex17/index.html` bằng trình duyệt.
+- **Cách 1 (nhanh nhất):** mở trực tiếp `ex<n>/index.html` bằng trình duyệt.
 - **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*,
   hoặc chạy `python -m http.server` trong thư mục repo rồi mở
   `http://localhost:8000/ex16/`.
