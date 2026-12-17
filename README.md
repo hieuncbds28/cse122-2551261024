@@ -2,54 +2,67 @@
 
 Repository lưu các bài tập thực hành của môn **CSE122 — Lập trình ứng dụng Web**,
 mỗi bài nằm trong một thư mục riêng đánh số `ex01`, `ex02`, ... theo thứ tự bài tập
-trong giáo trình.
+trong giáo trình. Mỗi thư mục bài có cùng bộ ba tệp `index.html`, `css/style.css`,
+`js/script.js`.
 
 ## Cấu trúc thư mục
 
 ```text
 cse122-2551261024/
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó
-└── ex14/                # Bài 14 — Trang chuyên đề "6 Kỳ quan Thiên nhiên Việt Nam"
-    ├── index.html       # Trang chính, khai báo <link> tới css/style.css
-    ├── css/style.css    # Toàn bộ CSS (biến màu, lưới, responsive, dark mode)
-    ├── js/script.js     # Mảng dữ liệu + hàm kết xuất lưới kỳ quan
-    └── images/          # Ảnh minh họa, tên viết thường, không dấu
+├── ex14/                # Bài 14 — Trang chuyên đề "6 Kỳ quan Thiên nhiên Việt Nam"
+│   ├── index.html       # Trang chính, nạp CSS bằng <link rel="stylesheet">
+│   ├── css/style.css    # Biến màu, lưới 3 cột, responsive, dark mode
+│   ├── js/script.js     # Mảng dữ liệu WONDER_DATA + hàm kết xuất lưới
+│   └── images/          # Ảnh minh họa, tên viết thường, không dấu
+└── ex15/                # Bài 15 — Ứng dụng Máy tính bỏ túi (Calculator)
+    ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
+    ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
+    └── js/script.js     # Bộ tính biểu thức, xử lý chuột và bàn phím vật lý
 ```
 
-Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**,
-không dùng tiếng Việt không dấu.
+Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
+Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
+(`.may-tinh`, `.man-hinh`, `.phep-tinh`, `.ket-qua`, ...).
 
 ## Bài 14 — 6 Kỳ quan Thiên nhiên Việt Nam
 
 Giao diện được kết xuất từ mảng dữ liệu `WONDER_DATA` trong `js/script.js`:
+Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long,
+Động Phong Nha.
 
-1. Vịnh Hạ Long — Quảng Ninh
-2. Hang Sơn Đoòng — Quảng Bình
-3. Thác Bản Giốc — Cao Bằng
-4. Fansipan — Lào Cai
-5. Đồng bằng sông Cửu Long — Miền Nam
-6. Động Phong Nha — Quảng Bình
+Header nền `#2E7D32` chữ vàng `#FFE8B8` căn giữa, đoạn dẫn nhập in nghiêng `#1B5E20`
+có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng (khe 18px), thẻ viền `1px solid #e6e6e6`
+bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân `3px solid #2E7D32`.
 
-Yêu cầu thể hiện: header nền xanh lá `#2E7D32` chữ vàng `#FFE8B8` căn giữa, đoạn dẫn nhập in
-nghiêng màu `#1B5E20` có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng (khe 18px), thẻ viền
-`1px solid #e6e6e6` bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân
-`3px solid #2E7D32`.
+## Bài 15 — Máy tính bỏ túi
+
+Bàn phím là lưới CSS Grid `repeat(4, 1fr)` gồm 19 nút, nút `0` chiếm 2 cột
+(`grid-column: span 2`). Màn hình `.man-hinh` nền `#022c22`, chữ `#4de880`, phông
+monospace, căn phải, gồm hai dòng: `.phep-tinh` (biểu thức đang nhập) và `.ket-qua`
+(kết quả, cỡ chữ 34px).
+
+`js/script.js` tự viết bộ tính biểu thức theo quy tắc ưu tiên
+(nhân/chia trước, cộng/trừ sau) thay vì dùng `eval`, nên `12 + 8 × 3` cho ra `36`
+và `(7 + 3) × 2` cho ra `20`.
+
+| Cách nhập | Phím |
+| --- | --- |
+| Chuột | Bấm trực tiếp vào nút trên lưới |
+| Số và phép tính | `0-9`, `.`, `+`, `-`, `*`, `/`, `%`, `(`, `)` |
+| Tính kết quả | `Enter` hoặc `=` |
+| Xóa tất cả | `Esc` hoặc `Delete` |
+| Xóa một ký tự | `Backspace` |
+
+Mỗi lần bấm, vùng `role="status"` sẽ thông báo cho trình đọc màn hình
+("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ").
 
 ## Cách chạy
 
-- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html` bằng trình duyệt.
+- **Cách 1 (nhanh nhất):** mở trực tiếp `ex14/index.html` hoặc `ex15/index.html` bằng trình duyệt.
 - **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*,
   hoặc chạy `python -m http.server` trong thư mục repo rồi mở
-  `http://localhost:8000/ex14/`.
-
-## Kiểm tra nhanh
-
-| Thành phần | Đường dẫn |
-| --- | --- |
-| HTML | `ex14/index.html` |
-| CSS | `ex14/css/style.css` |
-| JavaScript | `ex14/js/script.js` |
-| Ảnh | `ex14/images/` |
+  `http://localhost:8000/ex15/`.
 
 ## Sinh viên thực hiện
 
