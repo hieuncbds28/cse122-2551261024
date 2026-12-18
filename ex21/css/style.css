@@ -68,7 +68,7 @@ body {
   padding: 10px 16px;
   background-color: var(--do-banner);
   background-image: linear-gradient(135deg, rgba(198, 40, 40, 0.9) 0%, rgba(142, 0, 0, 0.9) 100%),
-    url("../images/nen-banner.jpg");
+    url("../images/nen_banner.jpg");
   background-size: cover;
   background-position: center bottom;
   border-radius: 6px;
