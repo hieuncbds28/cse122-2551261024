@@ -119,3 +119,29 @@ body {
     font-size: 26px;
   }
 }
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #141414;
+    color: #e5e5e5;
+  }
+
+  .bai-viet__dau h1 {
+    color: #fb923c;
+  }
+
+  .cot-bai p:first-of-type::first-letter {
+    color: #fb923c;
+  }
+
+  .huong-vi {
+    background-color: #16261a;
+    border-color: #66bb6a;
+  }
+
+  .huong-vi h2 {
+    color: #81c784;
+  }
+}
