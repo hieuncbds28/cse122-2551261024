@@ -17,7 +17,7 @@ cse122-2551261024/
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
 │   ├── css/style.css    # Nền đen #000000, animation nhấp nháy, thẻ lời chào
 │   ├── js/script.js     # Math.floor(n / 10), n % 10 và setInterval 1000 ms
-│   └── images/          # Đề bài không cung cấp 00.gif - 09.gif, haichan.gif
+│   └── images/          # 00.gif - 09.gif, haichan.gif — chữ số LED tự sinh
 ├── ex14/                # Bài 14 — Trang chuyên đề "6 Kỳ quan Thiên nhiên Việt Nam"
 │   ├── index.html       # Trang chính, nạp CSS bằng <link rel="stylesheet">
 │   ├── css/style.css    # Biến màu, lưới 3 cột, responsive, dark mode
@@ -46,11 +46,11 @@ cse122-2551261024/
 ├── ex20/                # Bài 20 — Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter
 │   ├── index.html       # 13 radio ẩn + nhãn nút bấm, khung ảnh và <filter id="sao">
 │   ├── css/style.css    # filter/transform cho 13 hiệu ứng, background-clip: text
-│   └── images/          # Đề bài không cung cấp hoahong.gif
+│   └── images/          # hoahong.gif — dùng lại Rose.gif của bài 05, đổi tên theo đề
 ├── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
 │   ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
 │   ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
-│   └── images/          # Đề bài không cung cấp logo.gif, nen-banner.jpg, qcao-*.gif
+│   └── images/          # logo.gif, qcao-*.gif tự sinh; nen-banner.jpg lấy lại ảnh bài 04
 ├── ex22/                # Bài 22 — Chuyển đổi giao diện Sáng / Tối (CSS Variables & JS)
 │   ├── index.html       # .thanh-dau chứa tiêu đề và .cong-tat 64x32, ba thẻ .the
 │   ├── css/style.css    # Bảng màu :root / body.toi, transition 0.35s
@@ -58,7 +58,7 @@ cse122-2551261024/
 ├── ex23/                # Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
 │   ├── index.html       # Lưới .luoi-anh 6 figure .anh, mỗi ảnh có .lop-phu
 │   ├── css/style.css    # overflow: hidden, scale(1.12) khi hover, gradient overlay
-│   └── images/          # Đề bài không cung cấp 1-vinh-ha-long.jpg - 6-phong-nha.jpg
+│   └── images/          # 6 ảnh kỳ quan dùng lại đúng tên tệp của bài 11
 └── ex24/                # Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
     ├── index.html       # Ba thẻ .goi, gói giữa mang thêm class .hot
     └── css/style.css    # repeat(3, 1fr), translateY(-10px), nút thẳng hàng đáy
@@ -222,8 +222,9 @@ trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao-1.gif`, `qcao-2.gif`.
 `@media (max-width: 768px)` đổi sơ đồ về `"banner" "menu" "main" "qc"` một cột.
 
 > Tên tệp ảnh được viết lại theo quy tắc đặt tên của đề (`Logo.gif` → `logo.gif`,
-> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). Đề không kèm tệp ảnh
-> nên trình duyệt hiển thị dòng `alt` — đúng như ảnh mẫu.
+> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). `nen-banner.jpg` dùng lại
+> ảnh nền `da-nang.jpg` của bài 04; `logo.gif` và hai ảnh quảng cáo được tạo mới vì chưa bài nào
+> có trước đó.
 
 ## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 
@@ -262,6 +263,9 @@ trắng 26px trượt `translateX(32px)`. `js/script.js` có `toggleTheme()` th�
 `overflow: hidden` trên khung giữ phần ảnh phóng to nằm gọn trong bo góc 12px; `.lop-phu`
 chuyển sắc từ trong suốt xuống đen làm nổi tên địa danh màu trắng. Lưới rút về 2 cột ở
 `≤ 900px` và 1 cột ở `≤ 600px`.
+
+Sáu ảnh trong lưới chính là bộ ảnh kỳ quan đã nộp ở bài 11 nên giữ nguyên tên tệp
+(`1-vinh-ha-long.jpg` … `6-phong-nha.jpg`), đề bài 23 không liệt kê lại từng tệp.
 
 ## Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
 
@@ -317,9 +321,24 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 | Bài 23 — Thư viện ảnh Hover | ![Giao diện bài 23](screenshots/ex23.png) |
 | Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
 
-Bài 13, 18, 19, 20, 21, 23 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
-tệp ảnh, và trang vẫn tham chiếu đúng tên tệp mà đề quy định (`images/1-vinh-ha-long.jpg`, …) để
-chỉ cần thả ảnh vào thư mục `images/` là giao diện hiện đủ.
+Bài 18 và 19 vẫn hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: ảnh mẫu trong đề hai bài này
+cũng chỉ hiện dòng chữ, đề không yêu cầu tệp ảnh. Các bài còn lại đều có ảnh thật trong thư mục
+`images/`.
+
+## Quy ước dùng lại tệp ảnh giữa các bài
+
+Nhiều bài dùng chung một bộ ảnh nhưng đề chỉ liệt kê tên tệp ở bài xuất hiện lần đầu. Khi đó bài
+sau giữ nguyên tên và tệp ảnh của bài trước:
+
+| Bài | Ảnh | Lấy lại từ |
+| --- | --- | --- |
+| Bài 11 → Bài 14 → Bài 23 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
+| Bài 5 → Bài 20 | Hoa hồng | `ex05/images/Rose.gif` → `ex20/images/hoahong.gif` |
+| Bài 4 → Bài 21 | Ảnh nền banner | `ex04/images/da-nang.jpg` → `ex21/images/nen-banner.jpg` |
+
+Hai loại ảnh chưa từng xuất hiện trong các bài trước thì tự tạo và giữ đúng tên đề yêu cầu:
+chữ số LED `00.gif` - `09.gif`, `haichan.gif` (bài 13) và `logo.gif`, `qcao-1.gif`, `qcao-2.gif`
+(bài 21).
 
 ## Cách chạy
 
