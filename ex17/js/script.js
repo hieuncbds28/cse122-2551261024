@@ -51,7 +51,7 @@ const quyTac = [
   }
 ];
 
-function kiemTra(truong) {
+const kiemTra = (truong) => {
   const loi = truong.kiemTra(truong.o.value);
   const anTrangThai = truong.o.value === "" && !daGui;
 
@@ -71,11 +71,10 @@ function kiemTra(truong) {
   }
 
   return loi === null;
-}
+};
 
-function kiemTraToanForm() {
-  return quyTac.reduce((hopLe, truong) => kiemTra(truong) && hopLe, true);
-}
+const kiemTraToanForm = () =>
+  quyTac.reduce((hopLe, truong) => kiemTra(truong) && hopLe, true);
 
 quyTac.forEach((truong) => {
   truong.o.addEventListener("input", () => {
