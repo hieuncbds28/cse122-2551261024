@@ -4,7 +4,7 @@ const WONDER_DATA = [
   {
     id: 1,
     name: "Vịnh Hạ Long",
-    image: "images/vinh-ha-long.jpg",
+    image: "images/1-vinh-ha-long.jpg",
     width: 340,
     height: 182,
     description: "Gần 2.000 đảo đá vôi, Di sản thiên nhiên thế giới, thuộc Quảng Ninh."
@@ -12,7 +12,7 @@ const WONDER_DATA = [
   {
     id: 2,
     name: "Hang Sơn Đoòng",
-    image: "images/son-doong.jpg",
+    image: "images/2-son-doong.jpg",
     width: 340,
     height: 182,
     description: "Hang động tự nhiên lớn nhất thế giới, thuộc Quảng Bình."
@@ -20,7 +20,7 @@ const WONDER_DATA = [
   {
     id: 3,
     name: "Thác Bản Giốc",
-    image: "images/ban-gioc.jpg",
+    image: "images/3-thac-ban-gioc.jpg",
     width: 340,
     height: 182,
     description: "Thác nước đẹp nhất Việt Nam, nằm ở Cao Bằng."
@@ -28,7 +28,7 @@ const WONDER_DATA = [
   {
     id: 4,
     name: "Fansipan",
-    image: "images/fansipan.jpg",
+    image: "images/4-fansipan.jpg",
     width: 340,
     height: 182,
     description: "“Mái nhà Đông Dương”, cao 3.147 m, thuộc Lào Cai."
@@ -36,7 +36,7 @@ const WONDER_DATA = [
   {
     id: 5,
     name: "Đồng bằng sông Cửu Long",
-    image: "images/mekong-delta.jpg",
+    image: "images/5-mekong.jpg",
     width: 340,
     height: 182,
     description: "Vựa lúa, miệt vườn sông nước trù phú miền Nam."
@@ -44,7 +44,7 @@ const WONDER_DATA = [
   {
     id: 6,
     name: "Động Phong Nha",
-    image: "images/phong-nha.jpg",
+    image: "images/6-phong-nha.jpg",
     width: 340,
     height: 182,
     description: "Hệ thống hang động kỳ vĩ, Di sản thiên nhiên thế giới."
