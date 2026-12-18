@@ -13,31 +13,27 @@ const oAnh = {
 };
 
 // Giá trị 0..9 tương ứng tệp images/00.gif ... images/09.gif
-function duongDanAnh(chuSo) {
-  return `images/0${chuSo}.gif`;
-}
+const duongDanAnh = (chuSo) => `images/0${chuSo}.gif`;
 
-function hangChuc(giaTri) {
-  return Math.floor(giaTri / 10);
-}
+const hangChuc = (giaTri) => Math.floor(giaTri / 10);
 
-function hangDonVi(giaTri) {
-  return giaTri % 10;
-}
+const hangDonVi = (giaTri) => giaTri % 10;
 
-function hienThiCap(so, anhChuc, anhDonVi) {
+const hienThiCap = (so, anhChuc, anhDonVi) => {
   anhChuc.src = duongDanAnh(hangChuc(so));
   anhDonVi.src = duongDanAnh(hangDonVi(so));
-}
+};
 
-function loiChao(gio) {
+const loiChao = (gio) => {
   if (gio < 12) return "Chào buổi sáng";
   if (gio < 14) return "Chào buổi trưa";
   if (gio < 18) return "Chào buổi chiều";
   return "Chào buổi tối";
-}
+};
 
-function capNhatDongHo() {
+const haiSo = (so) => String(so).padStart(2, "0");
+
+const capNhatDongHo = () => {
   const bayGio = new Date();
   const gio = bayGio.getHours();
   const phut = bayGio.getMinutes();
@@ -47,10 +43,9 @@ function capNhatDongHo() {
   hienThiCap(phut, oAnh.pChuc, oAnh.pDonVi);
   hienThiCap(giay, oAnh.sChuc, oAnh.sDonVi);
 
-  const haiSo = (so) => String(so).padStart(2, "0");
   khungDongHo.setAttribute("aria-label", `Đồng hồ số ${haiSo(gio)}:${haiSo(phut)}:${haiSo(giay)}`);
   loiChaoEl.textContent = loiChao(gio);
-}
+};
 
 capNhatDongHo();
-setInterval(capNhatDongHo, 1000);
+setInterval(() => capNhatDongHo(), 1000);
