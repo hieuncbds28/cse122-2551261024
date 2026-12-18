@@ -1,0 +1,225 @@
+/* Bài 24 — Bảng giá 3 gói, gói Pro ở giữa được làm nổi bật */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --nen: #f5f6fb;
+  --the: #ffffff;
+  --chu: #0f172a;
+  --phu: #64748b;
+  --vien: #e2e8f0;
+  --tim: #4f46e5;
+  --tim-nhat: #eef2ff;
+  --bong-hot: rgba(79, 70, 229, 0.22);
+  --ban-kinh: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 44px 20px 64px;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.trang {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gioi-thieu {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.gioi-thieu__tieu-de {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.gioi-thieu__phu {
+  margin: 0;
+  color: var(--phu);
+  font-size: 0.95rem;
+}
+
+/* Lưới 3 cột đều nhau */
+.luoi-goi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Thẻ gói dựng flex dọc để danh sách chiếm phần trống, nút luôn thẳng hàng đáy */
+.goi {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  background-color: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: var(--ban-kinh);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+/* Gói nổi bật ở giữa: viền tím, nâng cao, đổ bóng tím */
+.goi.hot {
+  border: 2px solid var(--tim);
+  box-shadow: 0 18px 34px var(--bong-hot);
+  transform: translateY(-10px);
+}
+
+.goi__nhan {
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--tim-nhat);
+  color: var(--tim);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.goi.hot .goi__nhan {
+  background-color: var(--tim);
+  color: #ffffff;
+}
+
+.goi__ten {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.goi__gia {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0 0 18px;
+}
+
+.goi__con-so {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.goi__don-vi {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--phu);
+}
+
+.goi__ky {
+  margin-left: 4px;
+  color: var(--phu);
+  font-size: 0.9rem;
+}
+
+/* flex: 1 đẩy nút xuống đáy thẻ */
+.goi__danh-sach {
+  flex: 1;
+  margin: 0 0 22px;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--vien);
+}
+
+.goi__danh-sach li {
+  position: relative;
+  padding: 6px 0 6px 22px;
+  color: var(--phu);
+  font-size: 0.93rem;
+}
+
+.goi__danh-sach li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 2px;
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid var(--tim);
+  border-bottom: 2px solid var(--tim);
+  transform: rotate(-45deg);
+}
+
+.goi__nut {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--tim);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--tim);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.goi__nut:hover,
+.goi__nut:focus-visible {
+  background-color: var(--tim-nhat);
+}
+
+.goi.hot .goi__nut {
+  background-color: var(--tim);
+  color: #ffffff;
+}
+
+.goi.hot .goi__nut:hover,
+.goi.hot .goi__nut:focus-visible {
+  background-color: #4338ca;
+  box-shadow: 0 10px 22px var(--bong-hot);
+}
+
+.goi__nut:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 2px;
+}
+
+/* Màn hẹp: một cột và bỏ nâng cao của gói Pro */
+@media (max-width: 768px) {
+  .luoi-goi {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .goi.hot {
+    transform: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #0f172a;
+    --the: #1e293b;
+    --chu: #e2e8f0;
+    --phu: #a8b3c4;
+    --vien: #334155;
+    --tim: #818cf8;
+    --tim-nhat: #1e1b4b;
+    --bong-hot: rgba(129, 140, 248, 0.28);
+  }
+
+  .goi {
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goi__nut {
+    transition: none;
+  }
+}
