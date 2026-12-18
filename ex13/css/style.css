@@ -40,11 +40,14 @@ body {
 }
 
 .chu-so {
-  max-width: 100%;
+  width: 56px;
+  height: auto;
 }
 
 /* Dấu hai chấm nhấp nháy theo giây */
 .hai-chan {
+  width: 28px;
+  height: auto;
   animation: nhap-nhay 1s steps(1, end) infinite;
 }
 
@@ -83,6 +86,14 @@ body {
 @media (max-width: 480px) {
   .dong-ho {
     padding: 24px 12px;
+  }
+
+  .chu-so {
+    width: 38px;
+  }
+
+  .hai-chan {
+    width: 19px;
   }
 
   .loi-chao {
