@@ -11,8 +11,8 @@ cấu trúc bắt buộc trong đề.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex24)
-├── ex01/ ... ex12/      # Các bài đã nộp trước đó
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex12 - ex24)
+├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
 │   ├── css/style.css    # Nền đen #000000, animation nhấp nháy, thẻ lời chào
@@ -38,11 +38,11 @@ cse122-2551261024/
 ├── ex18/                # Bài 18 — Bài viết "Bông điên điển" 2 cột
 │   ├── index.html       # Tiêu đề 2 dòng, 2 đoạn văn, aside "Hương vị miền Nam"
 │   ├── css/style.css    # Lưới 2fr/1fr, drop cap, danh sách columns: 2
-│   └── images/          # Đề bài không cung cấp tệp ảnh
+│   └── images/          # dien-dien.jpg — ảnh bông điên điển trên sông
 ├── ex19/                # Bài 19 — Trang địa danh "Mũi Né"
 │   ├── index.html       # Cột trái 300px là ảnh, cột phải là tiêu đề + nội dung
 │   ├── css/style.css    # Lưới 300px/1fr, tiêu đề #c9a227 có text-shadow
-│   └── images/          # Đề bài không cung cấp tệp ảnh
+│   └── images/          # mui-ne.jpg — ảnh đồi cát Mũi Né lúc hoàng hôn
 ├── ex20/                # Bài 20 — Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter
 │   ├── index.html       # 13 radio ẩn + nhãn nút bấm, khung ảnh và <filter id="sao">
 │   ├── css/style.css    # filter/transform cho 13 hiệu ứng, background-clip: text
@@ -50,7 +50,7 @@ cse122-2551261024/
 ├── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
 │   ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
 │   ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
-│   └── images/          # logo.gif, qcao-*.gif tự sinh; nen-banner.jpg lấy lại ảnh bài 04
+│   └── images/          # logo.gif, nen-banner.jpg, qcao-1.gif, qcao-2.gif tự tạo
 ├── ex22/                # Bài 22 — Chuyển đổi giao diện Sáng / Tối (CSS Variables & JS)
 │   ├── index.html       # .thanh-dau chứa tiêu đề và .cong-tat 64x32, ba thẻ .the
 │   ├── css/style.css    # Bảng màu :root / body.toi, transition 0.35s
@@ -155,7 +155,8 @@ cập nhật `aria-invalid` và tự chuyển tiêu điểm về ô sai đầu t
 ## Bài 18 — Bài viết "Bông điên điển"
 
 Bố cục bài viết dùng `display: grid` với `grid-template-columns: 2fr 1fr` (khe 24px):
-cột trái là hai đoạn văn, cột phải là ảnh `images/dien-dien.jpg` bo góc 8px.
+cột trái là hai đoạn văn, cột phải là ảnh `images/dien-dien.jpg` (600×800, `loading="lazy"`)
+bo góc 8px kèm `box-shadow`.
 Chữ cái đầu của đoạn mở đầu được thả lớn bằng `p:first-of-type::first-letter`
 (không dùng `float` cho cả các đoạn sau). Hộp `<aside>` "Hương vị miền Nam" viền
 `2px solid #2E7D32`, nền `#f4fbf4`, tiêu đề in nghiêng, danh sách 7 món ăn chia
@@ -169,8 +170,9 @@ Khung `.trang` là lưới `300px 1fr`. Cột trái chứa ảnh đồi cát (bo
 và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các địa danh
 "Phan Thiết", "Mũi Né" được làm nổi bật bằng `<strong>` màu `#C62828`.
 
-> Ghi chú: đề bài không kèm tệp ảnh nên trình duyệt hiển thị dòng chữ `alt`
-> ("Bông điên điển", "Đồi cát Mũi Né") — đúng như ảnh mẫu trong đề.
+> Ghi chú: đề không kèm tệp ảnh nên hai tấm ảnh này được tạo mới — bông điên điển
+> vàng rủ xuống mặt sông và đồi cát Mũi Né lúc hoàng hôn — rồi lưu đúng tên
+> `images/dien-dien.jpg`, `images/mui-ne.jpg` mà bảng cấu trúc của bài yêu cầu.
 
 ## Bài 20 — Phòng thí nghiệm hiệu ứng ảnh (CSS3 Filter & SVG)
 
@@ -222,9 +224,11 @@ trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao-1.gif`, `qcao-2.gif`.
 `@media (max-width: 768px)` đổi sơ đồ về `"banner" "menu" "main" "qc"` một cột.
 
 > Tên tệp ảnh được viết lại theo quy tắc đặt tên của đề (`Logo.gif` → `logo.gif`,
-> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). `nen-banner.jpg` dùng lại
-> ảnh nền `da-nang.jpg` của bài 04; `logo.gif` và hai ảnh quảng cáo được tạo mới vì chưa bài nào
-> có trước đó.
+> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). Cả bốn tệp đều là ảnh
+> tự tạo cho riêng bài này: `nen-banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày có cầu
+> Rồng, phủ lên bằng gradient đỏ `rgba(198,40,40,.9)` nên banner vẫn đỏ đúng mẫu nhưng thấy
+> rõ lớp ảnh nền. Đường dẫn trong CSS viết `url("../images/nen-banner.jpg")` vì tệp
+> `style.css` nằm trong thư mục `css/`.
 
 ## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 
@@ -307,6 +311,7 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 
 | Bài | Kết quả |
 | --- | --- |
+| Bài 12 — In lịch tờ | ![Giao diện bài 12](screenshots/ex12.png) |
 | Bài 13 — Đồng hồ số | ![Giao diện bài 13](screenshots/ex13.png) |
 | Bài 14 — 6 kỳ quan | ![Giao diện bài 14](screenshots/ex14.png) |
 | Bài 15 — Máy tính bỏ túi | ![Giao diện bài 15](screenshots/ex15.png) |
@@ -321,9 +326,9 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 | Bài 23 — Thư viện ảnh Hover | ![Giao diện bài 23](screenshots/ex23.png) |
 | Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
 
-Bài 18 và 19 vẫn hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: ảnh mẫu trong đề hai bài này
-cũng chỉ hiện dòng chữ, đề không yêu cầu tệp ảnh. Các bài còn lại đều có ảnh thật trong thư mục
-`images/`.
+Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
+`ex12` - `ex24` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
+bài 24 là hai bài không có ảnh theo đề.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
 
@@ -334,11 +339,10 @@ sau giữ nguyên tên và tệp ảnh của bài trước:
 | --- | --- | --- |
 | Bài 11 → Bài 14 → Bài 23 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
 | Bài 5 → Bài 20 | Hoa hồng | `ex05/images/Rose.gif` → `ex20/images/hoahong.gif` |
-| Bài 4 → Bài 21 | Ảnh nền banner | `ex04/images/da-nang.jpg` → `ex21/images/nen-banner.jpg` |
 
-Hai loại ảnh chưa từng xuất hiện trong các bài trước thì tự tạo và giữ đúng tên đề yêu cầu:
-chữ số LED `00.gif` - `09.gif`, `haichan.gif` (bài 13) và `logo.gif`, `qcao-1.gif`, `qcao-2.gif`
-(bài 21).
+Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và giữ đúng tên đề yêu cầu: chữ số LED
+`00.gif` - `09.gif`, `haichan.gif` (bài 13); `nen.gif` (bài 12); `dien-dien.jpg` (bài 18);
+`mui-ne.jpg` (bài 19); `logo.gif`, `nen-banner.jpg`, `qcao-1.gif`, `qcao-2.gif` (bài 21).
 
 ## Cách chạy
 
