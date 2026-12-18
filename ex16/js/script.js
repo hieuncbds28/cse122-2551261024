@@ -13,23 +13,23 @@ let danhSach = [
 
 let idTiepTheo = 4;
 
-function themViec(ten) {
+const themViec = (ten) => {
   danhSach.push({ id: idTiepTheo, ten, hoanThanh: false });
   idTiepTheo += 1;
-}
+};
 
-function xoaViec(id) {
+const xoaViec = (id) => {
   danhSach = danhSach.filter((viec) => viec.id !== id);
-}
+};
 
-function daoTrangThai(id) {
+const daoTrangThai = (id) => {
   const viec = danhSach.find((item) => item.id === id);
   if (viec) {
     viec.hoanThanh = !viec.hoanThanh;
   }
-}
+};
 
-function taoThepCongViec(viec) {
+const taoThepCongViec = (viec) => {
   const thep = document.createElement("li");
   thep.dataset.id = viec.id;
   if (viec.hoanThanh) {
@@ -54,9 +54,9 @@ function taoThepCongViec(viec) {
 
   thep.append(oKiem, nhan, nutXoa);
   return thep;
-}
+};
 
-function veDanhSach() {
+const veDanhSach = () => {
   danhSachEl.replaceChildren();
 
   if (danhSach.length === 0) {
@@ -72,7 +72,7 @@ function veDanhSach() {
   chanTrangEl.textContent = conLai === 0
     ? "Tất cả công việc đã hoàn thành."
     : `Còn ${conLai} việc chưa hoàn thành`;
-}
+};
 
 formEl.addEventListener("submit", (suKien) => {
   suKien.preventDefault();
