@@ -45,7 +45,7 @@ body {
 }
 
 /* Dấu hai chấm nhấp nháy theo giây */
-.hai-chan {
+.hai-cham {
   width: 28px;
   height: auto;
   animation: nhap-nhay 1s steps(1, end) infinite;
@@ -92,7 +92,7 @@ body {
     width: 38px;
   }
 
-  .hai-chan {
+  .hai-cham {
     width: 19px;
   }
 
@@ -102,7 +102,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hai-chan {
+  .hai-cham {
     animation: none;
   }
 }
