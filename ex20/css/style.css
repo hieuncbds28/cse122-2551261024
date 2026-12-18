@@ -1,0 +1,292 @@
+/* Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 Filter & SVG Filter */
+
+:root {
+  --nen-trang: #ffffff;
+  --khung-nen: #1c2226;
+  --khung-bo-goc: 12px;
+  --nut-nen: #1e2b3c;
+  --nut-chu: #e8eef5;
+  --nut-kich: #04e6fd;
+  --nut-kich-chu: #04222a;
+  --khe-nut: 8px;
+  --vang-kim: #ffd700;
+  --thoi-gian: 0.45s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background-color: var(--nen-trang);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2937;
+}
+
+.trang {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.an-bia {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bo-chon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.bo-loc-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 1. Khung trưng bày ảnh ---------- */
+
+.khung-anh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 190px;
+  padding: 28px 20px;
+  background-color: var(--khung-nen);
+  border-radius: var(--khung-bo-goc);
+}
+
+.hoa-hong {
+  max-width: 100%;
+  color: #cfd8dc;
+  font-size: 14px;
+  transition: filter var(--thoi-gian) ease, transform var(--thoi-gian) ease,
+    opacity var(--thoi-gian) ease, mask-image var(--thoi-gian) ease;
+}
+
+/* Dòng chữ nghệ thuật: vàng ánh kim chuyển sắc bằng background-clip: text */
+.chu-nghe-thuat {
+  margin: 0;
+  color: var(--vang-kim);
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background-image: linear-gradient(
+    100deg,
+    #8a5a00 0%,
+    #ffd700 28%,
+    #fffbe6 48%,
+    #ffd700 68%,
+    #9a6a00 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .chu-nghe-thuat {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ---------- 2. Thanh điều khiển 13 nút ---------- */
+
+.thank-nut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--khe-nut);
+  margin-top: 18px;
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--khe-nut);
+}
+
+.nut {
+  padding: 7px 13px;
+  background-color: var(--nut-nen);
+  border-radius: 6px;
+  color: var(--nut-chu);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nut:hover {
+  background-color: #2b3d54;
+}
+
+/* ---------- 3. Nút đang chọn sáng màu hơn (#04e6fd) ---------- */
+
+#hf-gray:checked ~ .thank-nut [for="hf-gray"],
+#hf-xray:checked ~ .thank-nut [for="hf-xray"],
+#hf-invert:checked ~ .thank-nut [for="hf-invert"],
+#hf-flip-h:checked ~ .thank-nut [for="hf-flip-h"],
+#hf-flip-v:checked ~ .thank-nut [for="hf-flip-v"],
+#hf-glow:checked ~ .thank-nut [for="hf-glow"],
+#hf-shadow:checked ~ .thank-nut [for="hf-shadow"],
+#hf-bold-shadow:checked ~ .thank-nut [for="hf-bold-shadow"],
+#hf-drop-shadow:checked ~ .thank-nut [for="hf-drop-shadow"],
+#hf-blur:checked ~ .thank-nut [for="hf-blur"],
+#hf-wave:checked ~ .thank-nut [for="hf-wave"],
+#hf-mask:checked ~ .thank-nut [for="hf-mask"],
+#hf-alpha:checked ~ .thank-nut [for="hf-alpha"] {
+  background-color: var(--nut-kich);
+  color: var(--nut-kich-chu);
+  box-shadow: 0 0 0 3px rgba(4, 230, 253, 0.28);
+}
+
+#hf-gray:focus-visible ~ .thank-nut [for="hf-gray"],
+#hf-xray:focus-visible ~ .thank-nut [for="hf-xray"],
+#hf-invert:focus-visible ~ .thank-nut [for="hf-invert"],
+#hf-flip-h:focus-visible ~ .thank-nut [for="hf-flip-h"],
+#hf-flip-v:focus-visible ~ .thank-nut [for="hf-flip-v"],
+#hf-glow:focus-visible ~ .thank-nut [for="hf-glow"],
+#hf-shadow:focus-visible ~ .thank-nut [for="hf-shadow"],
+#hf-bold-shadow:focus-visible ~ .thank-nut [for="hf-bold-shadow"],
+#hf-drop-shadow:focus-visible ~ .thank-nut [for="hf-drop-shadow"],
+#hf-blur:focus-visible ~ .thank-nut [for="hf-blur"],
+#hf-wave:focus-visible ~ .thank-nut [for="hf-wave"],
+#hf-mask:focus-visible ~ .thank-nut [for="hf-mask"],
+#hf-alpha:focus-visible ~ .thank-nut [for="hf-alpha"] {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- 13 hiệu ứng ảnh ---------- */
+
+#hf-gray:checked ~ .khung-anh .hoa-hong {
+  filter: grayscale(1);
+}
+
+#hf-xray:checked ~ .khung-anh .hoa-hong {
+  filter: invert(1) grayscale(1) brightness(1.7) contrast(2.4);
+}
+
+#hf-invert:checked ~ .khung-anh .hoa-hong {
+  filter: invert(1);
+}
+
+#hf-flip-h:checked ~ .khung-anh .hoa-hong {
+  transform: scaleX(-1);
+}
+
+#hf-flip-v:checked ~ .khung-anh .hoa-hong {
+  transform: scaleY(-1);
+}
+
+#hf-glow:checked ~ .khung-anh .hoa-hong {
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.95))
+    drop-shadow(0 0 26px rgba(255, 109, 0, 0.7));
+}
+
+#hf-shadow:checked ~ .khung-anh .hoa-hong {
+  filter: drop-shadow(8px 8px 6px rgba(0, 0, 0, 0.55));
+}
+
+#hf-bold-shadow:checked ~ .khung-anh .hoa-hong {
+  filter: drop-shadow(14px 14px 0 rgba(0, 0, 0, 0.85));
+}
+
+#hf-drop-shadow:checked ~ .khung-anh .hoa-hong {
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.7));
+}
+
+#hf-blur:checked ~ .khung-anh .hoa-hong {
+  filter: blur(5px);
+}
+
+/* Wave: bộ lọc SVG <filter id="sao"> gồm feTurbulence + feDisplacementMap */
+#hf-wave:checked ~ .khung-anh .hoa-hong {
+  filter: url(#sao);
+}
+
+/* Mask: mặt nạ chuyển sắc làm mờ dần hai cạnh của ảnh */
+#hf-mask:checked ~ .khung-anh .hoa-hong {
+  -webkit-mask-image: linear-gradient(115deg, transparent 0%, #000 35%, #000 65%, transparent 100%);
+  mask-image: linear-gradient(115deg, transparent 0%, #000 35%, #000 65%, transparent 100%);
+}
+
+#hf-alpha:checked ~ .khung-anh .hoa-hong {
+  filter: opacity(0.35);
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 560px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .khung-anh {
+    min-height: 150px;
+    padding: 20px 12px;
+  }
+
+  .chu-nghe-thuat {
+    font-size: 21px;
+  }
+
+  .nut {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoa-hong,
+  .nut {
+    transition: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #12171b;
+    color: #e5e7eb;
+  }
+
+  .khung-anh {
+    background-color: #0d1114;
+    box-shadow: inset 0 0 0 1px #2a333a;
+  }
+
+  .nut {
+    background-color: #24313f;
+  }
+
+  .nut:hover {
+    background-color: #33465c;
+  }
+}
