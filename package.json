@@ -1,0 +1,19 @@
+{
+  "name": "cse122-2551261024",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repository bai tap lap trinh ung dung Web CSE122 (ma MSSV 2551261024): HTML5, CSS3 va JavaScript thuan, khong dung thu vien ben ngoai.",
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "cse122",
+    "html5",
+    "css3",
+    "javascript",
+    "web-application"
+  ],
+  "author": "hieuncbds28 <hieuncbds28@gmail.com>",
+  "license": "MIT"
+}
