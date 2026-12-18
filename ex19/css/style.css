@@ -39,7 +39,10 @@ body {
 }
 
 .anh-dia-danh {
+  display: block;
+  width: 100%;
   max-width: 100%;
+  height: auto;
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   color: var(--chu-phu);
