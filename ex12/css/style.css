@@ -6,7 +6,10 @@
 body {
   margin: 0;
   padding: 30px 16px;
-  background-image: url("images/Nen.gif");   
+  background-image: url("../images/nen.gif");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
