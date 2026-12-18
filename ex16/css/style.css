@@ -214,3 +214,40 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #17122b;
+    color: #ede9fe;
+  }
+
+  .ung-dung {
+    background-color: #241d33;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+
+  .thanh-nhap input {
+    background-color: #1b1528;
+    border-color: #4c3f66;
+    color: #ede9fe;
+  }
+
+  .danh-sach li {
+    border-bottom-color: #3d3354;
+  }
+
+  .danh-sach li.done .ten-viec {
+    color: #8b85a3;
+  }
+
+  .nut-xoa {
+    background-color: #4c1d24;
+    color: #fecaca;
+  }
+
+  .chan-trang {
+    color: #b6aecb;
+  }
+}
