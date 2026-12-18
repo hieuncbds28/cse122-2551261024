@@ -9,6 +9,8 @@ trong giáo trình. Mỗi thư mục bài có cùng bộ ba tệp `index.html`, 
 
 ```text
 cse122-2551261024/
+├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex19)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -51,8 +53,8 @@ Khung `.dong-ho` nền `#000000`, bo góc 12px, chứa 8 thẻ `<img>`: 6 ảnh 
 `images/00.gif` … `images/09.gif` cho giờ – phút – giây và 2 ảnh `images/haichan.gif`
 làm dấu hai chấm nhấp nháy (`@keyframes nhap-nhay`, chu kỳ 1s).
 
-Mỗi giây, `setInterval(capNhatDongHo, 1000)` gọi lại hàm đọc `new Date()` rồi tách
-từng cặp chữ số:
+Mỗi giây, `setInterval(() => capNhatDongHo(), 1000)` gọi lại hàm đọc `new Date()` rồi
+tách từng cặp chữ số:
 
 ```js
 hangChuc   = Math.floor(giaTri / 10);  // 22 -> 2
@@ -70,9 +72,10 @@ Giao diện được kết xuất từ mảng dữ liệu `WONDER_DATA` trong `j
 Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long,
 Động Phong Nha.
 
-Header nền `#2E7D32` chữ vàng `#FFE8B8` căn giữa, đoạn dẫn nhập in nghiêng `#1B5E20`
+Header nền `#2E7D32` chữ vàng `#FFEB3B` căn giữa, đoạn dẫn nhập in nghiêng `#1B5E20`
 có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng (khe 18px), thẻ viền `1px solid #e6e6e6`
 bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân `3px solid #2E7D32`.
+Ở chế độ tối, tiêu đề thẻ chuyển sang `#81c784` để giữ tương phản trên nền `#1b2a1c`.
 
 ## Bài 15 — Máy tính bỏ túi
 
@@ -149,11 +152,47 @@ và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các
 > Ghi chú: đề bài không kèm tệp ảnh nên trình duyệt hiển thị dòng chữ `alt`
 > ("Bông điên điển", "Đồi cát Mũi Né") — đúng như ảnh mẫu trong đề.
 
+## Kỹ thuật áp dụng chung cho ex13 - ex19
+
+- **Biến CSS**: mọi màu sắc, khoảng cách, bán kính bo góc khai báo một lần trong `:root`.
+- **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
+  và Flexbox, không dùng `float` để dựng cột.
+- **Responsive**: mỗi bài có `@media (max-width: …)` tự xếp lại cột trên màn hẹp.
+- **Dark mode**: mỗi bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+  chữ trong chế độ tối để bảo đảm tương phản (WCAG AA).
+- **Nạp trang**: `<script src="js/script.js" defer>` đặt trong `<head>`/cuối `body`
+  để không chặn quá trình dựng DOM.
+- **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
+  (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
+  DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
+- **Tiếp cận**: `role="timer"`, `role="status"`, `aria-live="polite"`, `aria-invalid`,
+  `aria-label`, nhãn ẩn `.an-bia`/`.visually-hidden`, `:focus-visible`.
+- **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
+  `package.json` khai báo metadata cùng script `npm run serve`.
+
+## Ảnh chụp giao diện
+
+Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những gì trình duyệt hiển thị.
+
+| Bài | Kết quả |
+| --- | --- |
+| Bài 13 — Đồng hồ số | ![Giao diện bài 13](screenshots/ex13.png) |
+| Bài 14 — 6 kỳ quan | ![Giao diện bài 14](screenshots/ex14.png) |
+| Bài 15 — Máy tính bỏ túi | ![Giao diện bài 15](screenshots/ex15.png) |
+| Bài 16 — Danh sách việc | ![Giao diện bài 16](screenshots/ex16.png) |
+| Bài 17 — Kiểm tra biểu mẫu | ![Giao diện bài 17](screenshots/ex17.png) |
+| Bài 18 — Bông điên điển | ![Giao diện bài 18](screenshots/ex18.png) |
+| Bài 19 — Mũi Né | ![Giao diện bài 19](screenshots/ex19.png) |
+
+Bài 13, 18, 19 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
+tệp ảnh, và ảnh mẫu trong đề cũng hiển thị như vậy.
+
 ## Cách chạy
 
 - **Cách 1 (nhanh nhất):** mở trực tiếp `ex<n>/index.html` bằng trình duyệt.
-- **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*,
-  hoặc chạy `python -m http.server` trong thư mục repo rồi mở
+- **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*.
+- **Cách 3 (máy chủ tĩnh):** chạy `npm run serve` (tương đương
+  `python -m http.server 8000`) trong thư mục repo rồi mở
   `http://localhost:8000/ex16/`.
 
 ## Sinh viên thực hiện
