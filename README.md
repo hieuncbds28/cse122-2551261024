@@ -2,15 +2,16 @@
 
 Repository lưu các bài tập thực hành của môn **CSE122 — Lập trình ứng dụng Web**,
 mỗi bài nằm trong một thư mục riêng đánh số `ex01`, `ex02`, ... theo thứ tự bài tập
-trong giáo trình. Mỗi thư mục bài có cùng bộ ba tệp `index.html`, `css/style.css`,
-`js/script.js`.
+trong giáo trình. Bài có phần tương tác gồm bộ ba `index.html`, `css/style.css`,
+`js/script.js`; bài thuần bố cục chỉ có `index.html` và `css/style.css` theo đúng
+cấu trúc bắt buộc trong đề.
 
 ## Cấu trúc thư mục
 
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex19)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex21)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -38,10 +39,18 @@ cse122-2551261024/
 │   ├── index.html       # Tiêu đề 2 dòng, 2 đoạn văn, aside "Hương vị miền Nam"
 │   ├── css/style.css    # Lưới 2fr/1fr, drop cap, danh sách columns: 2
 │   └── images/          # Đề bài không cung cấp tệp ảnh
-└── ex19/                # Bài 19 — Trang địa danh "Mũi Né"
-    ├── index.html       # Cột trái 300px là ảnh, cột phải là tiêu đề + nội dung
-    ├── css/style.css    # Lưới 300px/1fr, tiêu đề #c9a227 có text-shadow
-    └── images/          # Đề bài không cung cấp tệp ảnh
+├── ex19/                # Bài 19 — Trang địa danh "Mũi Né"
+│   ├── index.html       # Cột trái 300px là ảnh, cột phải là tiêu đề + nội dung
+│   ├── css/style.css    # Lưới 300px/1fr, tiêu đề #c9a227 có text-shadow
+│   └── images/          # Đề bài không cung cấp tệp ảnh
+├── ex20/                # Bài 20 — Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter
+│   ├── index.html       # 13 radio ẩn + nhãn nút bấm, khung ảnh và <filter id="sao">
+│   ├── css/style.css    # filter/transform cho 13 hiệu ứng, background-clip: text
+│   └── images/          # Đề bài không cung cấp hoahong.gif
+└── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
+    ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
+    ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
+    └── images/          # Đề bài không cung cấp logo.gif, nen-banner.jpg, qcao-*.gif
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -152,7 +161,60 @@ và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các
 > Ghi chú: đề bài không kèm tệp ảnh nên trình duyệt hiển thị dòng chữ `alt`
 > ("Bông điên điển", "Đồi cát Mũi Né") — đúng như ảnh mẫu trong đề.
 
-## Kỹ thuật áp dụng chung cho ex13 - ex19
+## Bài 20 — Phòng thí nghiệm hiệu ứng ảnh (CSS3 Filter & SVG)
+
+Cấu trúc bắt buộc của đề chỉ có `index.html`, `css/style.css`, `images/` — **không có tệp
+JS**, nên 13 hiệu ứng chuyển bằng radio ẩn + selector `:checked`, hoàn toàn bằng CSS:
+
+```css
+#hf-wave:checked ~ .khung-anh .hoa-hong { filter: url(#sao); }
+#hf-wave:checked ~ .thank-nut [for="hf-wave"] { background-color: #04e6fd; }
+```
+
+| Nút | Hiệu ứng áp dụng cho `.hoa-hong` |
+| --- | --- |
+| Gray | `grayscale(1)` — trạng thái mặc định |
+| Xray | `invert(1) grayscale(1) brightness(1.7) contrast(2.4)` |
+| Invert | `invert(1)` |
+| FlipH / FlipV | `transform: scaleX(-1)` / `scaleY(-1)` |
+| Glow | hai lớp `drop-shadow` màu vàng – cam |
+| Shadow / Bold Shadow / DropShadow | `drop-shadow` lệch nhẹ / lệch đậm không mờ / đổ thẳng xuống |
+| Blur | `blur(5px)` |
+| Wave | `filter: url(#sao)` — `<feTurbulence>` + `<feDisplacementMap>` tạo gợn sóng |
+| Mask | `mask-image: linear-gradient(115deg, …)` làm mờ dần hai cạnh |
+| Alpha | `opacity(0.35)` |
+
+Khung `.khung-anh` nền `#1c2226`, bo góc 12px. Dòng chữ "Special For You" in nghiêng dùng
+`background-image: linear-gradient(...)` + `background-clip: text` để có màu vàng ánh kim;
+`@supports` bảo đảm trình duyệt không hỗ trợ vẫn hiển thị chữ màu `#ffd700`.
+Mọi thay đổi chạy qua `transition` 0.45s và tắt khi người dùng chọn `prefers-reduced-motion`.
+
+## Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
+
+Bốn vùng `banner`, `menu`, `main`, `qc` được khai báo bằng sơ đồ vùng, thay thế cách chia
+`<frameset>` lỗi thời:
+
+```css
+.cong-thong-tin {
+  display: grid;
+  grid-template-columns: 200px 1fr 170px;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+}
+```
+
+Banner nền đỏ `#c62828` phủ lớp gradient lên ảnh `images/nen-banner.jpg`, bên trái là
+`images/logo.gif`, bên cạnh là tiêu đề "Hệ thống bài tập Lập trình Web". Menu rộng 200px
+chuyển sắc `#c62828 → #8e0000` với 4 liên kết, mọi `href` đều trỏ tới id có thật trong
+trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao-1.gif`, `qcao-2.gif`.
+`@media (max-width: 768px)` đổi sơ đồ về `"banner" "menu" "main" "qc"` một cột.
+
+> Tên tệp ảnh được viết lại theo quy tắc đặt tên của đề (`Logo.gif` → `logo.gif`,
+> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). Đề không kèm tệp ảnh
+> nên trình duyệt hiển thị dòng `alt` — đúng như ảnh mẫu.
+
+## Kỹ thuật áp dụng chung cho ex13 - ex21
 
 - **Biến CSS**: mọi màu sắc, khoảng cách, bán kính bo góc khai báo một lần trong `:root`.
 - **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
@@ -183,8 +245,10 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 | Bài 17 — Kiểm tra biểu mẫu | ![Giao diện bài 17](screenshots/ex17.png) |
 | Bài 18 — Bông điên điển | ![Giao diện bài 18](screenshots/ex18.png) |
 | Bài 19 — Mũi Né | ![Giao diện bài 19](screenshots/ex19.png) |
+| Bài 20 — Hiệu ứng ảnh | ![Giao diện bài 20](screenshots/ex20.png) |
+| Bài 21 — Cổng thông tin Grid | ![Giao diện bài 21](screenshots/ex21.png) |
 
-Bài 13, 18, 19 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
+Bài 13, 18, 19, 20, 21 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
 tệp ảnh, và ảnh mẫu trong đề cũng hiển thị như vậy.
 
 ## Cách chạy
