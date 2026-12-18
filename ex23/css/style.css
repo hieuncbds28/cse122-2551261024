@@ -1,0 +1,132 @@
+/* Bài 23 — Thư viện ảnh lưới 3 cột, hover zoom + lớp phủ gradient */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --nen: #f6f7f9;
+  --chu: #16202a;
+  --phu: #5b6672;
+  --khung: #ffffff;
+  --thoi-gian: 0.45s;
+}
+
+body {
+  margin: 0;
+  padding: 36px 20px 60px;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.trang {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gioi-thieu {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.gioi-thieu__tieu-de {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.gioi-thieu__phu {
+  margin: 0;
+  color: var(--phu);
+  font-size: 0.92rem;
+}
+
+/* Lưới 3 cột */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Khung ảnh cắt tràn để phần phóng to không tràn ra ngoài */
+.anh {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--khung);
+  background-image: linear-gradient(140deg, #3d5a63 0%, #1f2d33 55%, #10181c 100%);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  color: #e7edf1;
+  font-size: 0.85rem;
+  transition: transform var(--thoi-gian) ease;
+}
+
+/* Phóng to ảnh mượt khi rê chuột */
+.anh:hover img,
+.anh:focus-within img {
+  transform: scale(1.12);
+}
+
+/* Lớp phủ gradient tối ở đáy ảnh */
+.lop-phu {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 34px 14px 12px;
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.lop-phu__nhan {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #141414;
+    --chu: #e8eaed;
+    --phu: #a7adb5;
+    --khung: #1f1f1f;
+  }
+
+  .anh {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anh img {
+    transition: none;
+  }
+}
