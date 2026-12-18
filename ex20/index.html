@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 20 - CSE122: Phòng thí nghiệm hiệu ứng ảnh dùng CSS3 Filter (grayscale, invert, blur, drop-shadow, opacity), Transform (scaleX/scaleY) và bộ lọc SVG feTurbulence tạo hiệu ứng gợn sóng, chuyển hiệu ứng bằng radio thuần CSS.">
+  <title>Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter | CSE122</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <h1 class="an-bia">Phòng thí nghiệm hiệu ứng ảnh với CSS3 và SVG Filter</h1>
+
+    <!-- 13 bộ chọn hiệu ứng: radio ẩn, nhãn hiển thị trên thanh nút -->
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-gray" checked>
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-xray">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-invert">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-flip-h">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-flip-v">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-glow">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-shadow">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-bold-shadow">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-drop-shadow">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-blur">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-wave">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-mask">
+    <input class="bo-chon" type="radio" name="hieu-ung" id="hf-alpha">
+
+    <!-- Bộ lọc SVG: gợn sóng (Wave) và làm mờ có hướng (Mask) -->
+    <svg class="bo-loc-svg" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="sao">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="9" result="nhieu">
+          <animate attributeName="baseFrequency" dur="12s" values="0.012 0.05;0.03 0.09;0.012 0.05" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="cua-so">
+        <feGaussianBlur stdDeviation="0.6"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.60  0 0 0 0 0.75  0 0 0 1 0"/>
+      </filter>
+    </svg>
+
+    <section class="khung-anh" aria-label="Khung trưng bày ảnh">
+      <img class="hoa-hong" src="images/hoahong.gif" alt="Hoa hồng">
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <div class="thank-nut" role="group" aria-label="Thanh điều khiển 13 hiệu ứng">
+      <div class="hang-nut">
+        <label class="nut" for="hf-gray">Gray</label>
+        <label class="nut" for="hf-xray">Xray</label>
+        <label class="nut" for="hf-invert">Invert</label>
+        <label class="nut" for="hf-flip-h">FlipH</label>
+        <label class="nut" for="hf-flip-v">FlipV</label>
+        <label class="nut" for="hf-glow">Glow</label>
+        <label class="nut" for="hf-shadow">Shadow</label>
+        <label class="nut" for="hf-bold-shadow">Bold Shadow</label>
+      </div>
+      <div class="hang-nut">
+        <label class="nut" for="hf-drop-shadow">DropShadow</label>
+        <label class="nut" for="hf-blur">Blur</label>
+        <label class="nut" for="hf-wave">Wave</label>
+        <label class="nut" for="hf-mask">Mask</label>
+        <label class="nut" for="hf-alpha">Alpha</label>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
