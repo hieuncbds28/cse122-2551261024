@@ -1,0 +1,263 @@
+/* Bài 21 — Bố cục cổng thông tin 4 vùng bằng CSS Grid Areas */
+
+:root {
+  --do-banner: #c62828;
+  --do-menu: #8e0000;
+  --do-nhat: #ef5350;
+  --chu-trang: #ffffff;
+  --nen-main: #fdfaf6;
+  --nen-vang: #ffe082;
+  --chu-vang: #5d4037;
+  --vien-nhat: #e0e0e0;
+  --khe-vung: 12px;
+  --rong-menu: 200px;
+  --rong-qc: 170px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background-color: #f2f2f2;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #212121;
+  line-height: 1.6;
+}
+
+/* ---------- Sơ đồ 4 vùng ---------- */
+
+.cong-thong-tin {
+  display: grid;
+  grid-template-columns: var(--rong-menu) 1fr var(--rong-qc);
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+  gap: var(--khe-vung);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.banner {
+  grid-area: banner;
+}
+
+.menu {
+  grid-area: menu;
+}
+
+.main {
+  grid-area: main;
+}
+
+.qc {
+  grid-area: qc;
+}
+
+/* ---------- 1. Vùng banner ---------- */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  background-color: var(--do-banner);
+  background-image: linear-gradient(135deg, rgba(198, 40, 40, 0.92) 0%, rgba(142, 0, 0, 0.92) 100%),
+    url("../images/nen-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+  color: var(--chu-trang);
+}
+
+.banner__logo {
+  max-height: 34px;
+  color: #ffebee;
+  font-size: 12px;
+}
+
+.banner__tieu-de {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2. Vùng menu ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 10px;
+  background-image: linear-gradient(180deg, var(--do-banner) 0%, var(--do-menu) 100%);
+  border-radius: 6px;
+}
+
+.menu__item {
+  padding: 9px 10px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.16);
+  color: var(--chu-trang);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.menu__item:hover,
+.menu__item:focus-visible {
+  background-color: rgba(255, 255, 255, 0.22);
+  transform: translateX(3px);
+}
+
+.menu__item:focus-visible {
+  outline: 2px solid var(--nen-vang);
+  outline-offset: 1px;
+}
+
+/* ---------- 3. Vùng main ---------- */
+
+.main {
+  padding: 16px 18px;
+  background-color: var(--nen-main);
+  border: 1px solid var(--vien-nhat);
+  border-radius: 6px;
+}
+
+.bai-tap__tieu-de {
+  margin: 0 0 12px;
+  color: var(--do-banner);
+  font-size: 19px;
+}
+
+.bai-tap__chu-de {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  list-style: none;
+  background-color: var(--nen-vang);
+  border-radius: 4px;
+  color: var(--chu-vang);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bai-tap__chu-de li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bai-tap__chu-de li:not(:last-child)::after {
+  content: "•";
+  color: var(--do-nhat);
+}
+
+.bai-tap__gioi-thieu {
+  margin: 0;
+  color: #424242;
+  font-size: 14px;
+}
+
+/* Mốc cuộn không chiếm chỗ trên trang */
+.moc {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 4. Vùng quảng cáo ---------- */
+
+.qc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--vien-nhat);
+  border-radius: 6px;
+}
+
+.qc__anh {
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+  color: #616161;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ---------- 5. @media: gộp về một cột trên thiết bị di động ---------- */
+
+@media (max-width: 768px) {
+  .cong-thong-tin {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .menu__item {
+    flex: 1 1 45%;
+  }
+
+  .qc {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__item {
+    transition: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #141414;
+    color: #eeeeee;
+  }
+
+  .main {
+    background-color: #1d1b1a;
+    border-color: #3a3a3a;
+  }
+
+  .bai-tap__tieu-de {
+    color: #ff8a80;
+  }
+
+  .bai-tap__chu-de {
+    background-color: #4e342e;
+    color: #ffe082;
+  }
+
+  .bai-tap__gioi-thieu {
+    color: #cfcfcf;
+  }
+
+  .qc {
+    background-color: #1d1b1a;
+    border-color: #3a3a3a;
+  }
+
+  .qc__anh {
+    color: #b0b0b0;
+  }
+}
