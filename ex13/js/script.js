@@ -57,7 +57,7 @@ const batLoiAnh = (anh) => {
 
 const kiemTraAnh = () => {
   Object.values(oAnh)
-    .concat(Array.from(document.querySelectorAll(".hai-chan")))
+    .concat(Array.from(document.querySelectorAll(".hai-cham")))
     .forEach(batLoiAnh);
 };
 
