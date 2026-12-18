@@ -1,0 +1,168 @@
+/* Bài 22 — Dark / Light theme với CSS Custom Properties */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Chế độ Sáng: bảng màu mặc định của trang */
+:root {
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+  --phu: #475569;
+  --bong: rgba(15, 23, 42, 0.08);
+  --thoi-gian: 0.35s;
+}
+
+/* Chế độ Tối: ghi đè toàn bộ biến khi <body> mang class .toi */
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+  --phu: #94a3b8;
+  --bong: rgba(2, 6, 23, 0.45);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 20px 56px;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  transition: background-color var(--thoi-gian) ease, color var(--thoi-gian) ease;
+}
+
+.trang {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 2. Thanh đầu trang: tiêu đề bên trái, công tắc viên thuốc bên phải */
+.thanh-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  background-color: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px var(--bong);
+  transition: background-color var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease;
+}
+
+.thanh-dau__tieu-de {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: color var(--thoi-gian) ease;
+}
+
+/* Nút tắt hình viên thuốc 64px x 32px với chấm tròn trắng trượt ngang */
+.cong-tat {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background-color: var(--vien);
+  cursor: pointer;
+  transition: background-color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+.cong-tat__nut {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.4);
+  transition: transform var(--thoi-gian) ease;
+}
+
+body.toi .cong-tat {
+  background-color: var(--nhan);
+  border-color: var(--nhan);
+}
+
+body.toi .cong-tat__nut {
+  transform: translateX(32px);
+}
+
+.cong-tat:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--nhan);
+  outline-offset: 3px;
+}
+
+.danh-sach-the {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.the {
+  padding: 18px 22px;
+  background-color: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  transition: background-color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+.the__tieu-de {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nhan);
+  transition: color var(--thoi-gian) ease;
+}
+
+.the__noi-dung {
+  margin: 0;
+  color: var(--phu);
+  font-size: 0.95rem;
+  transition: color var(--thoi-gian) ease;
+}
+
+.the__noi-dung code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  transition: background-color var(--thoi-gian) ease, color var(--thoi-gian) ease;
+}
+
+@media (max-width: 560px) {
+  .thanh-dau {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
