@@ -63,6 +63,25 @@ body {
   }
 }
 
+/* ---------- Dự phòng khi ảnh GIF không tải được ---------- */
+
+.du-phong {
+  display: none;
+}
+
+.dong-ho.mat-anh img {
+  display: none;
+}
+
+.dong-ho.mat-anh .du-phong {
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #ff3333;
+}
+
 /* ---------- Lời chào theo giờ ---------- */
 
 .card-loi-chao {
