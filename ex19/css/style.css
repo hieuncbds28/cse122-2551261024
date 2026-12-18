@@ -88,3 +88,30 @@ body {
     font-size: 24px;
   }
 }
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #141414;
+    color: #e5e5e5;
+  }
+
+  .tieu-de {
+    color: #e3c05a;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  }
+
+  .noi-dung {
+    background-color: #1f1a10;
+    border-color: #d4a017;
+  }
+
+  .dia-danh {
+    color: #ef5350;
+  }
+
+  .anh-dia-danh {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  }
+}
