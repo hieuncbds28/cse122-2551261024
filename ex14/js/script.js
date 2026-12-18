@@ -51,7 +51,7 @@ const WONDER_DATA = [
   }
 ];
 
-function createCard(wonder) {
+const createCard = (wonder) => {
   const card = document.createElement("article");
   card.className = "wonder-card";
 
@@ -78,15 +78,15 @@ function createCard(wonder) {
   body.append(title, text);
   card.appendChild(body);
   return card;
-}
+};
 
-function renderWonders() {
+const renderWonders = () => {
   const grid = document.getElementById("wonder-grid");
   if (!grid) {
     return;
   }
 
-  grid.replaceChildren(...WONDER_DATA.map(createCard));
-}
+  grid.replaceChildren(...WONDER_DATA.map((wonder) => createCard(wonder)));
+};
 
 document.addEventListener("DOMContentLoaded", renderWonders);
