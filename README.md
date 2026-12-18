@@ -268,6 +268,9 @@ trắng 26px trượt `translateX(32px)`. `js/script.js` có `toggleTheme()` th�
 chuyển sắc từ trong suốt xuống đen làm nổi tên địa danh màu trắng. Lưới rút về 2 cột ở
 `≤ 900px` và 1 cột ở `≤ 600px`.
 
+Phần đầu trang lấy nguyên văn hai dòng chữ trong ảnh mẫu: `<h1>` "Thư viện ảnh — Hiệu ứng Hover"
+và dòng dẫn "Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích."
+
 Sáu ảnh trong lưới chính là bộ ảnh kỳ quan đã nộp ở bài 11 nên giữ nguyên tên tệp
 (`1-vinh-ha-long.jpg` … `6-phong-nha.jpg`), đề bài 23 không liệt kê lại từng tệp.
 
