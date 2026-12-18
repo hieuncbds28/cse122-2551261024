@@ -6,6 +6,21 @@ trong giáo trình. Bài có phần tương tác gồm bộ ba `index.html`, `cs
 `js/script.js`; bài thuần bố cục chỉ có `index.html` và `css/style.css` theo đúng
 cấu trúc bắt buộc trong đề.
 
+## Mô tả (Description)
+
+Repository gồm 24 bài tập lập trình web của môn **CSE122**, chia thành ba nhóm:
+
+- **Bài bố cục thuần (ex01 - ex12, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
+  Grid / Flexbox, không có JavaScript.
+- **Bài tương tác (ex13 - ex17, ex22):** có `js/script.js` xử lý đồng hồ, máy tính, danh sách,
+  kiểm tra biểu mẫu và chuyển chủ đề Sáng / Tối.
+- **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
+  ảnh hover-zoom và bảng giá ba gói.
+
+Mỗi bài là một thư mục độc lập, chạy được ngay bằng cách mở `index.html`, không cần build và
+không dùng thư viện ngoài. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô
+tả cách sử dụng toàn bộ repo.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -17,12 +32,12 @@ cse122-2551261024/
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
 │   ├── css/style.css    # Nền đen #000000, animation nhấp nháy, thẻ lời chào
 │   ├── js/script.js     # Math.floor(n / 10), n % 10 và setInterval 1000 ms
-│   └── images/          # 00.gif - 09.gif, haichan.gif — chữ số LED tự sinh
+│   └── images/          # 00.gif - 09.gif, haicham.gif — chữ số LED tự sinh
 ├── ex14/                # Bài 14 — Trang chuyên đề "6 Kỳ quan Thiên nhiên Việt Nam"
 │   ├── index.html       # Trang chính, nạp CSS bằng <link rel="stylesheet">
 │   ├── css/style.css    # Biến màu, lưới 3 cột, responsive, dark mode
 │   ├── js/script.js     # Mảng dữ liệu WONDER_DATA + hàm kết xuất lưới
-│   └── images/          # Ảnh minh họa, tên viết thường, không dấu
+│   └── images/          # 1-vinh-ha-long.jpg … 6-phong-nha.jpg (dùng lại ảnh bài 11)
 ├── ex15/                # Bài 15 — Ứng dụng Máy tính bỏ túi (Calculator)
 │   ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
 │   ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
@@ -38,11 +53,11 @@ cse122-2551261024/
 ├── ex18/                # Bài 18 — Bài viết "Bông điên điển" 2 cột
 │   ├── index.html       # Tiêu đề 2 dòng, 2 đoạn văn, aside "Hương vị miền Nam"
 │   ├── css/style.css    # Lưới 2fr/1fr, drop cap, danh sách columns: 2
-│   └── images/          # dien-dien.jpg — ảnh bông điên điển trên sông
+│   └── images/          # diendien.jpg — ảnh bông điên điển trên sông
 ├── ex19/                # Bài 19 — Trang địa danh "Mũi Né"
 │   ├── index.html       # Cột trái 300px là ảnh, cột phải là tiêu đề + nội dung
 │   ├── css/style.css    # Lưới 300px/1fr, tiêu đề #c9a227 có text-shadow
-│   └── images/          # mui-ne.jpg — ảnh đồi cát Mũi Né lúc hoàng hôn
+│   └── images/          # muine.jpg — ảnh đồi cát Mũi Né lúc hoàng hôn
 ├── ex20/                # Bài 20 — Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter
 │   ├── index.html       # 13 radio ẩn + nhãn nút bấm, khung ảnh và <filter id="sao">
 │   ├── css/style.css    # filter/transform cho 13 hiệu ứng, background-clip: text
@@ -50,7 +65,7 @@ cse122-2551261024/
 ├── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
 │   ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
 │   ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
-│   └── images/          # logo.gif, nen-banner.jpg, qcao-1.gif, qcao-2.gif tự tạo
+│   └── images/          # logo.gif, nen_banner.jpg, qcao1.gif, qcao2.gif tự tạo
 ├── ex22/                # Bài 22 — Chuyển đổi giao diện Sáng / Tối (CSS Variables & JS)
 │   ├── index.html       # .thanh-dau chứa tiêu đề và .cong-tat 64x32, ba thẻ .the
 │   ├── css/style.css    # Bảng màu :root / body.toi, transition 0.35s
@@ -69,22 +84,36 @@ Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của 
 
 ## Bài 13 — Đồng hồ số điện tử
 
-Khung `.dong-ho` nền `#000000`, bo góc 12px, chứa 8 thẻ `<img>`: 6 ảnh chữ số
-`images/00.gif` … `images/09.gif` cho giờ – phút – giây và 2 ảnh `images/haichan.gif`
-làm dấu hai chấm nhấp nháy (`@keyframes nhap-nhay`, chu kỳ 1s).
+**Mô tả.** Khung `.dong-ho` nền `#000000`, bo góc 12px, chứa 8 thẻ `<img>`: 6 ảnh chữ số
+`images/00.gif` … `images/09.gif` cho giờ – phút – giây và 2 ảnh `images/haicham.gif`
+làm dấu hai chấm nhấp nháy (`@keyframes nhap-nhay`, chu kỳ 1s). Bên dưới là thẻ
+`.card-loi-chao` chứa `<h1 class="loi-chao" id="loi-chao">` đổi câu chào theo giờ hệ thống.
 
-Mỗi giây, `setInterval(() => capNhatDongHo(), 1000)` gọi lại hàm đọc `new Date()` rồi
-tách từng cặp chữ số:
+**Cách hoạt động.** Mỗi giây, hàm `capNhatDongHo()` đọc `new Date()` rồi tách từng cặp chữ số
+theo đúng công thức đề yêu cầu:
 
 ```js
 hangChuc   = Math.floor(giaTri / 10);  // 22 -> 2
 hangDonVi  = giaTri % 10;              // 22 -> 2
 ```
 
-Kèm theo đó, khối `.loi-chao` đổi câu chào theo giờ hệ thống: trước 12h là
-"Chào buổi sáng", 12–14h "Chào buổi trưa", 14–18h "Chào buổi chiều", còn lại
-"Chào buổi tối". Vùng `role="timer"` cũng cập nhật `aria-label` dạng `22:48:51`
-để trình đọc màn hình nắm được giờ.
+Lần cập nhật đầu tiên được căn đúng mốc giây kế tiếp bằng
+`1000 - (Date.now() % 1000)`, sau đó mới lặp bằng `setInterval(…, 1000)`, nên đồng hồ không bị
+trôi giây về lâu dài.
+
+**Ba lời chào** đúng đặc tả, mỗi câu đều kết thúc bằng dấu chấm than: trước 12h là
+"Chào buổi sáng!", 12h đến trước 18h là "Chào buổi chiều!", còn lại là "Chào buổi tối!".
+Chuỗi mặc định viết sẵn trong HTML cũng có dấu `!` để trang trông giống kết quả ngay cả trước
+khi JavaScript chạy.
+
+**Dự phòng khi thiếu ảnh.** Mỗi thẻ `<img>` được gắn listener `error`; nếu ảnh GIF không tải
+được, khung đồng hồ thêm class `.mat-anh` và CSS chuyển sang hiển thị `<span class="du-phong">`
+chứa giờ dạng chữ `22:48:51` màu đỏ trên nền đen. Trang vì thế vẫn dùng được khi thiếu tài
+nguyên.
+
+Vùng `role="timer"` cũng cập nhật `aria-label` dạng `Đồng hồ số 22:48:51` để trình đọc màn
+hình nắm được giờ.
+
 
 ## Bài 14 — 6 Kỳ quan Thiên nhiên Việt Nam
 
@@ -155,7 +184,8 @@ cập nhật `aria-invalid` và tự chuyển tiêu điểm về ô sai đầu t
 ## Bài 18 — Bài viết "Bông điên điển"
 
 Bố cục bài viết dùng `display: grid` với `grid-template-columns: 2fr 1fr` (khe 24px):
-cột trái là hai đoạn văn, cột phải là ảnh `images/dien-dien.jpg` (600×800, `loading="lazy"`)
+cột trái là hai đoạn văn, cột phải là ảnh `images/diendien.jpg` (600×800, `loading="lazy"`), tên đúng theo dòng
+"Tài nguyên hình ảnh" của đề
 bo góc 8px kèm `box-shadow`.
 Chữ cái đầu của đoạn mở đầu được thả lớn bằng `p:first-of-type::first-letter`
 (không dùng `float` cho cả các đoạn sau). Hộp `<aside>` "Hương vị miền Nam" viền
@@ -172,7 +202,7 @@ và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các
 
 > Ghi chú: đề không kèm tệp ảnh nên hai tấm ảnh này được tạo mới — bông điên điển
 > vàng rủ xuống mặt sông và đồi cát Mũi Né lúc hoàng hôn — rồi lưu đúng tên
-> `images/dien-dien.jpg`, `images/mui-ne.jpg` mà bảng cấu trúc của bài yêu cầu.
+> `images/diendien.jpg`, `images/muine.jpg` mà dòng "Tài nguyên hình ảnh" của từng bài yêu cầu.
 
 ## Bài 20 — Phòng thí nghiệm hiệu ứng ảnh (CSS3 Filter & SVG)
 
@@ -217,17 +247,18 @@ Bốn vùng `banner`, `menu`, `main`, `qc` được khai báo bằng sơ đồ v
 }
 ```
 
-Banner nền đỏ `#c62828` phủ lớp gradient lên ảnh `images/nen-banner.jpg`, bên trái là
+Banner nền đỏ `#c62828` phủ lớp gradient lên ảnh `images/nen_banner.jpg`, bên trái là
 `images/logo.gif`, bên cạnh là tiêu đề "Hệ thống bài tập Lập trình Web". Menu rộng 200px
 chuyển sắc `#c62828 → #8e0000` với 4 liên kết, mọi `href` đều trỏ tới id có thật trong
-trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao-1.gif`, `qcao-2.gif`.
+trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao1.gif`, `qcao2.gif`.
 `@media (max-width: 768px)` đổi sơ đồ về `"banner" "menu" "main" "qc"` một cột.
 
-> Tên tệp ảnh được viết lại theo quy tắc đặt tên của đề (`Logo.gif` → `logo.gif`,
-> `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). Cả bốn tệp đều là ảnh
+> Tên tệp ảnh giữ nguyên theo đề, chỉ viết hoa thành chữ thường cho hợp quy tắc đặt tên của
+> môn học (`Logo.gif` → `logo.gif`, `Nen_banner.jpg` → `nen_banner.jpg`, `Qcao1.gif` → `qcao1.gif`).
+> Cả bốn tệp đều là ảnh
 > tự tạo cho riêng bài này: `nen-banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày có cầu
 > Rồng, phủ lên bằng gradient đỏ `rgba(198,40,40,.9)` nên banner vẫn đỏ đúng mẫu nhưng thấy
-> rõ lớp ảnh nền. Đường dẫn trong CSS viết `url("../images/nen-banner.jpg")` vì tệp
+> rõ lớp ảnh nền. Đường dẫn trong CSS viết `url("../images/nen_banner.jpg")` vì tệp
 > `style.css` nằm trong thư mục `css/`.
 
 ## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
@@ -344,10 +375,23 @@ sau giữ nguyên tên và tệp ảnh của bài trước:
 | Bài 5 → Bài 20 | Hoa hồng | `ex05/images/Rose.gif` → `ex20/images/hoahong.gif` |
 
 Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và giữ đúng tên đề yêu cầu: chữ số LED
-`00.gif` - `09.gif`, `haichan.gif` (bài 13); `nen.gif` (bài 12); `dien-dien.jpg` (bài 18);
-`mui-ne.jpg` (bài 19); `logo.gif`, `nen-banner.jpg`, `qcao-1.gif`, `qcao-2.gif` (bài 21).
+`00.gif` - `09.gif`, `haicham.gif` (bài 13); `nen.gif` (bài 12); `diendien.jpg` (bài 18);
+`muine.jpg` (bài 19); `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif` (bài 21).
+Riêng bài 14 và bài 23 dùng lại nguyên tên đánh số `1-vinh-ha-long.jpg` … `6-phong-nha.jpg` của bài 11.
 
-## Cách chạy
+## Cài đặt (Installation)
+
+Repo chỉ gồm tệp tĩnh nên không cần cài dependency.
+
+```bash
+git clone https://github.com/hieuncbds28/cse122-2551261024.git
+cd cse122-2551261024
+```
+
+Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
+tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
+
+## Cách chạy (Usage)
 
 - **Cách 1 (nhanh nhất):** mở trực tiếp `ex<n>/index.html` bằng trình duyệt.
 - **Cách 2 (Live Server):** chuột phải vào `index.html` → *Open with Live Server*.
@@ -355,8 +399,12 @@ Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và g
   `python -m http.server 8000`) trong thư mục repo rồi mở
   `http://localhost:8000/ex16/`.
 
-## Sinh viên thực hiện
+## Tác giả / Liên hệ (Author / Contact)
 
-- MSSV: **2551261024**
-- Môn học: CSE122 — Lập trình ứng dụng Web
-- Email: hieuncbds28@gmail.com
+- **Sinh viên:** hieuncbds28
+- **MSSV:** 2551261024
+- **Môn học:** CSE122 — Lập trình ứng dụng Web
+- **Email:** hieuncbds28@gmail.com
+- **GitHub:** https://github.com/hieuncbds28/cse122-2551261024
+
+Góp ý hoặc yêu cầu hỗ trợ có thể gửi qua email trên hoặc mở Issue trong repository.
