@@ -11,7 +11,7 @@ cấu trúc bắt buộc trong đề.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex21)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex13 - ex24)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -47,10 +47,21 @@ cse122-2551261024/
 │   ├── index.html       # 13 radio ẩn + nhãn nút bấm, khung ảnh và <filter id="sao">
 │   ├── css/style.css    # filter/transform cho 13 hiệu ứng, background-clip: text
 │   └── images/          # Đề bài không cung cấp hoahong.gif
-└── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
-    ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
-    ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
-    └── images/          # Đề bài không cung cấp logo.gif, nen-banner.jpg, qcao-*.gif
+├── ex21/                # Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
+│   ├── index.html       # banner / menu / main / qc, liên kết menu có đích thật
+│   ├── css/style.css    # grid-template-areas, menu gradient, @media gộp 1 cột
+│   └── images/          # Đề bài không cung cấp logo.gif, nen-banner.jpg, qcao-*.gif
+├── ex22/                # Bài 22 — Chuyển đổi giao diện Sáng / Tối (CSS Variables & JS)
+│   ├── index.html       # .thanh-dau chứa tiêu đề và .cong-tat 64x32, ba thẻ .the
+│   ├── css/style.css    # Bảng màu :root / body.toi, transition 0.35s
+│   └── js/script.js     # toggleTheme() thêm/xóa .toi trên <body>
+├── ex23/                # Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
+│   ├── index.html       # Lưới .luoi-anh 6 figure .anh, mỗi ảnh có .lop-phu
+│   ├── css/style.css    # overflow: hidden, scale(1.12) khi hover, gradient overlay
+│   └── images/          # Đề bài không cung cấp 1-vinh-ha-long.jpg - 6-phong-nha.jpg
+└── ex24/                # Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+    ├── index.html       # Ba thẻ .goi, gói giữa mang thêm class .hot
+    └── css/style.css    # repeat(3, 1fr), translateY(-10px), nút thẳng hàng đáy
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -214,7 +225,61 @@ trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao-1.gif`, `qcao-2.gif`.
 > `Nen_banner.jpg` → `nen-banner.jpg`, `Qcao1.gif` → `qcao-1.gif`). Đề không kèm tệp ảnh
 > nên trình duyệt hiển thị dòng `alt` — đúng như ảnh mẫu.
 
-## Kỹ thuật áp dụng chung cho ex13 - ex21
+## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
+
+Bảng màu khai báo một lần trong `:root` (chế độ Sáng) và được ghi đè trong `body.toi`
+(chế độ Tối), không phải viết lại quy tắc chọn phần tử:
+
+| Biến | Sáng `:root` | Tối `body.toi` |
+| --- | --- | --- |
+| `--nen` | `#ffffff` | `#0f172a` |
+| `--chu` | `#0f172a` | `#e2e8f0` |
+| `--the` | `#f1f5f9` | `#1e293b` |
+| `--vien` | `#e2e8f0` | `#334155` |
+| `--nhan` | `#2563eb` | `#60a5fa` |
+
+`.thanh-dau` dùng Flexbox `justify-content: space-between`: bên trái là tiêu đề
+"Chế độ Tối / Sáng", bên phải là `.cong-tat` hình viên thuốc **64px × 32px** với chấm tròn
+trắng 26px trượt `translateX(32px)`. `js/script.js` có `toggleTheme()` thêm/xóa `.toi` trên
+`<body>`, đồng bộ `aria-checked` và lưu lựa chọn vào `localStorage`. Mọi thuộc tính đổi màu
+đều mang `transition: 0.35s` nên bảng màu tan dần chứ không giật;
+`@media (prefers-reduced-motion: reduce)` tắt hiệu ứng này.
+
+## Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
+
+```css
+.luoi-anh { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.anh { position: relative; overflow: hidden; border-radius: 12px; }
+.anh img { height: 180px; object-fit: cover; transition: transform 0.45s ease; }
+.anh:hover img { transform: scale(1.12); }
+.lop-phu {
+  position: absolute;
+  inset: auto 0 0 0;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+}
+```
+
+`overflow: hidden` trên khung giữ phần ảnh phóng to nằm gọn trong bo góc 12px; `.lop-phu`
+chuyển sắc từ trong suốt xuống đen làm nổi tên địa danh màu trắng. Lưới rút về 2 cột ở
+`≤ 900px` và 1 cột ở `≤ 600px`.
+
+## Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+
+Mỗi thẻ `.goi` là một cột Flexbox và `.goi__danh-sach { flex: 1 }` chiếm hết phần trống, nhờ đó
+ba nút "Bắt đầu", "Đăng ký ngay", "Liên hệ" nằm thẳng hàng ở đáy dù số dòng khác nhau. Gói giữa
+mang thêm class `.hot`:
+
+```css
+.goi.hot {
+  border: 2px solid #4f46e5;
+  transform: translateY(-10px);
+  box-shadow: 0 18px 34px rgba(79, 70, 229, 0.22);
+}
+```
+
+`@media (max-width: 768px)` đổi `repeat(3, 1fr)` về `1fr` và bỏ `translateY` của gói Pro.
+
+## Kỹ thuật áp dụng chung cho ex13 - ex24
 
 - **Biến CSS**: mọi màu sắc, khoảng cách, bán kính bo góc khai báo một lần trong `:root`.
 - **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
@@ -247,9 +312,14 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 | Bài 19 — Mũi Né | ![Giao diện bài 19](screenshots/ex19.png) |
 | Bài 20 — Hiệu ứng ảnh | ![Giao diện bài 20](screenshots/ex20.png) |
 | Bài 21 — Cổng thông tin Grid | ![Giao diện bài 21](screenshots/ex21.png) |
+| Bài 22 — Chế độ Tối (mặc định) | ![Giao diện bài 22 chế độ Tối](screenshots/ex22.png) |
+| Bài 22 — Chế độ Sáng (sau khi bật nút) | ![Giao diện bài 22 chế độ Sáng](screenshots/ex22-sang.png) |
+| Bài 23 — Thư viện ảnh Hover | ![Giao diện bài 23](screenshots/ex23.png) |
+| Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
 
-Bài 13, 18, 19, 20, 21 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
-tệp ảnh, và ảnh mẫu trong đề cũng hiển thị như vậy.
+Bài 13, 18, 19, 20, 21, 23 xuất hiện ảnh vỡ kèm chữ `alt` là **đúng chủ đích**: đề bài không kèm
+tệp ảnh, và trang vẫn tham chiếu đúng tên tệp mà đề quy định (`images/1-vinh-ha-long.jpg`, …) để
+chỉ cần thả ảnh vào thư mục `images/` là giao diện hiện đủ.
 
 ## Cách chạy
 
