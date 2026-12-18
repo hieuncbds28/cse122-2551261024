@@ -95,3 +95,21 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #eaeaea;
+  }
+
+  .card-loi-chao {
+    background-color: #1f1f1f;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  .loi-chao {
+    color: #ff6b6b;
+  }
+}
