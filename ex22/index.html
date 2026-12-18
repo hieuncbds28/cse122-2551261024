@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 22 - CSE122: Chuyển đổi giao diện Sáng / Tối bằng CSS Custom Properties khai báo trong :root và ghi đè ở body.toi, nút toggle hình viên thuốc điều khiển bằng JavaScript, màu chuyển mượt nhờ transition.">
+  <title>Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables &amp; JS | CSE122</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="toi">
+  <main class="trang">
+
+    <header class="thanh-dau">
+      <h1 class="thanh-dau__tieu-de">Chế độ Tối / Sáng</h1>
+      <button class="cong-tat" id="cong-tat" type="button" role="switch" aria-checked="true" aria-label="Chuyển sang chế độ Sáng">
+        <span class="cong-tat__nut"></span>
+      </button>
+    </header>
+
+    <section class="danh-sach-the" aria-label="Ba kỹ thuật chính của bài">
+      <article class="the">
+        <h2 class="the__tieu-de">Biến CSS (CSS Variables)</h2>
+        <p class="the__noi-dung">
+          Toàn bộ màu sắc được khai báo trong <code>:root</code> cho chế độ Sáng và ghi đè
+          bằng class <code>.toi</code> trên thẻ <code>&lt;body&gt;</code> cho chế độ Tối.
+        </p>
+      </article>
+
+      <article class="the">
+        <h2 class="the__tieu-de">Chuyển đổi bằng JavaScript</h2>
+        <p class="the__noi-dung">
+          Hàm <code>toggleTheme()</code> thêm/xóa <code>.toi</code> lên thẻ
+          <code>&lt;body&gt;</code> — một thao tác đổi toàn bộ bảng màu, không phải sửa CSS.
+        </p>
+      </article>
+
+      <article class="the">
+        <h2 class="the__tieu-de">Chuyển màu mượt</h2>
+        <p class="the__noi-dung">
+          Dùng <code>transition</code> lên tất cả màu nền và màu chữ thay đổi để giao diện
+          tan dần, không bị giật hình.
+        </p>
+      </article>
+    </section>
+
+  </main>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
