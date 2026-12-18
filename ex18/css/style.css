@@ -69,8 +69,12 @@ body {
 }
 
 .anh-bai {
+  display: block;
+  width: 100%;
   max-width: 100%;
+  height: auto;
   border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   color: var(--chu-phu);
   font-size: 14px;
   font-style: italic;
