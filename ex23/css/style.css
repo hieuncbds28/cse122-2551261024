@@ -7,7 +7,7 @@
 }
 
 :root {
-  --nen: #f6f7f9;
+  --nen: #f7faff;
   --chu: #16202a;
   --phu: #5b6672;
   --khung: #ffffff;
@@ -16,7 +16,7 @@
 
 body {
   margin: 0;
-  padding: 36px 20px 60px;
+  padding: 28px 20px 60px;
   background-color: var(--nen);
   color: var(--chu);
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -24,7 +24,7 @@ body {
 }
 
 .trang {
-  max-width: 1080px;
+  max-width: 1050px;
   margin: 0 auto;
 }
 
@@ -42,7 +42,7 @@ body {
 .gioi-thieu__phu {
   margin: 0;
   color: var(--phu);
-  font-size: 0.92rem;
+  font-size: 0.97rem;
 }
 
 /* Lưới 3 cột */
