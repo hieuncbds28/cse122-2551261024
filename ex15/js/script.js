@@ -5,7 +5,7 @@ const ketQuaEl = document.getElementById("ket-qua");
 const thongBaoEl = document.getElementById("thong-bao");
 const cacNut = Array.from(document.querySelectorAll(".nut"));
 
-const phep_toan = ["+", "-", "×", "÷", "%"];
+const cacPhep = ["+", "-", "×", "÷", "%"];
 const dau = { "*": "×", "/": "÷" };
 
 const mayTinh = {
@@ -16,7 +16,7 @@ const mayTinh = {
 
 /* ---------- Bộ tính biểu thức (ưu tiên phép nhân/chia) ---------- */
 
-function tachToken(bieuThuc) {
+const tachToken = (bieuThuc) => {
   const tokens = [];
   let so = "";
 
@@ -40,16 +40,16 @@ function tachToken(bieuThuc) {
 
   luuSo();
   return tokens;
-}
+};
 
-function tinhBieuThuc(bieuThuc) {
+const tinhBieuThuc = (bieuThuc) => {
   const tokens = tachToken(bieuThuc);
   let viTri = 0;
 
   const xem = () => tokens[viTri];
   const lay = () => tokens[viTri++];
 
-  function thuaSo() {
+  const thuaSo = () => {
     const token = xem();
     if (!token) {
       throw new Error("Bieu thuc thieu so hang");
@@ -60,22 +60,22 @@ function tinhBieuThuc(bieuThuc) {
     }
     if (token.loai === "toanTu" && token.giaTri === "(") {
       lay();
-      const ketQua = tong();
+      const ketQuaTrong = tong();
       const dong = xem();
       if (!dong || dong.giaTri !== ")") {
         throw new Error("Thieu dau dong");
       }
       lay();
-      return ketQua;
+      return ketQuaTrong;
     }
     if (token.loai === "so") {
       lay();
       return token.giaTri;
     }
     throw new Error("Bieu thuc sai cu phap");
-  }
+  };
 
-  function nhanChia() {
+  const nhanChia = () => {
     let ketQua = thuaSo();
     let token = xem();
     while (token && (token.giaTri === "×" || token.giaTri === "÷" || token.giaTri === "%")) {
@@ -94,9 +94,9 @@ function tinhBieuThuc(bieuThuc) {
       token = xem();
     }
     return ketQua;
-  }
+  };
 
-  function tong() {
+  const tong = () => {
     let ketQua = nhanChia();
     let token = xem();
     while (token && (token.giaTri === "+" || token.giaTri === "-")) {
@@ -106,7 +106,7 @@ function tinhBieuThuc(bieuThuc) {
       token = xem();
     }
     return ketQua;
-  }
+  };
 
   const ketQua = tong();
   if (viTri !== tokens.length || !Number.isFinite(ketQua)) {
@@ -117,18 +117,18 @@ function tinhBieuThuc(bieuThuc) {
 
 /* ---------- Hiển thị ---------- */
 
-function veManHinh() {
+const veManHinh = () => {
   phepTinhEl.textContent = mayTinh.bieuThuc || " ";
   ketQuaEl.textContent = mayTinh.ketQua;
-}
+};
 
-function thongBao(noiDung) {
+const thongBao = (noiDung) => {
   thongBaoEl.textContent = noiDung;
-}
+};
 
 /* ---------- Xử lý một phím bấm ---------- */
 
-function nhanPhim(key) {
+const nhanPhim = (key) => {
   if (/^[0-9.]$/.test(key)) {
     if (mayTinh.vuaTinh) {
       mayTinh.bieuThuc = "";
@@ -136,13 +136,13 @@ function nhanPhim(key) {
     }
     mayTinh.bieuThuc += key;
     thongBao(`Da nhan ${key}`);
-  } else if (phep_toan.includes(key) || key === "(" || key === ")") {
+  } else if (cacPhep.includes(key) || key === "(" || key === ")") {
     if (mayTinh.vuaTinh) {
       mayTinh.bieuThuc = mayTinh.ketQua === "Lỗi" ? "" : mayTinh.ketQua;
       mayTinh.vuaTinh = false;
     }
     const kyTuCuoi = mayTinh.bieuThuc.slice(-1);
-    if (phep_toan.includes(kyTuCuoi) && phep_toan.includes(key)) {
+    if (cacPhep.includes(kyTuCuoi) && cacPhep.includes(key)) {
       mayTinh.bieuThuc = mayTinh.bieuThuc.slice(0, -1) + key;
     } else {
       mayTinh.bieuThuc += key;
@@ -174,7 +174,7 @@ function nhanPhim(key) {
   }
 
   veManHinh();
-}
+};
 
 /* ---------- Nút bấm trên màn hình ---------- */
 
@@ -193,7 +193,7 @@ document.addEventListener("keydown", (suKien) => {
     key = "C";
   } else if (dau[key]) {
     key = dau[key];
-  } else if (!/^[0-9.]$/.test(key) && !phep_toan.includes(key) && !"(,)".includes(key) && key !== "Backspace") {
+  } else if (!/^[0-9.]$/.test(key) && !cacPhep.includes(key) && !"(,)".includes(key) && key !== "Backspace") {
     return;
   }
 
