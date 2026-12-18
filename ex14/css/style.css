@@ -4,7 +4,7 @@
   --green-dark: #1b5e20;
   --green-main: #2e7d32;
   --green-soft: #e8f5e9;
-  --gold: #ffe8b8;
+  --gold: #ffeb3b;
   --text: #333333;
   --border-light: #e6e6e6;
   --grid-gap: 18px;
@@ -176,6 +176,15 @@ body {
   }
 
   .wonder-card__text {
+    color: #d7e8d8;
+  }
+
+  .wonder-card__title {
+    color: #81c784;
+  }
+
+  .wonders__fallback {
+    background-color: #1b2a1c;
     color: #d7e8d8;
   }
 }
