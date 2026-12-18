@@ -27,7 +27,7 @@ const quyTac = [
       const value = giaTri.trim();
       if (value === "") return "Không được để trống";
       if (!value.includes("@")) return "Email không hợp lệ (thiếu ký tự @)";
-      if (!mauEmail.test(value)) return "Email không hợp lệ (thiếu tên miền, ví dụ nv@tlu.edu.vn)";
+      if (!mauEmail.test(value)) return "Email không hợp lệ (thiếu tên miền)";
       return null;
     }
   },
