@@ -5,7 +5,9 @@ const ketQuaEl = document.getElementById("ket-qua");
 const thongBaoEl = document.getElementById("thong-bao");
 const cacNut = Array.from(document.querySelectorAll(".nut"));
 
-const cacPhep = ["+", "-", "×", "÷", "%"];
+const danhSachPhim = cacNut.map((nut) => nut.dataset.key);
+const cacPhep = "+-×÷%".split("").filter((kyTu) => danhSachPhim.includes(kyTu));
+const nutTheoPhim = cacNut.reduce((banDo, nut) => banDo.set(nut.dataset.key, nut), new Map());
 const dau = { "*": "×", "/": "÷" };
 
 const mayTinh = {
@@ -136,7 +138,7 @@ const nhanPhim = (key) => {
     }
     mayTinh.bieuThuc += key;
     thongBao(`Da nhan ${key}`);
-  } else if (cacPhep.includes(key) || key === "(" || key === ")") {
+  } else if (cacPhep.includes(key) || "(,)".includes(key)) {
     if (mayTinh.vuaTinh) {
       mayTinh.bieuThuc = mayTinh.ketQua === "Lỗi" ? "" : mayTinh.ketQua;
       mayTinh.vuaTinh = false;
@@ -193,7 +195,7 @@ document.addEventListener("keydown", (suKien) => {
     key = "C";
   } else if (dau[key]) {
     key = dau[key];
-  } else if (!/^[0-9.]$/.test(key) && !cacPhep.includes(key) && !"(,)".includes(key) && key !== "Backspace") {
+  } else if (key !== "Backspace" && !danhSachPhim.includes(key)) {
     return;
   }
 
@@ -203,7 +205,7 @@ document.addEventListener("keydown", (suKien) => {
 
   suKien.preventDefault();
 
-  const nut = cacNut.find((item) => item.dataset.key === key);
+  const nut = nutTheoPhim.get(key);
   if (nut) {
     nut.classList.add("is-active");
     setTimeout(() => nut.classList.remove("is-active"), 120);
