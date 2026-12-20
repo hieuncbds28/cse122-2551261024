@@ -126,62 +126,130 @@ Toàn bộ thay đổi trên giữ nguyên giao diện ở chế độ sáng: �
 
 ## Bài 13 — Đồng hồ số điện tử
 
-**Mô tả.** Khung `.dong-ho` nền `#000000`, bo góc 12px, chứa 8 thẻ `<img>`: 6 ảnh chữ số
-`images/00.gif` … `images/09.gif` cho giờ – phút – giây và 2 ảnh `images/haicham.gif`
-làm dấu hai chấm nhấp nháy (`@keyframes nhap-nhay`, chu kỳ 1s). Bên dưới là thẻ
-`.card-loi-chao` chứa `<h1 class="loi-chao" id="loi-chao">` đổi câu chào theo giờ hệ thống.
+![Giao diện bài 13](screenshots/ex13.png)
 
-**Cách hoạt động.** Mỗi giây, hàm `capNhatDongHo()` đọc `new Date()` rồi tách từng cặp chữ số
-theo đúng công thức đề yêu cầu:
+**Mục tiêu.** Hiển thị giờ – phút – giây dạng đồng hồ LED nền đen và đổi câu chào theo thời
+điểm trong ngày. Trang dùng 8 thẻ `<img>`: 6 ảnh chữ số `images/00.gif` … `images/09.gif`
+và 2 ảnh `images/haicham.gif` làm dấu hai chấm.
+
+**Bố cục.** Khung `.dong-ho` là khối Flexbox nền `#000000`, bo góc 12px, các chữ số cách nhau
+qua `gap: var(--khe-chu-so)`. Bên dưới là `.card-loi-chao` chứa `<h1 class="loi-chao" id="loi-chao">`.
+
+```css
+:root { --den: #000000; --khe-chu-so: 6px; }
+
+.dong-ho {
+  display: flex;
+  background-color: var(--den);
+  border-radius: 12px;
+}
+```
+
+**Kỹ thuật.** Mỗi giây `capNhatDongHo()` đọc `new Date()` rồi tách từng cặp chữ số theo đúng
+công thức đề bài cho:
 
 ```js
 hangChuc   = Math.floor(giaTri / 10);  // 22 -> 2
 hangDonVi  = giaTri % 10;              // 22 -> 2
 ```
 
-Lần cập nhật đầu tiên được căn đúng mốc giây kế tiếp bằng
-`1000 - (Date.now() % 1000)`, sau đó mới lặp bằng `setInterval(…, 1000)`, nên đồng hồ không bị
-trôi giây về lâu dài.
+Lần cập nhật đầu được căn đúng mốc giây kế tiếp bằng `1000 - (Date.now() % 1000)`, sau đó mới
+lặp `setInterval(…, 1000)`, nên đồng hồ không bị trôi giây về lâu dài.
 
-**Ba lời chào** đúng đặc tả, mỗi câu đều kết thúc bằng dấu chấm than: trước 12h là
-"Chào buổi sáng!", 12h đến trước 18h là "Chào buổi chiều!", còn lại là "Chào buổi tối!".
-Chuỗi mặc định viết sẵn trong HTML cũng có dấu `!` để trang trông giống kết quả ngay cả trước
-khi JavaScript chạy.
+**Tương tác.** Trang chạy hoàn toàn tự động, không cần thao tác. Cứ mỗi giây 6 ảnh chữ số đổi
+`src`, dấu hai chấm nhấp nháy theo `@keyframes nhap-nhay` chu kỳ 1s, còn câu chào chỉ đổi khi
+giờ bước sang một khung mới.
 
-**Dự phòng khi thiếu ảnh.** Mỗi thẻ `<img>` được gắn listener `error`; nếu ảnh GIF không tải
-được, khung đồng hồ thêm class `.mat-anh` và CSS chuyển sang hiển thị `<span class="du-phong">`
-chứa giờ dạng chữ `22:48:51` màu đỏ trên nền đen. Trang vì thế vẫn dùng được khi thiếu tài
-nguyên.
+**Chi tiết xử lý.**
 
-Vùng `role="timer"` cũng cập nhật `aria-label` dạng `Đồng hồ số 22:48:51` để trình đọc màn
-hình nắm được giờ.
-
+- **Ba lời chào** đúng đặc tả, mỗi câu kết thúc bằng dấu chấm than: trước 12h là
+  "Chào buổi sáng!", 12h đến trước 18h là "Chào buổi chiều!", còn lại là "Chào buổi tối!".
+  Chuỗi viết sẵn trong HTML cũng có dấu `!` nên trang giống kết quả ngay cả trước khi JavaScript chạy.
+- **Dự phòng khi thiếu ảnh.** Mỗi `<img>` gắn listener `error`; nếu GIF không tải được, khung
+  thêm class `.mat-anh` và CSS chuyển sang hiển thị `<span class="du-phong">` chứa giờ dạng chữ
+  `22:48:51` màu đỏ trên nền đen.
+- **Responsive.** `@media (max-width: 480px)` giảm bề rộng chữ số xuống 38px và bớt padding của khung.
+- **Chế độ tối.** `@media (prefers-color-scheme: dark)` đổi nền trang, giữ nguyên mặt đồng hồ đen.
+- **Tiếp cận.** Vùng `role="timer"` cập nhật `aria-label` dạng `Đồng hồ số 22:48:51`; khối
+  `:focus-visible` giữ viền tiêu điểm cho các phần tử có thể focus.
+- **Giảm hiệu ứng.** `@media (prefers-reduced-motion: reduce)` tắt nhịp nhấp nháy của dấu hai chấm.
 
 ## Bài 14 — 6 Kỳ quan Thiên nhiên Việt Nam
 
-Giao diện được kết xuất từ mảng dữ liệu `WONDER_DATA` trong `js/script.js`:
-Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long,
-Động Phong Nha.
+![Giao diện bài 14](screenshots/ex14.png)
 
-Header nền `#2E7D32` chữ vàng `#FFEB3B` căn giữa, đoạn dẫn nhập in nghiêng `#1B5E20`
-có đường kẻ chân, lưới CSS Grid 3 cột × 2 hàng (khe 18px), thẻ viền `1px solid #e6e6e6`
-bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân `3px solid #2E7D32`.
-Ở chế độ tối, tiêu đề thẻ chuyển sang `#81c784` để giữ tương phản trên nền `#1b2a1c`.
+**Mục tiêu.** Trưng bày sáu kỳ quan — Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan,
+Đồng bằng sông Cửu Long, Động Phong Nha — dưới dạng lưới thẻ, nội dung lấy từ dữ liệu thay vì
+gõ cứng trong HTML.
+
+**Bố cục.** Header nền `#2E7D32` chữ vàng `#FFEB3B` căn giữa, đoạn dẫn nhập `.intro` in nghiêng
+`#1B5E20` có đường kẻ chân, bên dưới là `.wonders__grid`:
+
+```css
+.wonders__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);           /* 18px */
+}
+
+.wonder-card:hover,
+.wonder-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+```
+
+Mỗi thẻ `.wonder-card` viền `1px solid #e6e6e6`, bo góc 8px; ảnh cao 150px dùng
+`object-fit: cover` kèm viền chân `3px solid #2E7D32`.
+
+**Kỹ thuật.** Toàn bộ lưới dựng từ mảng `WONDER_DATA` qua `map` và DOM API — không nối chuỗi
+`innerHTML`, nên tiêu đề trùng ký tự đặc biệt vẫn an toàn:
+
+```js
+const createCard = (wonder) => {
+  const card = document.createElement("article");
+  const title = document.createElement("h3");
+  title.textContent = `${wonder.id}. ${wonder.name}`;
+  return card;
+};
+
+const renderWonders = () =>
+  grid.replaceChildren(...WONDER_DATA.map((wonder) => createCard(wonder)));
+```
+
+**Tương tác.** Rê chuột hoặc đưa tiêu điểm bàn phím vào thẻ làm thẻ nâng lên 3px và hiện bóng đổ;
+ngoài ra trang không có thao tác nào khác.
+
+**Chi tiết xử lý.**
+
+- **Ảnh dùng lại từ bài 11.** Sáu tệp giữ nguyên tên đánh số `1-vinh-ha-long.jpg` …
+  `6-phong-nha.jpg` của bài 11 vì đề bài 14 không liệt kê lại tài nguyên.
+- **Responsive.** Hai breakpoint: `≤ 860px` lưới còn 2 cột, `≤ 560px` còn 1 cột.
+- **Chế độ tối.** Tiêu đề thẻ chuyển sang `#81c784` trên nền `#1b2a1c` để giữ tương phản.
+- **Tiếp cận.** Lưới đặt `aria-label`, mỗi thẻ là `<article>`; khối `:focus-visible` vừa bổ sung
+  bảo đảm viền tiêu điểm thấy được trên cả hai chế độ màu.
 
 ## Bài 15 — Máy tính bỏ túi
 
 ![Giao diện bài 15](screenshots/ex15.png)
 
-Bàn phím là lưới CSS Grid `repeat(4, 1fr)` gồm **20 nút xếp đúng 4 cột × 5 hàng**: hàng cuối
-là `0`, `.`, `%`, `=`. Nhóm phép tính đủ bảy nút `+ − × ÷ % ( )` theo đặc tả, tất cả mang
-class `.nut--phep` và `data-key` riêng. Màn hình `.man-hinh` nền `#022c22`, chữ `#4ade80`,
-phông monospace, căn phải, gồm hai dòng: `.phep-tinh` (biểu thức đang nhập) và `.ket-qua`
-(kết quả, cỡ chữ 34px). Ba màu chính lấy đúng mã đề bài: `--chu-xanh: #4ade80`,
-`--nut-phep: #0d6efd`, `--nut-xoa: #dc2626`.
+**Mục tiêu.** Mô phỏng máy tính bỏ túi: bàn phím đầy đủ chữ số và phép tính, màn hình hai dòng
+hiển thị biểu thức đang nhập cùng kết quả, tính toán theo quy tắc ưu tiên.
 
-`js/script.js` tự viết bộ tính biểu thức theo quy tắc ưu tiên (nhân/chia trước, cộng/trừ sau)
-thay vì dùng `eval`, nên `12 + 8 × 3` cho ra `36`, `(7 + 3) × 2` cho ra `20` và `10 % 3` cho ra `1`.
-Danh sách phím không gõ cứng mà suy ra từ chính lưới nút:
+**Bố cục.** Bàn phím là lưới CSS Grid `repeat(4, 1fr)` gồm **20 nút xếp đúng 4 cột × 5 hàng**:
+hàng cuối là `0`, `.`, `%`, `=`. Nhóm phép tính đủ bảy nút `+ − × ÷ % ( )`, tất cả mang class
+`.nut--phep` và `data-key` riêng. Màn hình `.man-hinh` nền `#022c22`, chữ `#4ade80`, phông
+monospace, căn phải, gồm hai dòng `.phep-tinh` và `.ket-qua` (cỡ chữ 34px).
+
+```css
+.ban-phim { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.man-hinh { background-color: var(--man-nen); color: var(--chu-xanh); text-align: right; }
+```
+
+**Kỹ thuật.** Ba màu chính lấy đúng mã đề bài: `--chu-xanh: #4ade80`, `--nut-phep: #0d6efd`,
+`--nut-xoa: #dc2626`. `js/script.js` tự viết bộ tính biểu thức theo quy tắc ưu tiên (nhân/chia
+trước, cộng/trừ sau) thay vì dùng `eval`, nên `12 + 8 × 3` cho ra `36`, `(7 + 3) × 2` cho ra `20`
+và `10 % 3` cho ra `1`. Danh sách phím không gõ cứng mà suy ra từ chính lưới nút:
 
 ```js
 const danhSachPhim = cacNut.map((nut) => nut.dataset.key);
@@ -191,6 +259,8 @@ const nutTheoPhim = cacNut.reduce((banDo, nut) => banDo.set(nut.dataset.key, nut
 
 Nhờ đó thêm một nút vào HTML là phím đó có ngay cả trên bàn phím vật lý.
 
+**Tương tác.**
+
 | Cách nhập | Phím |
 | --- | --- |
 | Chuột | Bấm trực tiếp vào nút trên lưới |
@@ -199,18 +269,37 @@ Nhờ đó thêm một nút vào HTML là phím đó có ngay cả trên bàn ph
 | Xóa tất cả | `Esc` hoặc `Delete` |
 | Xóa một ký tự | `Backspace` |
 
-Mỗi lần bấm, vùng `role="status"` sẽ thông báo cho trình đọc màn hình
-("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ"). Hai lớp ẩn trực quan
-`.thong-bao` và `.an-bia` dùng chung một khối CSS duy nhất.
+**Chi tiết xử lý.**
+
+- **Phím `%` đã có mặt** ở góc dưới bàn phím, đúng số ô mà đặc tả liệt kê.
+- **CSS trùng lặp đã gộp.** Hai lớp ẩn trực quan `.thong-bao` và `.an-bia` dùng chung một khối
+  duy nhất thay vì lặp lại thuộc tính.
+- **Tiếp cận.** Mỗi lần bấm, vùng `role="status"` thông báo cho trình đọc màn hình
+  ("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ"); `.nut:focus-visible` vẽ viền màu
+  `--chu-xanh`.
+- **Responsive.** `@media (max-width: 380px)` cho `.may-tinh` chiếm `width: 100%`, giảm padding còn
+  12px và hạ nút xuống cỡ chữ 17px để bàn phím 4 cột không tràn màn hình điện thoại.
+- **Chế độ tối + giảm hiệu ứng.** Cả hai khối `@media` đều có mặt như mọi bài khác.
 
 ## Bài 16 — Quản lý danh sách việc cần làm
 
 ![Giao diện bài 16](screenshots/ex16.png)
 
-Danh sách được giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và mỗi lần thay đổi,
-`js/script.js` dựng lại `<li>` bằng DOM API — không dùng `innerHTML` với chuỗi. Trang dùng
-`<main class="ung-dung">` cho toàn bộ ứng dụng và `<footer class="ung-dung__chan">` cho dòng
-đếm ở đáy thẻ.
+**Mục tiêu.** Ứng dụng thêm – hoàn thành – xoá công việc, tự đếm số việc còn lại và giữ được dữ
+liệu sau khi tải lại trang.
+
+**Bố cục.** `<main class="ung-dung">` cho toàn bộ ứng dụng và `<footer class="ung-dung__chan">`
+cho dòng đếm ở đáy thẻ. Khung `.ung-dung` rộng 600px, nền trắng, bo góc 12px, shadow
+`0 14px 34px rgba(0,0,0,0.1)`; header `.tieu-de` nền `#6d28d9` chữ trắng, padding `18px 24px`.
+
+**Kỹ thuật.** Danh sách giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và mỗi lần thay đổi,
+`js/script.js` dựng lại `<li>` bằng DOM API — không dùng `innerHTML` với chuỗi.
+
+```js
+const idKeTiep = danhSach.reduce((max, viec) => Math.max(max, viec.id), 0) + 1;
+```
+
+**Tương tác.**
 
 | Thao tác | Cách thực hiện |
 | --- | --- |
@@ -219,27 +308,42 @@ Danh sách được giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và
 | Xoá việc | Bấm nút **Xoá** (`#fde2e2` / `#b91c1c`) → phần tử bị loại khỏi mảng và khỏi DOM |
 | Đếm việc còn lại | `<footer>` luôn hiển thị đúng mẫu "Còn X việc chưa hoàn thành", kể cả khi X = 0 |
 
-Ba điểm xử lý thêm so với bản đầu:
+**Chi tiết xử lý.**
 
 - **Ô kiểm vẽ lại theo thiết kế** — `appearance: none`, khung vuông bo góc 6px, dấu tích màu
   trắng khi chọn, không dùng ô mặc định của trình duyệt.
 - **Giữ tiêu điểm bàn phím** — `veDanhSach()` ghi lại ô đang nhận focus trước khi
   `replaceChildren()`, rồi khôi phục sau khi vẽ; nếu dòng đó bị xoá thì tiêu điểm chuyển về ô nhập.
-- **Lưu trữ cục bộ** — mảng công việc được ghi vào `localStorage` sau mỗi thao tác và nạp lại
-  khi mở trang, nên tải lại không mất danh sách.
-
-Khung ứng dụng `.ung-dung` rộng 600px, nền trắng, bo góc 12px, shadow `0 14px 34px rgba(0,0,0,0.1)`;
-header `.tieu-de` nền `#6d28d9` chữ trắng, padding `18px 24px`.
+- **Lưu trữ cục bộ** — mảng công việc ghi vào `localStorage` sau mỗi thao tác và nạp lại khi mở trang.
+- **Ảnh chụp kiểm chứng lỗi.** Dòng dưới là trạng thái báo lỗi khi để ô nhập trống.
 
 ![Báo lỗi khi ô nhập trống](screenshots/ex16-trong.png)
 
+- **Responsive, chế độ tối, tiêu điểm.** Đủ ba khối `@media`; `@media (max-width: 480px)` giảm đệm
+  của trang xuống `20px 10px` và rút đệm của `.thanh-nhap`, `.danh-sach`, `.bao-loi`,
+  `.ung-dung__chan` còn 16px để khung 600px vừa màn hình điện thoại; `:focus-visible` vẽ viền cho
+  ô nhập, nút thêm và ô kiểm.
+
 ## Bài 17 — Kiểm tra dữ liệu biểu mẫu
 
-Form `Đăng ký tài khoản` nằm trong `<main class="page">`, gồm 4 trường đều mang
-`required` và `aria-required="true"`. `js/script.js` dựng bảng quy tắc `rules`, mỗi quy tắc trả
-về `null` khi hợp lệ hoặc chuỗi mô tả lỗi khi sai. Form đặt `novalidate` để trình duyệt không
-tự báo lỗi, toàn bộ phản hồi do JavaScript điều khiển. Tên class, tên biến và thuộc tính `id`
-dùng tiếng Anh (`form-card`, `field`, `message`, `status`, `rules`, `validate`) cho dễ đọc.
+![Giao diện bài 17](screenshots/ex17.png)
+
+**Mục tiêu.** Kiểm tra dữ liệu biểu mẫu đăng ký ngay phía trước khi gửi, báo lỗi riêng cho từng
+trường và phản hồi ngay khi người dùng gõ.
+
+**Bố cục.** Form `Đăng ký tài khoản` nằm trong `<main class="page">`, gồm 4 trường đều mang
+`required` và `aria-required="true"`. Form đặt `novalidate` để trình duyệt không tự báo lỗi, toàn
+bộ phản hồi do JavaScript điều khiển.
+
+**Kỹ thuật.** `js/script.js` dựng bảng quy tắc `rules`, mỗi quy tắc trả về `null` khi hợp lệ hoặc
+chuỗi mô tả lỗi khi sai. Tên class, tên biến và thuộc tính `id` dùng tiếng Anh (`form-card`,
+`field`, `message`, `status`, `rules`, `validate`) cho dễ đọc.
+
+```js
+const validateForm = () => rules.reduce((isValid, field) => validate(field) && isValid, true);
+```
+
+**Tương tác.**
 
 | Trường | Quy tắc |
 | --- | --- |
@@ -248,57 +352,142 @@ dùng tiếng Anh (`form-card`, `field`, `message`, `status`, `rules`, `validate
 | Mật khẩu | Tối thiểu 6 ký tự |
 | Xác nhận mật khẩu | Không trống, khớp chính xác với ô Mật khẩu |
 
-Ô hợp lệ nhận class `valid` (viền `#16a34a`), ô sai nhận class `invalid` (viền `#dc2626`,
-nền `#fef2f2`); dòng `.message` bên dưới hiển thị `✓ Hợp lệ` hoặc `✗ <mô tả lỗi>`.
-
 Việc kiểm tra chạy ở ba thời điểm: khi gõ (`input`), khi rời ô (`blur`) và khi bấm **Đăng ký**.
 Nhờ mốc `blur`, một ô bỏ trống sau khi người dùng đi qua đã báo "Không được để trống" chứ không
-chờ đến lúc gửi form. `aria-invalid` chỉ được gán khi ô thực sự được xét; lúc chưa xét, thuộc tính
-bị gỡ hẳn thay vì đặt `false`. Hàm kiểm tra gộp dùng `reduce`:
+chờ đến lúc gửi form.
 
-```js
-const validateForm = () => rules.reduce((isValid, field) => validate(field) && isValid, true);
-```
+**Chi tiết xử lý.**
 
-Câu trạng thái khi gửi thành công ghi "✓ Dữ liệu hợp lệ — biểu mẫu đã sẵn sàng gửi." vì trang
-không gửi request nào tới máy chủ.
+- Ô hợp lệ nhận class `valid` (viền `#16a34a`), ô sai nhận class `invalid` (viền `#dc2626`,
+  nền `#fef2f2`); dòng `.message` bên dưới hiển thị `✓ Hợp lệ` hoặc `✗ <mô tả lỗi>`.
+- `aria-invalid` chỉ được gán khi ô thực sự được xét; lúc chưa xét, thuộc tính bị gỡ hẳn thay vì
+  đặt `false`.
+- Câu trạng thái khi gửi thành công ghi "✓ Dữ liệu hợp lệ — biểu mẫu đã sẵn sàng gửi." vì trang
+  không gửi request nào tới máy chủ.
+- **Ảnh chụp hai trạng thái.**
 
 | Ô báo lỗi | Ô hợp lệ |
 | --- | --- |
 | ![Bài 17 - các ô báo lỗi](screenshots/ex17-loi.png) | ![Bài 17 - dữ liệu hợp lệ](screenshots/ex17-hop-le.png) |
 
+- **Responsive, chế độ tối, tiêu điểm.** Đủ ba khối `@media`; `@media (max-width: 480px)` giảm đệm
+  trang xuống `20px 10px` và đệm `.form-card` còn `20px 16px 22px`. `:focus-visible` xuất hiện ở
+  2 selector, gồm cả `.submit-btn`; `prefers-reduced-motion` tắt `transition` của nút gửi.
+
 ## Bài 18 — Bài viết "Bông điên điển"
 
-Bố cục bài viết dùng `display: grid` với `grid-template-columns: 2fr 1fr` (khe 24px):
-cột trái là hai đoạn văn, cột phải là ảnh `images/diendien.jpg` (600×800, `loading="lazy"`), tên đúng theo dòng
-"Tài nguyên hình ảnh" của đề
-bo góc 8px kèm `box-shadow`.
-Chữ cái đầu của đoạn mở đầu được thả lớn bằng `p:first-of-type::first-letter`
-(không dùng `float` cho cả các đoạn sau). Hộp `<aside>` "Hương vị miền Nam" viền
-`2px solid #2E7D32`, nền `#f4fbf4`, tiêu đề in nghiêng, danh sách 7 món ăn chia
-2 cột bằng `columns: 2`. Tiêu đề `<h1>` màu `#E65100` cỡ 30px, dòng phụ nằm trong
-`<span>` với `font-size: 0.6em`, `font-weight: 400`.
+![Giao diện bài 18](screenshots/ex18.png)
+
+**Mục tiêu.** Trình bày bài viết "Bông điên điển" theo hai cột — phần văn và ảnh minh hoạ — kèm
+hộp chuyên đề "Hương vị miền Nam" liệt kê bảy món ăn chia hai cột.
+
+**Bố cục.** `.cot-bai` dùng `display: grid` với `grid-template-columns: 2fr 1fr` (khe 24px): cột
+trái là `.noi-dung` gồm hai đoạn văn, cột phải là ảnh `images/diendien.jpg` (600×800,
+`loading="lazy"`) bo góc 8px kèm `box-shadow`. Bên dưới là `<aside class="huong-vi">`.
+
+```css
+.cot-bai { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.am-thuc { columns: 2; column-gap: 32px; }
+```
+
+**Kỹ thuật.** Chữ cái đầu đoạn mở đầu được thả lớn bằng `::first-letter` — cách thả chữ chuẩn —
+nên chỉ đoạn thứ nhất có chữ in hoa lớn, các đoạn sau giữ nguyên dòng:
+
+```css
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  color: var(--cam);
+  font-size: 3rem;
+  line-height: 0.85;
+  padding-right: 8px;
+}
+```
+
+Tiêu đề `<h1>` màu `#E65100` cỡ 30px; dòng phụ "Món ngon mùa nước nổi" nằm trong `<span>` với
+`font-size: 0.6em`, `font-weight: 400` nên tự co theo cỡ của tiêu đề cha.
+
+**Tương tác.** Trang tĩnh, không có JavaScript. Toàn bộ hiệu ứng phân tầng do CSS đảm nhận; đoạn
+văn đặt `text-align: justify` để hai cột thẳng mép.
+
+**Chi tiết xử lý.**
+
+- **Tên tệp ảnh theo đúng đề.** Dòng "Tài nguyên hình ảnh" của đề nêu `diendien.jpg`; vì ảnh chưa
+  từng xuất hiện ở bài trước nên ảnh được tạo mới — bông điên điển vàng rủ xuống mặt sông — và lưu
+  đúng tên `images/diendien.jpg`.
+- **Hộp chuyên đề.** `<aside>` nền `#f4fbf4`, viền `2px solid #2E7D32`, tiêu đề in nghiêng, bảy món
+  ăn chia 2 cột bằng `columns: 2`.
+- **Heading liền mạch.** `<h1>` cho tên bài, `<h2>` cho hộp chuyên đề — không nhảy cấp.
+- **Responsive.** `@media (max-width: 640px)` đổi lưới về `1fr`, đưa `columns` về 1 và giảm `<h1>` xuống 26px.
+- **Chế độ tối.** `<h1>` và chữ thả chuyển sang `#fb923c`, nền hộp sang `#16261a` với viền `#66bb6a`.
+- **Tiếp cận.** Ảnh có `alt="Bông điên điển"` cùng `width`/`height` để tránh nhảy bố cục; hai khối
+  `:focus-visible` và `prefers-reduced-motion` đã được bổ sung.
 
 ## Bài 19 — Trang địa danh "Mũi Né"
 
-Khung `.trang` là lưới `300px 1fr`. Cột trái chứa ảnh đồi cát (bo góc 8px kèm
-`box-shadow`), cột phải có tiêu đề màu vàng đồng `#C9A227` cỡ 28px với `text-shadow`
-và khối nội dung viền nét đứt `2px dashed #B78800`, bo góc 8px. Các địa danh
-"Phan Thiết", "Mũi Né" được làm nổi bật bằng `<strong>` màu `#C62828`.
+![Giao diện bài 19](screenshots/ex19.png)
 
-> Ghi chú: đề không kèm tệp ảnh nên hai tấm ảnh này được tạo mới — bông điên điển
-> vàng rủ xuống mặt sông và đồi cát Mũi Né lúc hoàng hôn — rồi lưu đúng tên
-> `images/diendien.jpg`, `images/muine.jpg` mà dòng "Tài nguyên hình ảnh" của từng bài yêu cầu.
+**Mục tiêu.** Trang giới thiệu địa danh Mũi Né với một cột ảnh cố định bên trái và khối nội dung
+được đóng khung bên phải.
+
+**Bố cục.** Khung `.trang` là lưới `300px 1fr`. Cột trái `.cot-trai` đặt ảnh đồi cát trong
+`<figure>`, bo góc 8px kèm `box-shadow`; cột phải `.cot-phai` chứa `<h1 class="tieu-de">` và khối
+`.noi-dung`.
+
+```css
+.trang   { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+.noi-dung { border: 2px dashed var(--vang-vien); border-radius: 8px; }
+```
+
+**Kỹ thuật.** Tiêu đề màu vàng đồng `#C9A227` cỡ 28px kèm `text-shadow` nổi trên nền ảnh; khối
+nội dung viền nét đứt `2px dashed #B78800` bo góc 8px. Các địa danh "Phan Thiết" và "Mũi Né" làm
+nổi bật bằng `<strong class="dia-danh">` màu `#C62828`.
+
+```css
+.tieu-de    { color: var(--vang-dong); font-size: 28px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.dia-danh   { color: var(--do-dia-danh); font-weight: 700; }
+```
+
+**Tương tác.** Trang tĩnh, không có JavaScript — đề bài chỉ yêu cầu dựng bố cục và kiểu chữ.
+
+**Chi tiết xử lý.**
+
+- **Tên tệp ảnh theo đúng đề.** Dòng "Tài nguyên hình ảnh" nêu `muine.jpg`; đề không kèm tệp ảnh nên
+  ảnh đồi cát Mũi Né lúc hoàng hôn được tạo mới và lưu đúng tên `images/muine.jpg`.
+- **Bán kính và bóng thống nhất.** Ảnh và khối nội dung cùng bo góc 8px, giống quy ước các bài trước.
+- **Responsive.** `@media (max-width: 640px)` đưa lưới về `1fr` để ảnh nằm trên văn bản và giảm
+  `.tieu-de` còn 24px; khung nội dung cũng giới hạn `max-width: 900px`.
+- **Chế độ tối.** Nền `#141414`, chữ `#e5e5e5`; tiêu đề vàng đồng làm sáng từ `#C9A227` lên
+  `#e3c05a`, `.noi-dung` đổi sang nền `#1f1a10` với viền `#d4a017`, và `.dia-danh` đỏ chuyển
+  thành `#ef5350` để vẫn nổi trên nền tối.
+- **Tiếp cận.** Ảnh có `alt="Đồi cát Mũi Né"` kèm `width`/`height`; hai khối `:focus-visible` và
+  `prefers-reduced-motion` đã được bổ sung.
 
 ## Bài 20 — Phòng thí nghiệm hiệu ứng ảnh (CSS3 Filter & SVG)
 
-Cấu trúc bắt buộc của đề chỉ có `index.html`, `css/style.css`, `images/` — **không có tệp
-JS**, nên 13 hiệu ứng chuyển bằng radio ẩn + selector `:checked`, hoàn toàn bằng CSS:
+![Giao diện bài 20](screenshots/ex20.png)
+
+**Mục tiêu.** Một tấm ảnh hoa hồng và 13 nút chuyển nhanh 13 hiệu ứng khác nhau: Gray, Xray,
+Invert, FlipH, FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha.
+
+**Bố cục.** `<main class="trang">` chứa lần lượt 13 `<input type="radio" class="bo-chon">` đặt
+**trước** các khối khác, một `<svg>` khai báo bộ lọc, `.khung-anh` nền `#1c2226` bo góc 12px chứa
+`img.hoa-hong` cùng dòng chữ "Special For You", và `.thank-nut` gồm hai hàng `.hang-nut`.
+
+**Kỹ thuật.** Cấu trúc bắt buộc của đề chỉ có `index.html`, `css/style.css`, `images/` —
+**không có tệp JS**, nên toàn bộ 13 hiệu ứng chuyển bằng radio ẩn + selector `:checked`, hoàn toàn
+bằng CSS:
 
 ```css
 #hf-wave:checked ~ .khung-anh .hoa-hong { filter: url(#sao); }
 #hf-wave:checked ~ .thank-nut [for="hf-wave"] { background-color: #04e6fd; }
 ```
+
+Chính vì các `<input>` nằm trước `.khung-anh` trong DOM mà selector chị em `~` hoạt động được —
+đây là lý do cấu trúc HTML của bài này trông khác các bài khác.
+
+**Tương tác.** Bấm một nhãn `.nut` tương ứng với việc chọn radio `name="hieu-ung"`; trình duyệt
+đảm nhiệm việc loại trạng thái chọn khỏi 12 nút còn lại, nên không cần JavaScript để bảo đảm "một
+hiệu ứng tại một thời điểm".
 
 | Nút | Hiệu ứng áp dụng cho `.hoa-hong` |
 | --- | --- |
@@ -313,15 +502,28 @@ JS**, nên 13 hiệu ứng chuyển bằng radio ẩn + selector `:checked`, ho�
 | Mask | `mask-image: linear-gradient(115deg, …)` làm mờ dần hai cạnh |
 | Alpha | `opacity(0.35)` |
 
-Khung `.khung-anh` nền `#1c2226`, bo góc 12px. Dòng chữ "Special For You" in nghiêng dùng
-`background-image: linear-gradient(...)` + `background-clip: text` để có màu vàng ánh kim;
-`@supports` bảo đảm trình duyệt không hỗ trợ vẫn hiển thị chữ màu `#ffd700`.
-Mọi thay đổi chạy qua `transition` 0.45s và tắt khi người dùng chọn `prefers-reduced-motion`.
+**Chi tiết xử lý.**
+
+- **Ảnh dùng lại từ bài 05.** Đề chỉ liệt kê ảnh hoa hồng ở bài 05 nên bài này lấy lại tệp đó, đổi
+  tên theo quy ước tiếng Anh viết thường: `ex05/images/Rose.gif` → `ex20/images/hoahong.gif`.
+- **Chữ vàng ánh kim.** Dòng "Special For You" in nghiêng dùng `background-image: linear-gradient(...)`
+  + `background-clip: text`; khối `@supports` bảo đảm trình duyệt không hỗ trợ vẫn hiển thị `#ffd700`.
+- **Bộ lọc SVG có động.** `<animate>` trên `baseFrequency` làm gợn sóng chạy liên tục với `dur="12s"`.
+- **Responsive.** `@media (max-width: 560px)` giảm padding trang và chiều cao tối thiểu của khung ảnh.
+- **Chế độ tối.** `@media (prefers-color-scheme: dark)` giữ khung ảnh tối và làm sáng chữ mô tả.
+- **Tiếp cận.** `<h1 class="an-bia">` cho nhãn ẩn, `role="group"` + `aria-label` cho thanh nút,
+  `.bo-loc-svg` đặt `aria-hidden="true"` và `focusable="false"`, và 13 selector
+  `#hf-…:focus-visible ~ .thank-nut [for="…"]` để bàn phím chọn được hiệu ứng.
+- **Giảm hiệu ứng.** `@media (prefers-reduced-motion: reduce)` tắt `transition` 0.45s.
 
 ## Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas
 
-Bốn vùng `banner`, `menu`, `main`, `qc` được khai báo bằng sơ đồ vùng, thay thế cách chia
-`<frameset>` lỗi thời:
+![Giao diện bài 21](screenshots/ex21.png)
+
+**Mục tiêu.** Dựng cổng thông tin gồm bốn vùng `banner`, `menu`, `main`, `qc` bằng sơ đồ vùng CSS
+Grid, thay cho cách chia `<frameset>` đã lỗi thời.
+
+**Bố cục.** `.cong-thong-tin` khai báo sơ đồ vùng — điểm khác biệt cốt lõi của bài:
 
 ```css
 .cong-thong-tin {
@@ -334,23 +536,45 @@ Bốn vùng `banner`, `menu`, `main`, `qc` được khai báo bằng sơ đồ v
 ```
 
 Banner nền đỏ `#c62828` phủ lớp gradient lên ảnh `images/nen_banner.jpg`, bên trái là
-`images/logo.gif`, bên cạnh là tiêu đề "Hệ thống bài tập Lập trình Web". Menu rộng 200px
-chuyển sắc `#c62828 → #8e0000` với 4 liên kết, mọi `href` đều trỏ tới id có thật trong
-trang. Vùng `qc` xếp hai ảnh quảng cáo `qcao1.gif`, `qcao2.gif`.
-`@media (max-width: 768px)` đổi sơ đồ về `"banner" "menu" "main" "qc"` một cột.
+`images/logo.gif`, bên cạnh là `<h1 class="banner__tieu-de">` "Hệ thống bài tập Lập trình Web".
+Menu rộng 200px chuyển sắc `#c62828 → #8e0000` với 4 liên kết; vùng `qc` xếp hai ảnh quảng cáo
+`qcao1.gif`, `qcao2.gif`.
 
-> Tên tệp ảnh giữ nguyên theo đề, chỉ viết hoa thành chữ thường cho hợp quy tắc đặt tên của
-> môn học (`Logo.gif` → `logo.gif`, `Nen_banner.jpg` → `nen_banner.jpg`, `Qcao1.gif` → `qcao1.gif`).
-> Cả bốn tệp đều là ảnh
-> tự tạo cho riêng bài này: `nen-banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày có cầu
-> Rồng, phủ lên bằng gradient đỏ `rgba(198,40,40,.9)` nên banner vẫn đỏ đúng mẫu nhưng thấy
-> rõ lớp ảnh nền. Đường dẫn trong CSS viết `url("../images/nen_banner.jpg")` vì tệp
-> `style.css` nằm trong thư mục `css/`.
+**Kỹ thuật.** Mỗi liên kết trong menu trỏ tới một id có thật trong trang, nên không có liên kết chết:
+
+```html
+<a class="menu__item" href="#bai-css">CSS và bố cục hiện đại</a>
+<span class="moc" id="bai-css"></span>
+```
+
+**Tương tác.** Bấm một mục menu cuộn tới mốc tương ứng trong `.main`. Trang tĩnh, không dùng JavaScript.
+
+**Chi tiết xử lý.**
+
+- **Đổi tên tệp theo quy ước môn học.** Đề ghi `Logo.gif`, `Nen_banner.jpg`, `Qcao1.gif` nên các tệp
+  được viết hoa–thường lại thành `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif`.
+- **Bốn ảnh đều tự tạo cho riêng bài này.** `nen-banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày
+  có cầu Rồng, phủ gradient đỏ `rgba(198,40,40,.9)` nên banner vẫn đỏ đúng mẫu nhưng thấy rõ lớp nền.
+- **Đường dẫn CSS tương đối.** Vì `style.css` nằm trong thư mục `css/`, quy tắc nền viết
+  `url("../images/nen_banner.jpg")`.
+- **Responsive.** `@media (max-width: 768px)` đổi `grid-template-columns` về `1fr` và sơ đồ vùng thành
+  `"banner" "menu" "main" "qc"` một cột.
+- **Chế độ tối và tiêu điểm.** `@media (prefers-color-scheme: dark)` làm tối vùng `main` và `.qc`;
+  menu có 2 selector `:focus-visible`.
 
 ## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 
-Bảng màu khai báo một lần trong `:root` (chế độ Sáng) và được ghi đè trong `body.toi`
-(chế độ Tối), không phải viết lại quy tắc chọn phần tử:
+![Giao diện bài 22 ở chế độ Tối](screenshots/ex22.png)
+
+**Mục tiêu.** Một nút gạt đổi toàn bộ bảng màu của trang giữa chế độ Sáng và Tối, lưu lựa chọn
+giữa các lần mở, minh hoạ đúng ưu điểm của CSS Custom Properties.
+
+**Bố cục.** `.thanh-dau` dùng Flexbox `justify-content: space-between`: bên trái là tiêu đề
+"Chế độ Tối / Sáng", bên phải là `.cong-tat` hình viên thuốc **64px × 32px** với chấm tròn trắng
+26px trượt `translateX(32px)`.
+
+**Kỹ thuật.** Bảng màu khai báo một lần trong `:root` (chế độ Sáng) và được ghi đè trong `body.toi`
+(chế độ Tối) — không phải viết lại quy tắc chọn từng phần tử:
 
 | Biến | Sáng `:root` | Tối `body.toi` |
 | --- | --- | --- |
@@ -360,44 +584,96 @@ Bảng màu khai báo một lần trong `:root` (chế độ Sáng) và được
 | `--vien` | `#e2e8f0` | `#334155` |
 | `--nhan` | `#2563eb` | `#60a5fa` |
 
-`.thanh-dau` dùng Flexbox `justify-content: space-between`: bên trái là tiêu đề
-"Chế độ Tối / Sáng", bên phải là `.cong-tat` hình viên thuốc **64px × 32px** với chấm tròn
-trắng 26px trượt `translateX(32px)`. `js/script.js` có `toggleTheme()` thêm/xóa `.toi` trên
-`<body>`, đồng bộ `aria-checked` và lưu lựa chọn vào `localStorage`. Mọi thuộc tính đổi màu
-đều mang `transition: 0.35s` nên bảng màu tan dần chứ không giật;
-`@media (prefers-reduced-motion: reduce)` tắt hiệu ứng này.
+**Tương tác.** `js/script.js` có `toggleTheme()` thêm/xóa `.toi` trên `<body>`, đồng bộ
+`aria-checked` và lưu vào `localStorage` theo khoá `cse122-ex22-chu-de`; giá trị đã lưu được nạp lại
+khi mở trang.
+
+```js
+const ganChuDe = (toi) => {
+  document.body.classList.toggle("toi", toi);
+  capNhatNut(nut, toi);
+  luu(toi);
+};
+```
+
+**Chi tiết xử lý.**
+
+- **Mở trang ở chế độ Tối.** `<body class="toi">` — trùng khớp ảnh mẫu. Ảnh dưới là trạng thái
+  sau khi gạt sang Sáng.
+
+![Giao diện bài 22 chế độ Sáng sau khi bật nút](screenshots/ex22-sang.png)
+- **Chuyển màu mượt, không giật.** Mọi thuộc tính đổi màu mang `transition: 0.35s` qua biến
+  `--thoi-gian`, nên bảng màu tan dần.
+- **Đây là bài duy nhất không dùng `prefers-color-scheme: dark`** — mục tiêu của bài là nút gạt do
+  người dùng điều khiển, nên cơ chế chuyển đề tài đặt ở JavaScript và `:root`/`body.toi`.
+- **An toàn khi storage bị chặn.** `docLuu()`/`luu()` bọc `try…catch`, nên mở trang qua `file://`
+  vẫn chạy được.
+- **Responsive.** `@media (max-width: 560px)` đổi `.thanh-dau` sang cột để nút gạt không tràn màn.
+- **Tiếp cận.** Nút gạt là `role="switch"` với `aria-checked` và nhãn đổi theo trạng thái;
+  `.cong-tat:focus-visible` và `a:focus-visible` giữ viền tiêu điểm;
+  `@media (prefers-reduced-motion: reduce)` tắt hiệu ứng chuyển màu.
 
 ## Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
 
+![Giao diện bài 23](screenshots/ex23.png)
+
+**Mục tiêu.** Lưới ảnh ba cột, mỗi ảnh phóng to mượt khi rê chuột và hiện lớp phủ chú thích có tên
+địa danh.
+
+**Bố cục.** `<section class="luoi-anh">` chứa sáu `<figure class="anh">`; mỗi figure có `<img>` và
+`<figcaption class="lop-phu">`. Phần đầu trang lấy nguyên văn hai dòng chữ trong ảnh mẫu: `<h1>`
+"Thư viện ảnh — Hiệu ứng Hover" và dòng dẫn "Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và
+lớp phủ chú thích."
+
+**Kỹ thuật.** Ba thuộc tính phối hợp tạo hiệu ứng — `overflow: hidden` cắt phần ảnh phóng tràn ra,
+`transform: scale()` phóng ảnh chứ không phóng khung nên chữ không bị to theo, và `position: absolute`
+ghép lớp phủ vào đáy ảnh:
+
 ```css
 .luoi-anh { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.anh { position: relative; overflow: hidden; border-radius: 12px; }
-.anh img { height: 180px; object-fit: cover; transition: transform 0.45s ease; }
-.anh:hover img { transform: scale(1.12); }
-.lop-phu {
-  position: absolute;
-  inset: auto 0 0 0;
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
-}
+.anh      { position: relative; overflow: hidden; border-radius: 12px; }
+.anh img  { height: 180px; object-fit: cover; transition: transform 0.45s ease; }
+.anh:hover img, .anh:focus-within img { transform: scale(1.12); }
+.lop-phu  { position: absolute; inset: auto 0 0 0;
+            background-image: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0)); }
 ```
 
-`overflow: hidden` trên khung giữ phần ảnh phóng to nằm gọn trong bo góc 12px; `.lop-phu`
-chuyển sắc từ trong suốt xuống đen làm nổi tên địa danh màu trắng. Lưới rút về 2 cột ở
-`≤ 900px` và 1 cột ở `≤ 600px`.
+`.lop-phu` chuyển sắc từ trong suốt xuống đen làm nổi tên địa danh màu trắng.
 
-Phần đầu trang lấy nguyên văn hai dòng chữ trong ảnh mẫu: `<h1>` "Thư viện ảnh — Hiệu ứng Hover"
-và dòng dẫn "Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích."
+**Tương tác.** Rê chuột vào ảnh → ảnh phóng `1.12` trong 0.45s và lớp phủ hiện tên; rời chuột → ảnh
+trả về `scale(1)`. Vì bộ chọn gồm cả `:focus-within`, bàn phím cũng xem được chú thích.
 
-Sáu ảnh trong lưới chính là bộ ảnh kỳ quan đã nộp ở bài 11 nên giữ nguyên tên tệp
-(`1-vinh-ha-long.jpg` … `6-phong-nha.jpg`), đề bài 23 không liệt kê lại từng tệp.
+**Chi tiết xử lý.**
+
+- **Ảnh dùng lại từ bài 11 và bài 14.** Sáu ảnh chính là bộ ảnh kỳ quan đã nộp, giữ nguyên tên
+  `1-vinh-ha-long.jpg` … `6-phong-nha.jpg`; đề bài 23 không liệt kê lại từng tệp.
+- **Mọi thẻ ảnh đủ `alt`, `width`, `height`, `loading="lazy"`** — 640×480, `object-fit: cover` cắt
+  còn chiều cao 180px mà không méo tỉ lệ.
+- **Bố cục ngữ nghĩa.** `<figure>` + `<figcaption>` thay cho `<div>` chứa ảnh trần.
+- **Responsive.** Lưới rút về 2 cột ở `≤ 900px` và 1 cột ở `≤ 600px`.
+- **Chế độ tối.** `:root` ghi đè trong `@media (prefers-color-scheme: dark)` — nền `#141414`,
+  khung `#1f1f1f`, bóng đổ đậm hơn.
+- **Tiếp cận và giảm hiệu ứng.** Khối `:focus-visible` vừa bổ sung;
+  `@media (prefers-reduced-motion: reduce)` đặt lại `transition` cho toàn bộ phần tử.
 
 ## Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
 
-Mỗi thẻ `.goi` là một cột Flexbox và `.goi__danh-sach { flex: 1 }` chiếm hết phần trống, nhờ đó
-ba nút "Bắt đầu", "Đăng ký ngay", "Liên hệ" nằm thẳng hàng ở đáy dù số dòng khác nhau. Gói giữa
-mang thêm class `.hot`:
+![Giao diện bài 24](screenshots/ex24.png)
+
+**Mục tiêu.** Bảng giá ba gói Starter / Pro / Team, gói giữa nổi bật hơn hai gói còn lại và các nút
+hành động thẳng hàng ở đáy dù số dòng tính năng khác nhau.
+
+**Bố cục.** `<section class="luoi-goi">` là lưới `repeat(3, 1fr)` chứa ba `<article class="goi">`;
+mỗi thẻ gồm nhãn, tên gói, giá, danh sách tính năng và nút. Gói giữa mang thêm class `.hot`.
+
+**Kỹ thuật.** Mỗi thẻ `.goi` là một cột Flexbox dọc và `.goi__danh-sach { flex: 1 }` chiếm hết phần
+trống — đó là lý do ba nút "Bắt đầu", "Đăng ký ngay", "Liên hệ" nằm thẳng hàng ở đáy dù gói Starter
+có 3 dòng còn gói Pro có 4 dòng:
 
 ```css
+.goi { display: flex; flex-direction: column; }
+.goi__danh-sach { flex: 1; }
+
 .goi.hot {
   border: 2px solid #4f46e5;
   transform: translateY(-10px);
@@ -405,33 +681,63 @@ mang thêm class `.hot`:
 }
 ```
 
-`@media (max-width: 768px)` đổi `repeat(3, 1fr)` về `1fr` và bỏ `translateY` của gói Pro.
+**Tương tác.** Bảng có ba `<button type="button">`; đề bài yêu cầu dựng giao diện nên các nút không
+gắn handler. Tương tác thật của bài nằm ở trạng thái `:hover` trên nút và trên thẻ gói, cộng với
+`:focus-visible` cho bàn phím.
+
+**Chi tiết xử lý.**
+
+- **Bảng nội dung hiển thị.**
+
+| Gói | Nhãn | Giá | Số tính năng | Nút |
+| --- | --- | --- | --- | --- |
+| Starter | Cơ bản | 0₫/tháng | 3 | Bắt đầu |
+| Pro | Phổ biến nhất | 499₫/tháng | 4 | Đăng ký ngay |
+| Team | Nâng cao | 1.2tr/tháng | 3 | Liên hệ |
+
+- **Heading liền mạch.** `<h1>` "Bảng giá khoá học" ở header, `<h2 class="goi__ten">` cho từng gói.
+- **Không có ảnh.** Đề bài 24 không liệt kê tài nguyên hình ảnh, nên trang chỉ dùng chữ và khối màu.
+- **Responsive.** `@media (max-width: 768px)` đổi `repeat(3, 1fr)` về `1fr`, giảm khe xuống 18px và
+  bỏ `translateY` của gói Pro (`transform: none`) để thẻ cuối không bị cắt.
+- **Chế độ tối và tiếp cận.** `@media (prefers-color-scheme: dark)` làm tối nền và thẻ; thẻ có
+  `aria-label`; `:focus-visible` xuất hiện ở 3 selector.
 
 ## Kỹ thuật áp dụng chung cho ex01 - ex24
 
-- **Biến CSS**: mọi màu sắc, khoảng cách, bán kính bo góc khai báo một lần trong `:root`.
+- **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
+  khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
 - **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
-- **Responsive**: mỗi bài có `@media (max-width: …)` tự xếp lại cột trên màn hẹp.
-- **Dark mode**: mỗi bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
-  chữ trong chế độ tối để bảo đảm tương phản (WCAG AA).
-- **Nạp trang**: bài có JavaScript đều nạp bằng
-  `<script src="js/script.js" defer>` đặt trong `<head>` hoặc cuối `body`
-  để không chặn quá trình dựng DOM.
+- **Responsive**: mỗi bài có ít nhất một `@media (max-width: …)` tự xếp lại cột trên màn hẹp.
+- **Dark mode**: 23/24 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+  chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
+  nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
+- **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
+  selector riêng vì các điều khiển là radio ẩn.
+- **Giảm hiệu ứng**: mọi bài có `@media (prefers-reduced-motion: reduce)` tắt `transition`,
+  `animation` và `scroll-behavior` khi hệ thống yêu cầu.
+- **Nạp trang**: 7 bài có JavaScript (12, 13, 14, 15, 16, 17, 22) đều nạp bằng
+  `<script src="js/script.js" defer>` để không chặn quá trình dựng DOM. Các bài còn lại
+  không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
- DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
+  DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
 - **Mảng hiện đại**: Bài 12 dựng danh sách bằng `map`/`filter`, Bài 13 dùng
-  `flatMap`, Bài 15 suy ra bàn phím bằng `map`/`filter`/`reduce`, Bài 16 tính id kế tiếp
-  bằng `reduce`, Bài 17 gộp kết quả kiểm tra bằng `reduce`.
-- **Tiếp cận**: `role="timer"`, `role="status"`, `aria-live="polite"`, `aria-invalid`,
-  `aria-label`, `aria-required`, nhãn ẩn `.an-bia`/`.visually-hidden`, `:focus-visible`.
+  `flatMap`, Bài 14 render lưới bằng `map`, Bài 15 suy ra bàn phím bằng `map`/`filter`/`reduce`,
+  Bài 16 tính id kế tiếp bằng `reduce`, Bài 17 gộp kết quả kiểm tra bằng `reduce`.
+- **Tiếp cận**: `role="timer"`, `role="status"`, `role="switch"`, `role="group"`,
+  `aria-live="polite"`, `aria-invalid`, `aria-checked`, `aria-label`, `aria-required`,
+  `alt` cho mọi ảnh, nhãn ẩn `.an-bia`/`.visually-hidden`, `<figure>`/`<figcaption>`.
 - **Biểu mẫu**: ô bắt buộc đánh dấu `required` + `aria-required`; bài tự kiểm tra dữ liệu
   thêm `novalidate` để thông báo của JavaScript hiển thị được.
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 24 mỗi
+  bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
+  **Tương tác.**, **Chi tiết xử lý.**
+
 
 ## Ảnh chụp giao diện
 
