@@ -8,28 +8,32 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <article class="ung-dung">
+  <main class="ung-dung">
 
     <header class="tieu-de">
       <h1>Danh sách việc cần làm</h1>
       <p class="tieu-de__mo-ta">Thêm việc mới, đánh dấu hoàn thành hoặc xóa — tất cả bằng JavaScript.</p>
     </header>
 
-    <form class="thanh-nhap" id="thanh-nhap">
+    <form class="thanh-nhap" id="thanh-nhap" novalidate>
       <label class="an-bia" for="o-nhap">Tên công việc</label>
-      <input type="text" id="o-nhap" name="ten-viec" placeholder="Hoàn thành bài tập Lập trình Web" autocomplete="off">
+      <input type="text" id="o-nhap" name="ten-viec" placeholder="Hoàn thành bài tập Lập trình Web" autocomplete="off"
+             required aria-required="true" aria-describedby="bao-loi">
       <button type="submit" class="nut-them">Thêm</button>
     </form>
 
+    <p class="bao-loi" id="bao-loi" role="alert"></p>
+
     <ul class="danh-sach" id="danh-sach"></ul>
 
-    <noscript>
-      <p class="chan-trang">Trang cần JavaScript để hiển thị danh sách công việc.</p>
-    </noscript>
+    <footer class="ung-dung__chan">
+      <p class="chan-trang" id="chan-trang" role="status" aria-live="polite"></p>
+      <noscript>
+        <p class="chan-trang">Trang cần JavaScript để hiển thị danh sách công việc.</p>
+      </noscript>
+    </footer>
 
-    <p class="chan-trang" id="chan-trang" role="status" aria-live="polite"></p>
-
-  </article>
+  </main>
 
   <script src="js/script.js" defer></script>
 </body>

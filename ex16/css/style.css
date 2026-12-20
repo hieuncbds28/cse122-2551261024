@@ -7,8 +7,9 @@
   --chu-phu: #6b7280;
   --xam-gach: #9ca3af;
   --vien-nhat: #e0e0e0;
-  --xoa-nen: #fee2e2;
-  --xoa-chu: #991c1c;
+  --xoa-nen: #fde2e2;
+  --xoa-chu: #b91c1c;
+  --loi: #dc2626;
 }
 
 *,
@@ -118,12 +119,39 @@ body {
   cursor: pointer;
 }
 
-.o-kem {
-  width: 18px;
-  height: 18px;
+/* Ô đánh dấu vuông bo góc theo thiết kế */
+.o-kiem {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
   flex: none;
-  accent-color: var(--tim);
+  margin: 0;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.o-kiem:hover {
+  border-color: var(--tim);
+}
+
+.o-kiem:checked {
+  background-color: var(--tim);
+  border-color: var(--tim);
+}
+
+.o-kiem:checked::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 10px;
+  margin: 0 auto;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .ten-viec {
@@ -155,7 +183,7 @@ body {
 
 .nut-them:focus-visible,
 .nut-xoa:focus-visible,
-.o-kem:focus-visible,
+.o-kiem:focus-visible,
 .danh-sach li:focus-visible {
   outline: 2px solid var(--tim);
   outline-offset: 2px;
@@ -171,11 +199,31 @@ body {
 
 /* ---------- Chân trang ---------- */
 
+.ung-dung__chan {
+  padding: 14px 24px 20px;
+}
+
 .chan-trang {
   margin: 0;
-  padding: 14px 24px 20px;
   color: var(--chu-phu);
   font-size: 13px;
+}
+
+/* ---------- Báo lỗi ô nhập ---------- */
+
+.bao-loi {
+  margin: 0;
+  padding: 0 24px;
+  color: var(--xoa-chu);
+  font-size: 13px;
+}
+
+.bao-loi:empty {
+  display: none;
+}
+
+.thanh-nhap input.loi {
+  border-color: var(--loi);
 }
 
 .an-bia {
@@ -202,7 +250,8 @@ body {
   }
 
   .danh-sach,
-  .chan-trang {
+  .bao-loi,
+  .ung-dung__chan {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -210,7 +259,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .nut-them,
-  .nut-xoa {
+  .nut-xoa,
+  .o-kiem {
     transition: none;
   }
 }
@@ -245,6 +295,20 @@ body {
   .nut-xoa {
     background-color: #4c1d24;
     color: #fecaca;
+  }
+
+  .o-kiem {
+    background-color: #1b1528;
+    border-color: #5b4a78;
+  }
+
+  .o-kiem:checked {
+    background-color: #8b5cf6;
+    border-color: #8b5cf6;
+  }
+
+  .bao-loi {
+    color: #fca5a5;
   }
 
   .chan-trang {
