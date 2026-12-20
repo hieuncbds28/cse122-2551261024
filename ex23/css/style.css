@@ -130,3 +130,15 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Giữ tiêu điểm bàn phím nhìn thấy được ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--chu);
+  outline-offset: 2px;
+}

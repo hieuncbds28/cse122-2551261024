@@ -149,3 +149,28 @@ body {
     color: #81c784;
   }
 }
+
+/* ---------- Giữ tiêu điểm bàn phím nhìn thấy được ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #e65100;
+  outline-offset: 2px;
+}
+
+/* ---------- Tôn trọng tuỳ chọn giảm hiệu ứng của hệ thống ---------- */
+
+@media (prefers-reduced-motion: reduce) {{
+  *,
+  *::before,
+  *::after {{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }}
+}}
