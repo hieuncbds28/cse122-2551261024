@@ -10,10 +10,10 @@ cấu trúc bắt buộc trong đề.
 
 Repository gồm 24 bài tập lập trình web của môn **CSE122**, chia thành ba nhóm:
 
-- **Bài bố cục thuần (ex01 - ex12, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
+- **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
-- **Bài tương tác (ex13 - ex17, ex22):** có `js/script.js` xử lý đồng hồ, máy tính, danh sách,
-  kiểm tra biểu mẫu và chuyển chủ đề Sáng / Tối.
+- **Bài tương tác (ex12 - ex17, ex22):** có `js/script.js` xử lý lịch tờ, đồng hồ, máy tính,
+  danh sách, kiểm tra biểu mẫu và chuyển chủ đề Sáng / Tối.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
 
@@ -26,7 +26,7 @@ tả cách sử dụng toàn bộ repo.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex12 - ex24)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex24)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -39,17 +39,17 @@ cse122-2551261024/
 │   ├── js/script.js     # Mảng dữ liệu WONDER_DATA + hàm kết xuất lưới
 │   └── images/          # 1-vinh-ha-long.jpg … 6-phong-nha.jpg (dùng lại ảnh bài 11)
 ├── ex15/                # Bài 15 — Ứng dụng Máy tính bỏ túi (Calculator)
-│   ├── index.html       # Màn hình 2 dòng và bàn phím 19 nút
+│   ├── index.html       # Màn hình 2 dòng và bàn phím 20 nút (4 cột × 5 hàng)
 │   ├── css/style.css    # Lưới 4 cột, bảng màu, trạng thái focus/hover
 │   └── js/script.js     # Bộ tính biểu thức, xử lý chuột và bàn phím vật lý
 ├── ex16/                # Bài 16 — Ứng dụng Quản lý danh sách việc cần làm
-│   ├── index.html       # Tiêu đề, form nhập, <ul> danh sách, dòng đếm việc
-│   ├── css/style.css    # Khung 600px, tông tím #6d28d9, trạng thái .done
-│   └── js/script.js     # Mảng công việc + thêm/xóa/đánh dấu/cập nhật số đếm
+│   ├── index.html       # <main>, form novalidate, ô nhập, <ul>, <footer> đếm việc
+│   ├── css/style.css    # Khung 600px, tông tím #6d28d9, ô kiểm vuông bo góc tự vẽ
+│   └── js/script.js     # Mảng công việc + localStorage + giữ tiêu điểm bàn phím
 ├── ex17/                # Bài 17 — Kiểm tra dữ liệu biểu mẫu (Form Validation)
-│   ├── index.html       # Form đăng ký 4 trường, mỗi ô kèm dòng thông báo
-│   ├── css/style.css    # Trạng thái .ok / .loi, nền kem #fff7ed, nút #c2410c
-│   └── js/script.js     # Bảng quy tắc kiểm tra, validate lúc gõ và lúc gửi
+│   ├── index.html       # <main> bọc form 4 trường required, mỗi ô kèm dòng thông báo
+│   ├── css/style.css    # Trạng thái .valid / .invalid, nền kem #fff7ed, nút #c2410c
+│   └── js/script.js     # Bảng quy tắc `rules`, validate lúc gõ, lúc rời ô và lúc gửi
 ├── ex18/                # Bài 18 — Bài viết "Bông điên điển" 2 cột
 │   ├── index.html       # Tiêu đề 2 dòng, 2 đoạn văn, aside "Hương vị miền Nam"
 │   ├── css/style.css    # Lưới 2fr/1fr, drop cap, danh sách columns: 2
@@ -81,6 +81,48 @@ cse122-2551261024/
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
 (`.may-tinh`, `.man-hinh`, `.phep-tinh`, `.ket-qua`, ...).
+
+## Bài 01 → Bài 12 — Các bài nền tảng
+
+Mười hai bài đầu luyện bố cục và biểu mẫu. Mỗi bài gồm `index.html` và `css/style.css`;
+riêng Bài 12 có thêm `js/script.js` để kiểm tra ngày trước khi in.
+
+| Bài | Nội dung | Kỹ thuật chính |
+| --- | --- | --- |
+| Bài 01 — Bốn mùa | Khung thơ căn giữa | Flexbox, biến màu trong `:root` |
+| Bài 02 — Hành trình Trung Hoa | Banner tour chữ vàng trên nền chuyển sắc | `linear-gradient`, ảnh `float`, `box-shadow` |
+| Bài 03 — Vịnh Hạ Long | Bài viết có sapo và chữ cái đầu thả | `::first-letter`, `object-fit`, thẻ `.sapo` |
+| Bài 04 — Đà Nẵng | Bài viết kèm ảnh banner rộng | `object-fit`, `::first-letter`, khối phụ trợ |
+| Bài 05 — Hoa tươi Nhân Ái | Trang giới thiệu công ty | Grid `220px 1fr`, `list-style-type`, `<footer>` |
+| Bài 06 — Các món ngon Hà Nội | Bảng liệt kê món ăn | `<table>`, Grid, kẻ sọc `nth-child(even)` |
+| Bài 07 — Double Rich | Thể lệ chương trình khuyến mãi | Grid `372px 1px 1fr`, `box-sizing`, ảnh `float` |
+| Bài 08 — Ai? Cái gì? Ở đâu? | Cổng thông tin nhiều chuyên mục | `<header>`/`<nav>`/`<main>`, Grid `210px 1fr` |
+| Bài 09 — Hồ sơ cá nhân | CV một trang, cột trái đậm | Grid `280px 1fr`, gradient, tag bo `border-radius` |
+| Bài 10 — Liên hệ | Biểu mẫu liên hệ | `input`/`select`/`textarea`, Grid hai cột |
+| Bài 11 — Thư viện ảnh Việt Nam | Lưới 6 danh thắng | `<figure>`/`<figcaption>`, Grid `repeat(3, 1fr)` |
+| Bài 12 — In lịch tờ | Lịch tờ theo ngày nhập | JavaScript kiểm tra ngày, `background-image` |
+
+Cùng bộ quy ước với các bài sau, toàn bộ `ex01` - `ex12` đã được rà lại một lượt:
+
+- **Thẻ ngữ nghĩa**: nội dung chính đặt trong `<main>`; Bài 05 chuyển dòng bản quyền sang
+  `<footer>`, Bài 08 dựng cổng thông tin bằng `<header>`/`<nav>`/`<main>`.
+- **`<meta name="description">`**: cả 12 bài đều có mô tả. Tiêu đề mặc định `Document` của
+  Bài 03 đã đổi thành `Vịnh Hạ Long - Kỳ quan thiên nhiên thế giới`.
+- **Biến CSS**: màu nền, màu chữ, viền và bóng đổ đưa hết vào `:root`. Những màu vừa đảm
+  vai trò màu chữ vừa đảm vai trò màu nền (dải tiêu đề, đầu trang) tách thành hai token riêng
+  để chế độ tối không làm vỡ tương phản.
+- **Chế độ tối**: mỗi bài có `@media (prefers-color-scheme: dark)` ghi đè token; kết quả đã
+  kiểm tra bằng ảnh chụp ở chế độ tối để bảo đảm chữ đọc được trên nền tối.
+- **Bàn phím**: mỗi bài có `:focus-visible` viền 3px. Bài 10 bỏ `outline: none` trên ô nhập
+  và thay bằng vòng tiêu điểm nhìn thấy được.
+- **Giảm chuyển động**: mỗi bài có `@media (prefers-reduced-motion: reduce)`.
+- **Biểu mẫu**: Bài 10 và Bài 12 đánh dấu ô bắt buộc bằng `required` kèm `aria-required`;
+  Bài 12 thêm `novalidate` để thông báo lỗi của JavaScript không bị trình duyệt chặn.
+- **Responsive**: Bài 01, Bài 03 và Bài 04 bổ sung breakpoint `700px`/`600px` để khung nội
+  dung và ảnh co theo màn hẹp.
+
+Toàn bộ thay đổi trên giữ nguyên giao diện ở chế độ sáng: ảnh chụp 1280×1600 của
+`ex01` - `ex12` trùng khớp từng pixel với bản đã nộp.
 
 ## Bài 13 — Đồng hồ số điện tử
 
@@ -128,14 +170,26 @@ bo góc 8px, ảnh cao 150px dùng `object-fit: cover` kèm viền chân `3px so
 
 ## Bài 15 — Máy tính bỏ túi
 
-Bàn phím là lưới CSS Grid `repeat(4, 1fr)` gồm 19 nút, nút `0` chiếm 2 cột
-(`grid-column: span 2`). Màn hình `.man-hinh` nền `#022c22`, chữ `#4de880`, phông
-monospace, căn phải, gồm hai dòng: `.phep-tinh` (biểu thức đang nhập) và `.ket-qua`
-(kết quả, cỡ chữ 34px).
+![Giao diện bài 15](screenshots/ex15.png)
 
-`js/script.js` tự viết bộ tính biểu thức theo quy tắc ưu tiên
-(nhân/chia trước, cộng/trừ sau) thay vì dùng `eval`, nên `12 + 8 × 3` cho ra `36`
-và `(7 + 3) × 2` cho ra `20`.
+Bàn phím là lưới CSS Grid `repeat(4, 1fr)` gồm **20 nút xếp đúng 4 cột × 5 hàng**: hàng cuối
+là `0`, `.`, `%`, `=`. Nhóm phép tính đủ bảy nút `+ − × ÷ % ( )` theo đặc tả, tất cả mang
+class `.nut--phep` và `data-key` riêng. Màn hình `.man-hinh` nền `#022c22`, chữ `#4ade80`,
+phông monospace, căn phải, gồm hai dòng: `.phep-tinh` (biểu thức đang nhập) và `.ket-qua`
+(kết quả, cỡ chữ 34px). Ba màu chính lấy đúng mã đề bài: `--chu-xanh: #4ade80`,
+`--nut-phep: #0d6efd`, `--nut-xoa: #dc2626`.
+
+`js/script.js` tự viết bộ tính biểu thức theo quy tắc ưu tiên (nhân/chia trước, cộng/trừ sau)
+thay vì dùng `eval`, nên `12 + 8 × 3` cho ra `36`, `(7 + 3) × 2` cho ra `20` và `10 % 3` cho ra `1`.
+Danh sách phím không gõ cứng mà suy ra từ chính lưới nút:
+
+```js
+const danhSachPhim = cacNut.map((nut) => nut.dataset.key);
+const cacPhep = "+-×÷%".split("").filter((kyTu) => danhSachPhim.includes(kyTu));
+const nutTheoPhim = cacNut.reduce((banDo, nut) => banDo.set(nut.dataset.key, nut), new Map());
+```
+
+Nhờ đó thêm một nút vào HTML là phím đó có ngay cả trên bàn phím vật lý.
 
 | Cách nhập | Phím |
 | --- | --- |
@@ -146,28 +200,46 @@ và `(7 + 3) × 2` cho ra `20`.
 | Xóa một ký tự | `Backspace` |
 
 Mỗi lần bấm, vùng `role="status"` sẽ thông báo cho trình đọc màn hình
-("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ").
+("Đã nhấn 7", "Kết quả là 36", "Biểu thức không hợp lệ"). Hai lớp ẩn trực quan
+`.thong-bao` và `.an-bia` dùng chung một khối CSS duy nhất.
 
 ## Bài 16 — Quản lý danh sách việc cần làm
 
+![Giao diện bài 16](screenshots/ex16.png)
+
 Danh sách được giữ trong mảng `danhSach` (`{ id, ten, hoanThanh }`) và mỗi lần thay đổi,
-`js/script.js` dựng lại `<li>` bằng DOM API — không dùng `innerHTML` với chuỗi.
+`js/script.js` dựng lại `<li>` bằng DOM API — không dùng `innerHTML` với chuỗi. Trang dùng
+`<main class="ung-dung">` cho toàn bộ ứng dụng và `<footer class="ung-dung__chan">` cho dòng
+đếm ở đáy thẻ.
 
 | Thao tác | Cách thực hiện |
 | --- | --- |
-| Thêm việc | Gõ vào ô nhập rồi bấm **Thêm** hoặc phím `Enter` (dùng `<form>`), ô nhập tự xóa trắng |
-| Đánh dấu hoàn thành | Bấm vào dòng công việc hoặc ô kiểm → thêm class `done`, chữ gạch ngang và đổi màu `#9ca3af` |
-| Xóa việc | Bấm nút **Xóa** (`#fee2e2` / `#991c1c`) → phần tử bị loại khỏi mảng và khỏi DOM |
-| Đếm việc còn lại | Dòng `.chan-trang` cập nhật "Còn X việc chưa hoàn thành" sau mỗi thao tác |
+| Thêm việc | Gõ vào ô nhập rồi bấm **Thêm** hoặc phím `Enter`; ô trống bị chặn và báo lỗi đỏ |
+| Đánh dấu hoàn thành | Bấm ô kiểm `.o-kiem` hoặc cả dòng → thêm class `done`, chữ gạch ngang `#9ca3af` |
+| Xoá việc | Bấm nút **Xoá** (`#fde2e2` / `#b91c1c`) → phần tử bị loại khỏi mảng và khỏi DOM |
+| Đếm việc còn lại | `<footer>` luôn hiển thị đúng mẫu "Còn X việc chưa hoàn thành", kể cả khi X = 0 |
+
+Ba điểm xử lý thêm so với bản đầu:
+
+- **Ô kiểm vẽ lại theo thiết kế** — `appearance: none`, khung vuông bo góc 6px, dấu tích màu
+  trắng khi chọn, không dùng ô mặc định của trình duyệt.
+- **Giữ tiêu điểm bàn phím** — `veDanhSach()` ghi lại ô đang nhận focus trước khi
+  `replaceChildren()`, rồi khôi phục sau khi vẽ; nếu dòng đó bị xoá thì tiêu điểm chuyển về ô nhập.
+- **Lưu trữ cục bộ** — mảng công việc được ghi vào `localStorage` sau mỗi thao tác và nạp lại
+  khi mở trang, nên tải lại không mất danh sách.
 
 Khung ứng dụng `.ung-dung` rộng 600px, nền trắng, bo góc 12px, shadow `0 14px 34px rgba(0,0,0,0.1)`;
 header `.tieu-de` nền `#6d28d9` chữ trắng, padding `18px 24px`.
 
+![Báo lỗi khi ô nhập trống](screenshots/ex16-trong.png)
+
 ## Bài 17 — Kiểm tra dữ liệu biểu mẫu
 
-Form `Đăng ký tài khoản` gồm 4 trường và `js/script.js` dựng bảng quy tắc `quyTac`,
-mỗi quy tắc trả về `null` khi hợp lệ hoặc chuỗi mô tả lỗi khi sai. Form đặt
-`novalidate` để trình duyệt không tự báo lỗi, toàn bộ phản hồi do JavaScript điều khiển.
+Form `Đăng ký tài khoản` nằm trong `<main class="page">`, gồm 4 trường đều mang
+`required` và `aria-required="true"`. `js/script.js` dựng bảng quy tắc `rules`, mỗi quy tắc trả
+về `null` khi hợp lệ hoặc chuỗi mô tả lỗi khi sai. Form đặt `novalidate` để trình duyệt không
+tự báo lỗi, toàn bộ phản hồi do JavaScript điều khiển. Tên class, tên biến và thuộc tính `id`
+dùng tiếng Anh (`form-card`, `field`, `message`, `status`, `rules`, `validate`) cho dễ đọc.
 
 | Trường | Quy tắc |
 | --- | --- |
@@ -176,10 +248,24 @@ mỗi quy tắc trả về `null` khi hợp lệ hoặc chuỗi mô tả lỗi k
 | Mật khẩu | Tối thiểu 6 ký tự |
 | Xác nhận mật khẩu | Không trống, khớp chính xác với ô Mật khẩu |
 
-Ô hợp lệ nhận class `ok` (viền `#16a34a`), ô sai nhận class `loi` (viền `#dc2626`,
-nền `#fef2f2`); dòng `.tb` bên dưới hiển thị `✓ Hợp lệ` hoặc `✗ <mô tả lỗi>`.
-Việc kiểm tra chạy cả khi người dùng gõ (`input`) và khi bấm **Đăng ký**, đồng thời
-cập nhật `aria-invalid` và tự chuyển tiêu điểm về ô sai đầu tiên.
+Ô hợp lệ nhận class `valid` (viền `#16a34a`), ô sai nhận class `invalid` (viền `#dc2626`,
+nền `#fef2f2`); dòng `.message` bên dưới hiển thị `✓ Hợp lệ` hoặc `✗ <mô tả lỗi>`.
+
+Việc kiểm tra chạy ở ba thời điểm: khi gõ (`input`), khi rời ô (`blur`) và khi bấm **Đăng ký**.
+Nhờ mốc `blur`, một ô bỏ trống sau khi người dùng đi qua đã báo "Không được để trống" chứ không
+chờ đến lúc gửi form. `aria-invalid` chỉ được gán khi ô thực sự được xét; lúc chưa xét, thuộc tính
+bị gỡ hẳn thay vì đặt `false`. Hàm kiểm tra gộp dùng `reduce`:
+
+```js
+const validateForm = () => rules.reduce((isValid, field) => validate(field) && isValid, true);
+```
+
+Câu trạng thái khi gửi thành công ghi "✓ Dữ liệu hợp lệ — biểu mẫu đã sẵn sàng gửi." vì trang
+không gửi request nào tới máy chủ.
+
+| Ô báo lỗi | Ô hợp lệ |
+| --- | --- |
+| ![Bài 17 - các ô báo lỗi](screenshots/ex17-loi.png) | ![Bài 17 - dữ liệu hợp lệ](screenshots/ex17-hop-le.png) |
 
 ## Bài 18 — Bài viết "Bông điên điển"
 
@@ -321,36 +407,59 @@ mang thêm class `.hot`:
 
 `@media (max-width: 768px)` đổi `repeat(3, 1fr)` về `1fr` và bỏ `translateY` của gói Pro.
 
-## Kỹ thuật áp dụng chung cho ex13 - ex24
+## Kỹ thuật áp dụng chung cho ex01 - ex24
 
 - **Biến CSS**: mọi màu sắc, khoảng cách, bán kính bo góc khai báo một lần trong `:root`.
 - **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
-  và Flexbox, không dùng `float` để dựng cột.
+  và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
+  (Bài 02, Bài 03, Bài 04, Bài 07).
 - **Responsive**: mỗi bài có `@media (max-width: …)` tự xếp lại cột trên màn hẹp.
 - **Dark mode**: mỗi bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA).
-- **Nạp trang**: `<script src="js/script.js" defer>` đặt trong `<head>`/cuối `body`
+- **Nạp trang**: bài có JavaScript đều nạp bằng
+  `<script src="js/script.js" defer>` đặt trong `<head>` hoặc cuối `body`
   để không chặn quá trình dựng DOM.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
-  DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
+ DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
+- **Mảng hiện đại**: Bài 12 dựng danh sách bằng `map`/`filter`, Bài 13 dùng
+  `flatMap`, Bài 15 suy ra bàn phím bằng `map`/`filter`/`reduce`, Bài 16 tính id kế tiếp
+  bằng `reduce`, Bài 17 gộp kết quả kiểm tra bằng `reduce`.
 - **Tiếp cận**: `role="timer"`, `role="status"`, `aria-live="polite"`, `aria-invalid`,
-  `aria-label`, nhãn ẩn `.an-bia`/`.visually-hidden`, `:focus-visible`.
+  `aria-label`, `aria-required`, nhãn ẩn `.an-bia`/`.visually-hidden`, `:focus-visible`.
+- **Biểu mẫu**: ô bắt buộc đánh dấu `required` + `aria-required`; bài tự kiểm tra dữ liệu
+  thêm `novalidate` để thông báo của JavaScript hiển thị được.
+- **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
 
 ## Ảnh chụp giao diện
 
-Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những gì trình duyệt hiển thị.
+Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như những gì trình duyệt hiển thị.
 
 | Bài | Kết quả |
 | --- | --- |
+| Bài 01 — Bốn mùa | ![Giao diện bài 01](screenshots/ex01.png) |
+| Bài 02 — Hành trình Trung Hoa | ![Giao diện bài 02](screenshots/ex02.png) |
+| Bài 03 — Vịnh Hạ Long | ![Giao diện bài 03](screenshots/ex03.png) |
+| Bài 04 — Đà Nẵng | ![Giao diện bài 04](screenshots/ex04.png) |
+| Bài 05 — Hoa tươi Nhân Ái | ![Giao diện bài 05](screenshots/ex05.png) |
+| Bài 06 — Các món ngon Hà Nội | ![Giao diện bài 06](screenshots/ex06.png) |
+| Bài 07 — Khuyến mãi Double Rich | ![Giao diện bài 07](screenshots/ex07.png) |
+| Bài 08 — Ai? Cái gì? Ở đâu? | ![Giao diện bài 08](screenshots/ex08.png) |
+| Bài 09 — Hồ sơ cá nhân | ![Giao diện bài 09](screenshots/ex09.png) |
+| Bài 10 — Biểu mẫu liên hệ | ![Giao diện bài 10](screenshots/ex10.png) |
+| Bài 11 — Thư viện ảnh Việt Nam | ![Giao diện bài 11](screenshots/ex11.png) |
 | Bài 12 — In lịch tờ | ![Giao diện bài 12](screenshots/ex12.png) |
+| Bài 12 — Ngày không tồn tại | ![Bài 12 báo lỗi 31/02](screenshots/ex12-loi.png) |
 | Bài 13 — Đồng hồ số | ![Giao diện bài 13](screenshots/ex13.png) |
 | Bài 14 — 6 kỳ quan | ![Giao diện bài 14](screenshots/ex14.png) |
 | Bài 15 — Máy tính bỏ túi | ![Giao diện bài 15](screenshots/ex15.png) |
 | Bài 16 — Danh sách việc | ![Giao diện bài 16](screenshots/ex16.png) |
+| Bài 16 — Ô nhập trống | ![Bài 16 báo lỗi khi bỏ trống](screenshots/ex16-trong.png) |
 | Bài 17 — Kiểm tra biểu mẫu | ![Giao diện bài 17](screenshots/ex17.png) |
+| Bài 17 — Dữ liệu không hợp lệ | ![Bài 17 báo lỗi từng trường](screenshots/ex17-loi.png) |
+| Bài 17 — Dữ liệu hợp lệ | ![Bài 17 báo thành công](screenshots/ex17-hop-le.png) |
 | Bài 18 — Bông điên điển | ![Giao diện bài 18](screenshots/ex18.png) |
 | Bài 19 — Mũi Né | ![Giao diện bài 19](screenshots/ex19.png) |
 | Bài 20 — Hiệu ứng ảnh | ![Giao diện bài 20](screenshots/ex20.png) |
@@ -361,7 +470,7 @@ Chụp bằng Chrome ở rộng 1280px, chế độ sáng, đúng như những g
 | Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex12` - `ex24` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
+`ex01` - `ex24` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
 bài 24 là hai bài không có ảnh theo đề.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
