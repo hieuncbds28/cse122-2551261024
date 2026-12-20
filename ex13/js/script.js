@@ -4,14 +4,14 @@ const khungDongHo = document.getElementById("dong-ho");
 const loiChaoEl = document.getElementById("loi-chao");
 const duPhongEl = document.getElementById("du-phong");
 
-const oAnh = {
-  gChuc: document.getElementById("g-chuc"),
-  gDonVi: document.getElementById("g-don-vi"),
-  pChuc: document.getElementById("p-chuc"),
-  pDonVi: document.getElementById("p-don-vi"),
-  sChuc: document.getElementById("s-chuc"),
-  sDonVi: document.getElementById("s-don-vi")
-};
+const cacCap = [
+  ["g-chuc", "g-don-vi"],
+  ["p-chuc", "p-don-vi"],
+  ["s-chuc", "s-don-vi"]
+].map(([chuc, donVi]) => ({
+  chuc: document.getElementById(chuc),
+  donVi: document.getElementById(donVi)
+}));
 
 // Giá trị 0..9 tương ứng tệp images/00.gif ... images/09.gif
 const duongDanAnh = (chuSo) => `images/0${chuSo}.gif`;
@@ -20,9 +20,9 @@ const hangChuc = (giaTri) => Math.floor(giaTri / 10);
 
 const hangDonVi = (giaTri) => giaTri % 10;
 
-const hienThiCap = (so, anhChuc, anhDonVi) => {
-  anhChuc.src = duongDanAnh(hangChuc(so));
-  anhDonVi.src = duongDanAnh(hangDonVi(so));
+const hienThiCap = (so, cap) => {
+  cap.chuc.src = duongDanAnh(hangChuc(so));
+  cap.donVi.src = duongDanAnh(hangDonVi(so));
 };
 
 // Đề bài chỉ dùng ba lời chào, mỗi câu kết thúc bằng dấu chấm than.
@@ -41,9 +41,7 @@ const capNhatDongHo = () => {
   const giay = bayGio.getSeconds();
   const chuoiGio = `${haiSo(gio)}:${haiSo(phut)}:${haiSo(giay)}`;
 
-  hienThiCap(gio, oAnh.gChuc, oAnh.gDonVi);
-  hienThiCap(phut, oAnh.pChuc, oAnh.pDonVi);
-  hienThiCap(giay, oAnh.sChuc, oAnh.sDonVi);
+  [gio, phut, giay].forEach((so, thuTu) => hienThiCap(so, cacCap[thuTu]));
 
   duPhongEl.textContent = chuoiGio;
   khungDongHo.setAttribute("aria-label", `Đồng hồ số ${chuoiGio}`);
@@ -56,7 +54,8 @@ const batLoiAnh = (anh) => {
 };
 
 const kiemTraAnh = () => {
-  Object.values(oAnh)
+  cacCap
+    .flatMap((cap) => [cap.chuc, cap.donVi])
     .concat(Array.from(document.querySelectorAll(".hai-cham")))
     .forEach(batLoiAnh);
 };
