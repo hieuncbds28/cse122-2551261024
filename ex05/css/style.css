@@ -1,4 +1,7 @@
 :root {
+  --nen-trang: #FFFFFF;
+  --chu: #000000;
+
   --hong-dam: #C2185B;    
   --hong-nhat: #FFC0CB;  
   --xanh-link: #0000EE; 
@@ -6,7 +9,9 @@
 
 body {
   max-width: 760px;
-  margin: 20px auto;              
+  margin: 20px auto;
+  background-color: var(--nen-trang);
+  color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
@@ -34,7 +39,7 @@ h1 {
   padding: 4px 10px;
   font-size: 16px;
   background-color: var(--hong-nhat);
-  color: #000000;
+  color: var(--chu);
   font-weight: bold;
 }
 
@@ -71,5 +76,36 @@ h1 {
     max-width: 220px;
     margin: 0 auto;
     display: block;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #C2185B;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-trang: #14100f;
+  --chu: #eae6e6;
+  --hong-dam: #f48fb1;
+  --hong-nhat: #4a2233;
+  --xanh-link: #90caf9;
   }
 }

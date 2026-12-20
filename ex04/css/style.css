@@ -1,11 +1,18 @@
 
 :root {
-  --xanh-da-troi: #1565C0;  
+  --nen-trang: #FFFFFF;
+  --chu: #000000;
+  --chu-trang: #FFFFFF;
+
+  --xanh-da-troi: #1565C0;
+  --xac-phu: #1565C0;  
   --do: #C62828;            
 }
 
 body {
   margin: 20px;
+  background-color: var(--nen-trang);
+  color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
@@ -56,8 +63,49 @@ p::first-letter {
 .thanh-phu {
   margin: 0 0 16px;
   padding: 6px 12px;
-  background-color: var(--xanh-da-troi);
-  color: #FFFFFF;
+  background-color: var(--xac-phu);
+  color: var(--chu-trang);
   text-align: right;     
   font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .anh-banner {
+    height: 180px;
+  }
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #1565C0;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-trang: #10151c;
+  --chu: #e8e6e3;
+  --chu-trang: #f5f5f5;
+  --xanh-da-troi: #7fc0f5;
+  --xac-phu: #12508f;
+  --do: #ff8a80;
+  }
 }

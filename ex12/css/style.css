@@ -1,4 +1,14 @@
 :root {
+  --nen-the: rgba(255, 255, 255, 0.94);
+  --nen-lich: #FFFFFF;
+  --vien-nhe: #ccc;
+  --vien-nhap: #bbb;
+  --chu-trang: #FFFFFF;
+  --nut: #546E7A;
+  --nut-ga: #455A64;
+  --bong-khung: rgba(0, 0, 0, 0.18);
+  --chu: #000000;
+
   --do: #C62828;           
   --xanh: #1565C0;         
 }
@@ -10,6 +20,7 @@ body {
   background-size: cover;
   background-position: center;
   min-height: 100vh;
+  color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
@@ -19,16 +30,16 @@ body {
   box-sizing: border-box;
   margin: 0 auto;
   padding: 24px;
-  background-color: rgba(255, 255, 255, 0.94);   
+  background-color: var(--nen-the);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 24px var(--bong-khung);
 }
 
 
 .to-lich {
   padding: 14px 10px;
-  background-color: #FFFFFF;
-  border: 1px solid #ccc;
+  background-color: var(--nen-lich);
+  border: 1px solid var(--vien-nhe);
   border-radius: 10px;
   text-align: center;              
 }
@@ -91,7 +102,7 @@ body {
   font-family: inherit;
   font-size: 14px;
   text-align: center;
-  border: 1px solid #bbb;
+  border: 1px solid var(--vien-nhap);
   border-radius: 4px;
 }
 
@@ -99,15 +110,15 @@ body {
   padding: 10px 14px;
   font-family: inherit;
   font-size: 14px;
-  color: #FFFFFF;
-  background-color: #546E7A;
+  color: var(--chu-trang);
+  background-color: var(--nut);
   border: none;
   border-radius: 6px;
   cursor: pointer;
 }
 
 #form-lich button:hover {
-  background-color: #455A64;             
+  background-color: var(--nut-ga);
 }
 
 .loi {
@@ -134,4 +145,51 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #1565C0;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-the: rgba(18, 24, 32, 0.94);
+  --nen-lich: #202a36;
+  --vien-nhe: #3a4657;
+  --vien-nhap: #465266;
+  --chu: #e6e6e6;
+  --chu-trang: #f1f5f9;
+  --nut: #465266;
+  --nut-ga: #5b6a80;
+  --do: #ff8a80;
+  --xanh: #7fb2ff;
+  --bong-khung: rgba(0, 0, 0, 0.5);
+  }
+
+  body {
+    background-image: none;
+    background-color: #0f141b;
+  }
+
+  .o-nhap input {
+    background-color: #202a36;
+    color: var(--chu);
+  }
 }

@@ -1,5 +1,16 @@
 :root {
-  --xanh: #1668C1;       
+  --nen-trang: #F2F4F8;
+  --chu: #222222;
+  --nen-the: #FFFFFF;
+  --chu-trang: #FFFFFF;
+  --vien-khung: #D5DBE5;
+  --nen-nav: #F6F9FE;
+  --vien-nav: #DDE3EE;
+  --chu-nhat: #777777;
+  --duong-ke: #E6E6E6;
+
+  --xanh: #1668C1;
+  --xac-de: #1668C1;       
 }
 
 html {
@@ -9,17 +20,17 @@ html {
 body {
   margin: 0;
   padding: 10px;
-  background-color: #F2F4F8;
+  background-color: var(--nen-trang);
   font-family: Arial, Tahoma, sans-serif;
   font-size: 13px;
-  color: #222222;
+  color: var(--chu);
 }
 
 .khung {
   max-width: 1000px;
   margin: 0 auto;
-  background-color: #FFFFFF;
-  border: 1px solid #D5DBE5;
+  background-color: var(--nen-the);
+  border: 1px solid var(--vien-khung);
 }
 
 header {
@@ -40,8 +51,8 @@ header h1 {
 
 nav {
   padding: 16px 14px 16px 28px;
-  background-color: #F6F9FE;
-  border-right: 1px solid #DDE3EE;
+  background-color: var(--nen-nav);
+  border-right: 1px solid var(--vien-nav);
 }
 
 .nhan-menu {
@@ -49,7 +60,7 @@ nav {
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 0.5px;
-  color: #777777;
+  color: var(--chu-nhat);
   text-transform: uppercase;
 }
 
@@ -73,8 +84,8 @@ main {
 h2 {
   margin: 0 0 12px;
   padding: 6px 12px;
-  background-color: var(--xanh);
-  color: #FFFFFF;
+  background-color: var(--xac-de);
+  color: var(--chu-trang);
   font-size: 14px;
 }
 
@@ -88,7 +99,7 @@ section {
   gap: 16px;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #E6E6E6;
+  border-bottom: 1px solid var(--duong-ke);
 }
 
 .bai-chu {
@@ -120,5 +131,42 @@ section {
   }
   .bai img {
     width: 100px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #1668C1;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-trang: #12161b;
+  --chu: #dfe3e8;
+  --nen-the: #1a2028;
+  --chu-trang: #f2f5f8;
+  --vien-khung: #333c47;
+  --nen-nav: #171d25;
+  --vien-nav: #2c343e;
+  --chu-nhat: #9aa4b0;
+  --duong-ke: #2c343e;
+  --xanh: #6db1f0;
+  --xac-de: #1668C1;
   }
 }

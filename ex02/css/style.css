@@ -1,5 +1,17 @@
+:root {
+  --nen-trang: #FFFFFF;
+  --chu: #000000;
+  --vang-cam: #C9A227;
+  --vang-sam: #A8861B;
+  --chu-banner: #FFFFFF;
+  --vien-anh: rgba(255, 255, 255, 0.85);
+  --bong-banner: rgba(0, 0, 0, 0.35);
+}
+
 body {
   margin: 20px;
+  background-color: var(--nen-trang);
+  color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
@@ -7,9 +19,9 @@ body {
   max-width: 820px;              
   margin: 0 auto;           
   padding: 28px 36px;         
-  color: #FFFFFF;          
-  background: linear-gradient(160deg, #C9A227, #A8861B);   
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);        
+  color: var(--chu-banner);          
+  background: linear-gradient(160deg, var(--vang-cam), var(--vang-sam));   
+  box-shadow: 0 6px 18px var(--bong-banner);        
   display: flow-root;            
 }
 
@@ -27,7 +39,7 @@ p {
   float: right;                   
   width: 260px;
   margin: 0 0 14px 18px;        
-  border: 3px solid rgba(255, 255, 255, 0.85);
+  border: 3px solid var(--vien-anh);
   border-radius: 4px;
 }
 
@@ -40,5 +52,38 @@ p {
   }
   .banner {
     padding: 20px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #8a6d13;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-trang: #10151c;
+  --chu: #e8e6e3;
+  --vang-cam: #6f5811;
+  --vang-sam: #4a3a0b;
+  --chu-banner: #f7f4ea;
+  --vien-anh: rgba(255, 255, 255, 0.4);
+  --bong-banner: rgba(0, 0, 0, 0.6);
   }
 }

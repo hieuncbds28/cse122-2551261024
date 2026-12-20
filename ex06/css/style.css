@@ -1,5 +1,11 @@
 :root {
-  --cam-dam: #E65100;   
+  --nen-the: #FFFFFF;
+  --chu: #000000;
+  --chu-trang: #FFFFFF;
+  --bong-bang: rgba(0, 0, 0, 0.08);
+
+  --cam-dam: #E65100;
+  --xac-bang: #E65100;   
   --nen-kem: #FAF3E0;    
   --kem-nhat: #FDF8EF;    
   --duong-ke: #E0D6C2;     
@@ -9,6 +15,7 @@ body {
   margin: 0;
   padding: 30px;
   background-color: var(--nen-kem);
+  color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Tahoma, serif;
 }
 
@@ -34,16 +41,16 @@ h1 {
 
 .bang-mon {
   width: 100%;
-  background-color: #FFFFFF;
+  background-color: var(--nen-the);
   border-collapse: collapse;        
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px var(--bong-bang);
 }
 
 
 .bang-mon thead th {
   padding: 9px 12px;
-  background-color: var(--cam-dam);
-  color: #FFFFFF;
+  background-color: var(--xac-bang);
+  color: var(--chu-trang);
   font-weight: bold;
   text-align: left;          
 }
@@ -59,7 +66,7 @@ h1 {
 }
 
 .bang-mon tbody tr:nth-child(odd) {
-  background-color: #FFFFFF;        
+  background-color: var(--nen-the);
 }
 
 .bang-mon tbody tr:nth-child(even) {
@@ -74,5 +81,40 @@ h1 {
     max-width: 220px;
     margin: 0 auto;
     display: block;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #E65100;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-kem: #17120c;
+  --kem-nhat: #211a12;
+  --nen-the: #241d14;
+  --cam-dam: #ffb74d;
+  --xac-bang: #b45309;
+  --chu-trang: #fff8f0;
+  --duong-ke: #3b3227;
+  --chu: #ece7df;
+  --bong-bang: rgba(0, 0, 0, 0.5);
   }
 }

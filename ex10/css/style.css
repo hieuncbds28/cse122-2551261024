@@ -1,4 +1,11 @@
 :root {
+  --nen-trang: #E6ECF1;
+  --chu: #1e293b;
+  --nen-the: #FFFFFF;
+  --chu-trang: #FFFFFF;
+  --nen-nut-phu: #e2e8f0;
+  --bong-the: rgba(0, 0, 0, 0.14);
+
   --teal: #0f766e;       
   --vien: #cbd5e1;        
   --chu-nhan: #334155;    
@@ -7,9 +14,9 @@
 body {
   margin: 0;
   padding: 30px 16px;
-  background-color: #E6ECF1;
+  background-color: var(--nen-trang);
   font-family: "Segoe UI", Arial, Tahoma, sans-serif;
-  color: #1e293b;
+  color: var(--chu);
 }
 
 .the-form {
@@ -17,16 +24,16 @@ body {
   max-width: 100%;
   box-sizing: border-box;
   margin: 0 auto;                       
-  background-color: #FFFFFF;
+  background-color: var(--nen-the);
   border-radius: 12px;
   overflow: hidden;                     
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 28px var(--bong-the);
 }
 
 header {
   padding: 20px 26px;
   background-color: var(--teal);
-  color: #FFFFFF;
+  color: var(--chu-trang);
 }
 
 header h1 {
@@ -77,7 +84,7 @@ textarea {
   padding: 9px 10px;
   font-family: inherit;
   font-size: 13px;
-  background-color: #FFFFFF;
+  background-color: var(--nen-the);
   border: 1px solid var(--vien);
   border-radius: 6px;
 }
@@ -89,7 +96,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
   border-color: var(--teal);
 }
 
@@ -121,17 +129,60 @@ button {
 
 .btn-gui {
   background-color: var(--teal);
-  color: #FFFFFF;
+  color: var(--chu-trang);
   font-weight: bold;
 }
 
 .btn-nhap-lai {
-  background-color: #e2e8f0;
+  background-color: var(--nen-nut-phu);
   color: var(--chu-nhan);
 }
 
 @media (max-width: 600px) {
   .dong-2-cot {
     grid-template-columns: 1fr;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --nen-trang: #0f1720;
+  --chu: #e2e8f0;
+  --nen-the: #1b2836;
+  --chu-trang: #f1f5f9;
+  --chu-nhan: #cbd5e1;
+  --vien: #3a4a5c;
+  --nen-nut-phu: #2b3a4a;
+  --teal: #0d9488;
+  --bong-the: rgba(0, 0, 0, 0.5);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    color: var(--chu);
   }
 }
