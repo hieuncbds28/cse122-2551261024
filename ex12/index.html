@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ứng dụng In lịch tờ</title>
+  <meta name="description" content="Bài 12 - CSE122: Ứng dụng in lịch tờ dựng bằng JavaScript, hiển thị ngày hiện tại trên nền lịch Flexbox và kiểm tra dữ liệu nhập trước khi in.">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <h1 class="an-bia">Ứng dụng in lịch tờ</h1>
+  <main>  <h1 class="an-bia">Ứng dụng in lịch tờ</h1>
 
   <div class="khung-bai">
 
@@ -22,21 +23,21 @@
 
     <p class="chao" id="loi-chao">Chào buổi sáng!</p>
 
-    <form id="form-lich">
+    <form id="form-lich" novalidate>
 
       <div class="o-nhap">
         <label for="o-ngay">Ngày</label>
-        <input type="number" id="o-ngay" min="1" max="31" value="24">
+        <input type="number" id="o-ngay" min="1" max="31" value="24" required aria-required="true">
       </div>
 
       <div class="o-nhap">
         <label for="o-thang">Tháng</label>
-        <input type="number" id="o-thang" min="1" max="12" value="12">
+        <input type="number" id="o-thang" min="1" max="12" value="12" required aria-required="true">
       </div>
 
       <div class="o-nhap">
         <label for="o-nam">Năm</label>
-        <input type="number" id="o-nam" min="1000" max="9999" value="2026">
+        <input type="number" id="o-nam" min="1000" max="9999" value="2026" required aria-required="true">
       </div>
 
       <button type="submit">In lịch</button>
@@ -47,6 +48,8 @@
 
   </div>
 
+  </main>
+
   <script src="js/script.js"></script>
 
 </body>
