@@ -545,12 +545,17 @@ Grid, thay cho cách chia `<frameset>` đã lỗi thời.
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc";
-  column-gap: var(--khe-cot); /* 16px */
+  column-gap: var(--khe-cot);     /* 16px */
+  width: min(var(--ro-dai), 100%); /* 795px, tự co theo màn hẹp */
+  margin-inline: auto;             /* căn giữa trang */
 }
 ```
 
-Kích thước lấy trực tiếp từ ảnh mẫu: hàng hai là `148 + 16 + 498 + 16 + 118 = 796px`, nên khối
-`width: 795px` đặt giữa `body { margin: 4px 8px }` cho ra đúng bề rộng 845px của ảnh mẫu.
+Kích thước lấy trực tiếp từ ảnh mẫu: hàng hai là `148 + 16 + 498 + 16 + 118 = 796px`, đúng bề rộng
+khối nội dung trong ảnh. Ảnh mẫu chụp ở cửa sổ ~795px nên khối lấp kín chiều ngang; vì vậy trang
+dùng `width: min(795px, 100%)` thay vì bề rộng cố định — cửa sổ hẹp hơn thì cột `main` co lại, cửa
+sổ rộng hơn thì `margin-inline: auto` đặt khối vào **giữa trang** (kiểm chứng bằng ảnh chụp
+ở cửa sổ 1280px: phần nền trắng hai bên là 243px và 242px — gần như bằng nhau).
 
 | Vùng | Kích thước đo từ ảnh mẫu | Style |
 | --- | --- | --- |
@@ -591,7 +596,8 @@ Vùng `main` là một `<article>` chứa thứ tự: `<h2>` đỏ 18px, danh s�
 - **Đường dẫn CSS tương đối.** Vì `style.css` nằm trong thư mục `css/`, quy tắc nền viết
   `url("../images/nen_banner.jpg")`.
 - **Responsive.** `@media (max-width: 768px)` đổi `grid-template-columns` về `1fr`, sơ đồ vùng thành
-  `"banner" "menu" "main" "qc"` một cột và `.menu` chuyển sang Flex `flex-wrap: wrap`.
+  `"banner" "menu" "main" "qc"` một cột, `.menu` chuyển sang Flex `flex-wrap: wrap` và khối thêm
+  `padding-inline: 8px` vì `body` không còn đệm ngang.
 - **Chế độ tối và tiêu điểm.** `@media (prefers-color-scheme: dark)` làm tối `body`, `.bai-tap__khung`,
   dải vàng và đổi màu `<h2>`; menu có `:focus-visible` viền trắng `outline-offset: -2px`.
 - **Giảm hiệu ứng.** `@media (prefers-reduced-motion: reduce)` tắt `transition` của `.menu__item`.
