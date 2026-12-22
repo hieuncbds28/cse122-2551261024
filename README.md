@@ -8,19 +8,20 @@ cấu trúc bắt buộc trong đề.
 
 ## Mô tả (Description)
 
-Repository gồm 25 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
+Repository gồm 26 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
 
 - **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
-- **Bài tương tác (ex12 - ex17, ex22):** có `js/script.js` xử lý lịch tờ, đồng hồ, máy tính,
-  danh sách, kiểm tra biểu mẫu và chuyển chủ đề Sáng / Tối.
+- **Bài tương tác (ex12 - ex17, ex22, ex26):** có `js/script.js` xử lý lịch tờ, đồng hồ, máy tính,
+  danh sách, kiểm tra biểu mẫu, chuyển chủ đề Sáng / Tối và in kết quả đăng ký câu lạc bộ.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
-- **Bài dựng bằng framework (ex25):** trang du lịch dùng Bootstrap 6.0.0-alpha.2 nạp qua CDN —
-  navbar giãn bằng drawer, lưới 12 cột và card đồng chiều cao.
+- **Bài dựng bằng framework (ex25, ex26):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
+  navbar giãn bằng drawer, lưới 12 cột, card đồng chiều cao; biểu mẫu đăng ký dựng bằng tiện ích,
+  không viết dòng layout nào.
 
 Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25
-nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML và CSS
+và Bài 26 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML và CSS
 thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
 repo.
 
@@ -29,7 +30,7 @@ repo.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex25)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex26)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -80,10 +81,14 @@ cse122-2551261024/
 ├── ex24/                # Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
 │   ├── index.html       # Ba thẻ .goi, gói giữa mang thêm class .hot
 │   └── css/style.css    # repeat(3, 1fr), translateY(-10px), nút thẳng hàng đáy
-└── ex25/                # Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6)
-    ├── index.html       # navbar lg:navbar-expand + drawer, hero, row g-7, ba card h-100
-    ├── css/style.css    # font thân rộng, .card-img-top 180px, focus-visible, dark mode
-    └── images/          # 1-vinh-ha-long.jpg, 3-thac-ban-gioc.jpg, 4-fansipan.jpg
+├── ex25/                # Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6)
+│   ├── index.html       # navbar lg:navbar-expand + drawer, hero, row g-7, ba card h-100
+│   ├── css/style.css    # font thân rộng, .card-img-top 180px, focus-visible, dark mode
+│   └── images/          # 1-vinh-ha-long.jpg, 3-thac-ban-gioc.jpg, 4-fansipan.jpg
+└── ex26/                # Bài 26 — Form đăng ký CLB Lập trình Web (Bootstrap 6)
+    ├── index.html       # card header xanh lá, row g-5 + md:col-6, form-field, radio, alert
+    ├── css/style.css    # .club-card 720px, font thân rộng, focus-visible, dark mode
+    └── js/script.js     # checkValidity + reportValidity, in kết quả vào hộp .alert
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -856,7 +861,112 @@ thị trong đúng dải 180px như mẫu.
   hẳn vào quy tắc tầng `@layer`. Ba ảnh nằm trong `images/` của bài, chỉ riêng CSS/JS của Bootstrap
   lấy từ CDN — nên đây là bài duy nhất trong repo cần kết nối mạng ở lần mở đầu.
 
-## Kỹ thuật áp dụng chung cho ex01 - ex25
+## Bài 26 — Form đăng ký CLB Lập trình Web (Bootstrap 6)
+
+![Giao diện bài 26](screenshots/ex26.png)
+
+**Mục tiêu.** Dựng biểu mẫu đăng ký câu lạc bộ bằng **Bootstrap 6.0.0-alpha.2** mà **không viết
+một dòng layout nào**: thẻ `card` rộng 720px giữ giữa trang, header xanh lá, lưới hai cột
+`md:col-6` tự xếp một cột trên màn hẹp, mọi trường dùng đúng khuân `.form-field` của framework,
+ba radio nằm ngang trong `.d-flex.gap-7`, ô đánh dấu `.check`, hai nút `.btn-solid` và một hộp
+`.alert` do JavaScript điền kết quả.
+
+**Bố cục.** Bảng dưới là toàn bộ khung; cột phải ghi rõ tiện ích nào của Bootstrap 6 làm việc đó.
+
+| Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
+| --- | --- | --- |
+| Thẻ biểu mẫu | `.card.shadow-sm.mx-auto` + `max-width:720px` | `.card` bo góc 12px, `.mx-auto` giữ giữa, `.shadow-sm` đổ bóng 2 lớp |
+| Header xanh | `.card-header.bg-success.fw-bold.fs-lg` | đệm `8px 16px` (`spacer-3`/`spacer-5`), `.fs-lg` = 20px ở viewport 1280px |
+| Lưới trường | `form.row.g-5` > `.md:col-6` | `display:flex` + `gap:16px`; `.md:col-6` rộng 50% từ 768px |
+| Khuân một trường | `.form-field` | `display:grid; gap:.5rem`, nhãn `justify-self:start`, `margin-bottom:0` |
+| Ô nhập | `.form-control` | cao 38px, đệm trong 12px, bo góc 8px, viền `oklch(.84 .008 245)` |
+| Nhóm radio | `.form-group` + `.d-flex.flex-wrap.gap-7` | `gap:24px` (`spacer-7`) nên ba radio nằm ngang và tự xuống dòng khi hẹp |
+| Ô đánh dấu | `.check` | vuông 20px, `border-radius:33%`, dấu tick là SVG data-URI (`--bs-check-icon-checked`) |
+| Hàng nút | `.col-12.text-end` | `text-align:end` đẩy hai nút sang phải, `me-3` tạo khe 8px |
+| Hộp kết quả | `.alert.theme-success.mt-5.d-none` | `.alert` đọc `--bs-theme-bg-subtle` / `--bs-theme-fg` / `--bs-theme-border` |
+
+**Kỹ thuật.** `css/style.css` chỉ giữ đúng hai thứ framework không tự quyết: ràng buộc bề rộng đề
+bài nêu, và phông chữ — vì mẫu dựng trên phông thân rộng.
+
+```css
+/* Ràng buộc duy nhất đề bài yêu cầu viết tay */
+.club-card {
+  max-width: 720px;
+}
+
+/* Đo bằng canvas.measureText: tiêu đề header rộng 379px ở cỡ 20px chữ đậm.
+   Verdana cho 378.5px, Segoe UI (phông mặc định Windows) chỉ 318px — hẹp hơn
+   16% nên mọi nhãn dài ra, ngắn lại khác mẫu và lưới mất cân đối. */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+```
+
+**Tương tác.** `js/script.js` nối biểu mẫu với hộp `.alert`:
+
+- **Gửi hợp lệ** → `preventDefault()`, rồi `checkValidity()` và in dòng
+  `Đăng ký thành công: Họ tên (Mã SV - Lớp) / Kỹ năng: …` vào `#ketQua`, xoá `.d-none` để hiện hộp.
+- **Gửi thiếu** → `reportValidity()` chặn lại và trình duyệt chuyển tiêu điểm vào ô sai đầu tiên
+  (đã kiểm chứng: `document.activeElement.id === "hoTen"` khi bỏ trống họ tên, và `=== "email"`
+  khi nhập `not-an-email`); hộp kết quả vẫn ẩn.
+- **Nút "Nhập lại"** (`type="reset"`) → nghe sự kiện `reset`, xoá chữ và trả `.d-none` về cho hộp.
+- Radio và checkbox hoạt động hoàn toàn bằng CSS của framework: `.radio:checked` vẽ đĩa xanh
+  `#0087fe` khoét tâm, `.check:checked` vẽ ô xanh có tick, không cần JS.
+
+**Chi tiết xử lý.**
+
+- **Hai class trong hướng dẫn không tồn tại ở Bootstrap 6 — đã kiểm tra trên tệp CSS thật (418.457
+  byte):** `.alert-success` và `.form-select` xuất hiện **0 lần**. Ở 6, màu của `.alert` lấy từ bộ
+  token chủ đề nên phải viết `.alert.theme-success`; còn `<select>` dùng thẳng
+  `class="form-control"`. Đây là hai chỗ dễ "cháy" giao diện nhất nếu chép nguyên văn từ tài liệu
+  viết cho Bootstrap 5.
+- **Khe lưới 6 không còn nằm trong cột.** Bootstrap 5 cho mỗi cột `padding-inline` rồi trừ lệch bằng
+  `margin` âm; Bootstrap 6 đặt `gap` thẳng lên `.row`. Đo `getComputedStyle` trên trang đang chạy:
+  `.row` có `column-gap:16px`, `.md:col-6` rộng 327px và **`padding-left:0px`**. Vì thế mép trái ô
+  nhập đầu tiên nằm đúng bằng mép trong của `.card-body`, không phải thụt vào thêm nửa khe.
+- **`.form-field` tự bố trí nhãn và điều khiển.** Quy tắc
+  `.form-field:has(>.check,>.radio,>.switch){grid-template-columns:auto 1fr}` đẩy điều khiển sang
+  cột 1, nhãn sang cột 2 — nên radio và checkbox **không cần** `.form-check`/`.form-check-label`
+  hay `margin-top` tự viết. Nhãn `.form-label` trong khuân này có `margin-bottom:0`; khoảng cách
+  nhãn–ô nhập do `gap:.5rem` của `.form-field` quyết định.
+- **Thang spacer của 6 dài tới 12,** không dừng ở 5 như 5: `5 = 1rem`, `7 = 1.5rem`. Bài dùng
+  `p-7` (đệm thẻ 24px), `gap-7` (khe radio 24px), `g-5` (khe lưới 16px), `mt-5` (16px), `me-3` (8px) —
+  mỗi giá trị đều đối chiếu lại với số đo trên ảnh mẫu chứ không suy từ thói quen Bootstrap 5.
+- **`novalidate` là mấu chốt để JavaScript được chạy.** Bootstrap 6 bỏ hẳn lớp `.was-validated`
+  (0 lần xuất hiện) và chuyển sang `:user-invalid` / `:user-valid` cộng thuộc tính
+  `data-bs-validate`. Nếu không chặn kiểm tra mặc định của trình duyệt thì cú gửi sai bị chặn ngay
+  từ trước khi `submit` kịp bắn, `script.js` không bao giờ chạy.
+- **Hình học đã đo trên ảnh mẫu ở viewport 1280px.** Thẻ 720×553 nằm từ x=280 đến x=1000, y=24 đến
+  y=577; header cao 47px (= 8 đệm + 30 dòng chữ 20px×1.5 + 8 đệm + 1 viền); hai hàng ô nhập cao
+  38px tại y=129 và y=215; radio đường kính 20px, tâm nhãn cách nhau đúng 24px; textarea 3 hàng cao
+  86px tại y=373; hai nút cao 38px tại y=516, nút "Đăng ký ngay" rộng 137px, nút "Nhập lại" 91px.
+- **Ảnh mẫu có viền khung nên phải trừ trước khi so điểm ảnh.** Dải ảnh mẫu vẽ một đường viền 2px
+  quanh vùng nội dung, vì vậy mọi phép đo trực tiếp đều lệch đúng một lượng không đổi theo hai trục.
+  Sau khi bù độ lệch đó, bản dựng khớp ảnh mẫu ở mọi đường viền ngang: 95,5↔95,0 · 122,0↔121,0 ·
+  159,0↔158,0 · 185,5↔184,0 · 275,0↔274,0 · 336,5↔335,5 · 434,6↔434,0 (trục ảnh mẫu, chênh
+  ≤1,5px = ≤2px CSS), chiều rộng thẻ đo lại 719px so với 720px yêu cầu, chữ header rộng 373,6px so
+  với 375px. Chênh lệch điểm ảnh trung bình trên toàn trang giảm từ 5,04 xuống 2,53/kênh màu khi bù
+  đúng 2px ngang và 1px dọc — phần còn lại là chữ viền mờ do hạ tỉ lệ, không phải bố cục lệch.
+- **Chế độ tối.** Bootstrap đặt `color-scheme: light dark` nên nền trang, nền thẻ, ô nhập, nhãn và
+  cả hộp `.alert.theme-success` tự đảo qua `light-dark()` — không phải đỡ lại. Hai ngoại lệ phải
+  viết tay: `--bs-success-bg` trỏ thẳng `green-500` (chữ trắng trên nền đó chỉ đạt 2,6:1) nên hạ
+  header xuống `#067a41`; và mũi tên `<select>` chỉ đổi sang `--bs-control-select-bg-dark` khi gán
+  `data-bs-theme="dark"` tường minh, trang theo hệ thống thì mũi tên đen biến mất trên nền tối.
+- **Responsive — đã đo ở 420px.** Dưới 768px `.md:col-6` mất hiệu lực nên bốn trường xếp một cột,
+  `.flex-wrap` đẩy radio thứ ba xuống dòng riêng, hai nút vẫn nằm cùng hàng trong khối `text-end`.
+- **Tiếp cận.** `lang="vi"`, `<main>` bọc thẻ, `<form>` có `aria` cho nhóm radio
+  (`role="group"` + `aria-labelledby`), mọi điều khiển đều có `<label for>`, hộp kết quả mang
+  `role="alert"` để thông báo thay đổi được đọc tự động, và `:focus-visible` vẽ vòng xanh cho hai
+  nút bấm.
+- **Thứ tự thẻ script.** Bundle của Bootstrap nạp bằng `<script type="module">` như hướng dẫn —
+  thiếu `type="module"` thì trình duyệt báo lỗi cú pháp ngay dòng `export` cuối tệp vì bundle 6 phát
+  hành dạng ES module. Bài 26 chỉ dùng tiện ích CSS nên bố cục không phụ thuộc bundle; tệp
+  `js/script.js` đặt cuối `<body>` sau bundle, không cần `defer`, và lấy được biểu mẫu đã dựng xong.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào; bài không có
+  ảnh riêng nên thư mục `images/` không tồn tại — chỉ CSS/JS Bootstrap lấy từ CDN, vì vậy cùng Bài
+  25 đây là hai bài cần kết nối mạng ở lần mở đầu.
+
+## Kỹ thuật áp dụng chung cho ex01 - ex26
 
 - **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
   khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
@@ -864,18 +974,21 @@ thị trong đúng dải 180px như mẫu.
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
 - **Responsive**: mỗi bài tự viết có ít nhất một `@media (max-width: …)` để xếp lại cột trên màn hẹp;
-  riêng **Bài 25** phó phần này cho các breakpoint của Bootstrap 6 (576 / 768 / 1024 / 1280 / 1536px).
-- **Dark mode**: 24/25 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+  riêng **Bài 25** và **Bài 26** phó phần này cho các breakpoint của Bootstrap 6
+  (576 / 768 / 1024 / 1280 / 1536px).
+- **Dark mode**: 25/26 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
   nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
 - **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
   selector riêng vì các điều khiển là radio ẩn.
 - **Giảm hiệu ứng**: mọi bài có `@media (prefers-reduced-motion: reduce)` tắt `transition`,
   `animation` và `scroll-behavior` khi hệ thống yêu cầu.
-- **Nạp trang**: 7 bài có JavaScript (12, 13, 14, 15, 16, 17, 22) đều nạp bằng
-  `<script src="js/script.js" defer>` để không chặn quá trình dựng DOM. Các bài còn lại
-  không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả. **Bài 25** không viết JS nhưng nạp
-  bundle của Bootstrap bằng `<script type="module">` để bộ định hướng và drawer hoạt động.
+- **Nạp trang**: 8 bài có JavaScript (12, 13, 14, 15, 16, 17, 22, 26) — bảy bài đầu nạp bằng
+  `<script src="js/script.js" defer>` để không chặn quá trình dựng DOM; **Bài 26** nạp
+  `js/script.js` **sau** thẻ `<script type="module">` của Bootstrap nên tệp nằm cuối `<body>` và
+  không cần `defer`. Các bài còn lại không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả.
+  **Bài 25** không viết JS nhưng nạp bundle của Bootstrap bằng `<script type="module">` để bộ
+  định hướng và drawer hoạt động.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
   DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
@@ -890,7 +1003,7 @@ thị trong đúng dải 180px như mẫu.
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
-- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 25 mỗi
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 26 mỗi
   bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
   **Tương tác.**, **Chi tiết xử lý.**
 
@@ -931,10 +1044,11 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 23 — Thư viện ảnh Hover | ![Giao diện bài 23](screenshots/ex23.png) |
 | Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
 | Bài 25 — Trang du lịch Bootstrap 6 | ![Giao diện bài 25](screenshots/ex25.png) |
+| Bài 26 — Form đăng ký CLB Bootstrap 6 | ![Giao diện bài 26](screenshots/ex26.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex01` - `ex25` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
-bài 24 là hai bài không có ảnh theo đề.
+`ex01` - `ex26` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
+bài 24 và bài 26 là ba bài không có ảnh theo đề.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
 
@@ -952,6 +1066,8 @@ Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và g
 Riêng bài 14 và bài 23 dùng lại nguyên tên đánh số `1-vinh-ha-long.jpg` … `6-phong-nha.jpg` của bài 11.
 Bài 25 chỉ dùng ba ảnh mà đề liệt kê — `1-vinh-ha-long.jpg`, `3-thac-ban-gioc.jpg`,
 `4-fansipan.jpg` — sao chép thẳng từ `ex23/images/` nên nội dung từng byte vẫn như bản gốc.
+Bài 26 là biểu mẫu thuần nên không có thư mục `images/`; dấu tick của ô `.check` và mũi tên
+`<select>` đều là SVG nằm sẵn trong CSS của Bootstrap.
 
 ## Cài đặt (Installation)
 
@@ -965,8 +1081,8 @@ cd cse122-2551261024
 Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
 tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
 
-Riêng **Bài 25** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu cần kết nối mạng; 24 bài còn lại
-chạy hoàn toàn ngoại tuyến.
+Riêng **Bài 25** và **Bài 26** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu cần kết nối mạng;
+24 bài còn lại chạy hoàn toàn ngoại tuyến.
 
 ## Cách chạy (Usage)
 
@@ -977,6 +1093,9 @@ chạy hoàn toàn ngoại tuyến.
   `http://localhost:8000/ex16/`.
 - **Bài 25:** cả ba cách đều dùng được — đã kiểm chứng drawer mở/đóng bằng nút hamburger khi mở
   tệp thẳng từ `file://` lẫn khi chạy qua máy chủ tĩnh.
+- **Bài 26:** cả ba cách đều dùng được — đã kiểm chứng bằng DevTools Protocol: gửi đủ dữ liệu in
+  hộp xanh "Đăng ký thành công: …", bỏ trống họ tên hoặc nhập email sai thì hộp ẩn và tiêu điểm
+  nhảy đúng vào ô sai, nút "Nhập lại" ẩn hộp trở lại.
 
 ## Tác giả / Liên hệ (Author / Contact)
 
