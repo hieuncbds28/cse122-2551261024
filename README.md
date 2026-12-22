@@ -429,21 +429,24 @@ văn đặt `text-align: justify` để hai cột thẳng mép.
 **Mục tiêu.** Trang giới thiệu địa danh Mũi Né với một cột ảnh cố định bên trái và khối nội dung
 được đóng khung bên phải.
 
-**Bố cục.** Khung `.trang` là lưới `300px 1fr`. Cột trái `.cot-trai` đặt ảnh đồi cát trong
-`<figure>`, bo góc 8px kèm `box-shadow`; cột phải `.cot-phai` chứa `<h1 class="tieu-de">` và khối
-`.noi-dung`.
+**Bố cục.** Khung `.trang` là lưới `270px 1fr` với `gap: 24px`, `align-items: start` và
+`max-width: 900px` tự cân giữa. Cột trái `.cot-trai` đặt ảnh đồi cát trong `<figure>`, bo góc 8px
+kèm `box-shadow`; cột phải `.cot-phai` chứa `<h1 class="tieu-de">` và khối `.noi-dung`.
 
 ```css
-.trang   { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
-.noi-dung { border: 2px dashed var(--vang-vien); border-radius: 8px; }
+.trang    { display: grid; grid-template-columns: 270px 1fr; gap: 24px; max-width: 900px; }
+.noi-dung { padding: 16px; border: 2px dashed var(--vang-vien); border-radius: 8px; }
 ```
 
-**Kỹ thuật.** Tiêu đề màu vàng đồng `#C9A227` cỡ 28px kèm `text-shadow` nổi trên nền ảnh; khối
-nội dung viền nét đứt `2px dashed #B78800` bo góc 8px. Các địa danh "Phan Thiết" và "Mũi Né" làm
-nổi bật bằng `<strong class="dia-danh">` màu `#C62828`.
+**Kỹ thuật.** Toàn trang dùng serif `"Times New Roman"` cho đúng chất bài viết địa danh. Tiêu đề màu
+vàng đồng `#c9a22e` cỡ 28px nét đậm, `line-height: 1.15` kèm `text-shadow: 1px 1px 2px`; khối nội
+dung viền nét đứt `2px dashed #e17e1f` bo góc 8px, đệm 16px. Hai đoạn thân bài in nghiêng 15px,
+`line-height: 1.65` và `text-align: justify` để liền cả hai mép. Địa danh nhắc lần đầu ("Phan Thiết")
+và "Hòn Rom" nổi bật bằng `<strong class="dia-danh">` màu `#c62828`.
 
 ```css
-.tieu-de    { color: var(--vang-dong); font-size: 28px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.noi-dung p { font-size: 15px; font-style: italic; line-height: 1.65; text-align: justify; }
+.tieu-de    { color: var(--vang-dong); font-size: 28px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25); }
 .dia-danh   { color: var(--do-dia-danh); font-weight: 700; }
 ```
 
@@ -454,9 +457,12 @@ nổi bật bằng `<strong class="dia-danh">` màu `#C62828`.
 - **Tên tệp ảnh theo đúng đề.** Dòng "Tài nguyên hình ảnh" nêu `muine.jpg`; đề không kèm tệp ảnh nên
   ảnh đồi cát Mũi Né lúc hoàng hôn được tạo mới và lưu đúng tên `images/muine.jpg`.
 - **Bán kính và bóng thống nhất.** Ảnh và khối nội dung cùng bo góc 8px, giống quy ước các bài trước.
+- **Vì sao cột trái 270px.** Đo trực tiếp trên ảnh mẫu: khối nội dung rộng 457px và viền trái nằm ở
+  trục 311px, tức cột ảnh 270px cộng khe 24px. Để cột ảnh 300px như bản trước thì khối chữ hẹp đi
+  30px, mỗi dòng thiếu chỗ và chữ vỡ sang một dòng lẻ.
 - **Responsive.** `@media (max-width: 640px)` đưa lưới về `1fr` để ảnh nằm trên văn bản và giảm
-  `.tieu-de` còn 24px; khung nội dung cũng giới hạn `max-width: 900px`.
-- **Chế độ tối.** Nền `#141414`, chữ `#e5e5e5`; tiêu đề vàng đồng làm sáng từ `#C9A227` lên
+  `.tieu-de` còn 24px; khung `.trang` vẫn giới hạn `max-width: 900px`.
+- **Chế độ tối.** Nền `#141414`, chữ `#e5e5e5`; tiêu đề vàng đồng làm sáng từ `#c9a22e` lên
   `#e3c05a`, `.noi-dung` đổi sang nền `#1f1a10` với viền `#d4a017`, và `.dia-danh` đỏ chuyển
   thành `#ef5350` để vẫn nổi trên nền tối.
 - **Tiếp cận.** Ảnh có `alt="Đồi cát Mũi Né"` kèm `width`/`height`; hai khối `:focus-visible` và
