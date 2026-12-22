@@ -585,8 +585,10 @@ Vùng `main` là một `<article>` chứa thứ tự: `<h2>` đỏ 18px, danh s�
 - **Đổi tên tệp theo quy ước môn học.** Đề ghi `Logo.gif`, `Nen_banner.jpg`, `Qcao1.gif` nên các tệp
   được viết hoa–thường lại thành `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif`.
 - **Bốn ảnh đều tự tạo cho riêng bài này.** `nen_banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày
-  có cầu Rồng, phủ gradient đỏ `rgba(199,35,42,.92)` nên banner vẫn ra đúng `#c7232a` của ảnh mẫu
-  nhưng nhìn thấy lớp nền. Hai tệp GIF quảng cáo giữ nguyên 255×340, hiển thị ở bề rộng 100px.
+  có cầu Rồng, phủ gradient đỏ `rgba(199,35,42,.985)`. Ảnh mẫu có banner đỏ **phẳng tuyệt đối**
+  (đo trên PNG: mọi pixel đều `#c7232a`, độ lệch 0), nên lớp phủ phải gần như kín — để 0.92 thì ảnh
+  nền xuyên qua làm banner lệch tới 21 bậc đỏ, nhìn thấy bằng mắt thường. Sau khi tăng lên 0.985,
+  độ lệch còn 4 bậc (ΔE < 2, không phân biệt được). Hai tệp GIF quảng cáo giữ nguyên 255×340, hiển thị ở bề rộng 100px.
 - **Dải vàng là `list-style: none` + `::before`.** Ảnh mẫu có dấu đầu dòng sát nhau trên một hàng nên
   `li { display: inline }` và dấu `\2022` sinh bằng `li::before { margin-right: 7px }`; đo lại được
   các cụm chữ bắt đầu tại cột 198, 269, 368 — khớp ảnh mẫu trong phạm vi 1px.
