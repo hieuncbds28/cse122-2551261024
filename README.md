@@ -541,7 +541,7 @@ Grid, thay cho cách chia `<frameset>` đã lỗi thời.
 .cong-thong-tin {
   display: grid;
   grid-template-columns: var(--rong-menu) 1fr var(--rong-qc); /* 148px · 1fr · 118px */
-  grid-template-rows: var(--cao-banner) 1fr;                  /* 54px · hết chiều cao còn lại */
+  grid-template-rows: var(--cao-banner) auto;                  /* 54px · vừa nội dung cột cao nhất */
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc";
@@ -584,6 +584,10 @@ Vùng `main` là một `<article>` chứa thứ tự: `<h2>` đỏ 18px, danh s�
 
 - **Đổi tên tệp theo quy ước môn học.** Đề ghi `Logo.gif`, `Nen_banner.jpg`, `Qcao1.gif` nên các tệp
   được viết hoa–thường lại thành `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif`.
+- **Khối gọn theo nội dung, không tràn màn hình.** Hàng hai khai báo `auto` và khối **không** đặt
+  `min-height: 100vh`, nên cột menu đỏ dừng đúng ở đáy ảnh quảng cáo cuối (đo được: khối cao 344px
+  trong cửa sổ 700px). Nếu đặt `min-height: 100vh`, cột menu kéo dài tới đáy màn hình và tạo khoảng
+  trống dài vô nghĩa như bản trước.
 - **Bốn ảnh đều tự tạo cho riêng bài này.** `nen_banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày
   có cầu Rồng, phủ gradient đỏ `rgba(199,35,42,.985)`. Ảnh mẫu có banner đỏ **phẳng tuyệt đối**
   (đo trên PNG: mọi pixel đều `#c7232a`, độ lệch 0), nên lớp phủ phải gần như kín — để 0.92 thì ảnh
