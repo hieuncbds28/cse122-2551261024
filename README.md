@@ -476,8 +476,9 @@ và "Hòn Rom" nổi bật bằng `<strong class="dia-danh">` màu `#c62828`.
 Invert, FlipH, FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha.
 
 **Bố cục.** `<main class="trang">` chứa lần lượt 13 `<input type="radio" class="bo-chon">` đặt
-**trước** các khối khác, một `<svg>` khai báo bộ lọc, `.khung-anh` nền `#1c2226` bo góc 12px chứa
-`img.hoa-hong` cùng dòng chữ "Special For You", và `.thank-nut` gồm hai hàng `.hang-nut`.
+**trước** các khối khác, một `<svg>` khai báo bộ lọc, `.khung-anh` rộng 406px nền `#151c21` bo góc
+14px chứa `img.hoa-hong` cùng dòng chữ "Special For You", và `.thank-nut` gồm hai hàng `.hang-nut`
+nền `#1d272d` viền `#2b353d`. Toàn trang dùng nền `#070c11`.
 
 **Kỹ thuật.** Cấu trúc bắt buộc của đề chỉ có `index.html`, `css/style.css`, `images/` —
 **không có tệp JS**, nên toàn bộ 13 hiệu ứng chuyển bằng radio ẩn + selector `:checked`, hoàn toàn
@@ -485,7 +486,7 @@ bằng CSS:
 
 ```css
 #hf-wave:checked ~ .khung-anh .hoa-hong { filter: url(#sao); }
-#hf-wave:checked ~ .thank-nut [for="hf-wave"] { background-color: #04e6fd; }
+#hf-wave:checked ~ .thank-nut [for="hf-wave"] { background-color: #026efd; }
 ```
 
 Chính vì các `<input>` nằm trước `.khung-anh` trong DOM mà selector chị em `~` hoạt động được —
@@ -512,11 +513,16 @@ hiệu ứng tại một thời điểm".
 
 - **Ảnh dùng lại từ bài 05.** Đề chỉ liệt kê ảnh hoa hồng ở bài 05 nên bài này lấy lại tệp đó, đổi
   tên theo quy ước tiếng Anh viết thường: `ex05/images/Rose.gif` → `ex20/images/hoahong.gif`.
-- **Chữ vàng ánh kim.** Dòng "Special For You" in nghiêng dùng `background-image: linear-gradient(...)`
-  + `background-clip: text`; khối `@supports` bảo đảm trình duyệt không hỗ trợ vẫn hiển thị `#ffd700`.
+- **Chữ vàng ánh kim.** Dòng "Special For You" đặt ở Times New Roman 26px nghiêng đậm, nét chữ tô
+  bằng `background-image: linear-gradient(...)` + `background-clip: text`; khối `@supports` bảo đảm
+  trình duyệt không hỗ trợ vẫn hiển thị `#ffd700`.
+- **Thanh nút đo theo ảnh mẫu.** Mỗi nhãn `.nut` cao 33px: chữ 15px trong dòng cao 17px,
+  `padding: 7px 14px` và viền 1px; hai hàng cách nhau 8px và cách khung ảnh 22px.
 - **Bộ lọc SVG có động.** `<animate>` trên `baseFrequency` làm gợn sóng chạy liên tục với `dur="12s"`.
-- **Responsive.** `@media (max-width: 560px)` giảm padding trang và chiều cao tối thiểu của khung ảnh.
-- **Chế độ tối.** `@media (prefers-color-scheme: dark)` giữ khung ảnh tối và làm sáng chữ mô tả.
+- **Responsive.** `@media (max-width: 560px)` giảm padding trang, cỡ chữ nghệ thuật và cỡ chữ nút.
+- **Bảng màu cố định.** Trang mô phỏng phòng rửa ảnh nên khung `#151c21` và nút `#1d272d` phải nằm
+  trên nền tối `#070c11` ở mọi hệ thống; vì vậy bài này không ghi đè theo
+  `prefers-color-scheme` — ảnh chụp ở chế độ sáng và chế độ tối trùng nhau từng pixel.
 - **Tiếp cận.** `<h1 class="an-bia">` cho nhãn ẩn, `role="group"` + `aria-label` cho thanh nút,
   `.bo-loc-svg` đặt `aria-hidden="true"` và `focusable="false"`, và 13 selector
   `#hf-…:focus-visible ~ .thank-nut [for="…"]` để bàn phím chọn được hiệu ứng.
