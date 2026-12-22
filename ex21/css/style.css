@@ -12,6 +12,7 @@
   --rong-menu: 148px;
   --rong-qc: 118px;
   --cao-banner: 54px;
+  --ro-dai: 795px;
   --bo-goc: 4px;
   --thoi-gian: 0.2s;
 }
@@ -23,7 +24,7 @@
 }
 
 body {
-  margin: 4px 8px;
+  margin: 4px 0;
   background-color: var(--nen-trang);
   color: var(--chu-chinh);
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
@@ -41,8 +42,8 @@ body {
     "banner banner banner"
     "menu   main   qc";
   column-gap: var(--khe-cot);
-  width: 795px;
-  max-width: 100%;
+  width: min(var(--ro-dai), 100%);
+  margin-inline: auto;
   min-height: calc(100vh - 8px);
 }
 
@@ -204,7 +205,9 @@ body {
       "menu"
       "main"
       "qc";
+    column-gap: 0;
     row-gap: var(--khe-cot);
+    padding-inline: 8px;
     min-height: 0;
   }
 
@@ -220,6 +223,11 @@ body {
 
   .qc {
     flex-direction: row;
+  }
+
+  .qc__anh {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
