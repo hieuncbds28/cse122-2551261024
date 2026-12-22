@@ -1,0 +1,57 @@
+/* Bài 26 — Form đăng ký CLB Lập trình Web (Bootstrap 6.0.0-alpha.2)
+   Bố cục, ô nhập, radio, checkbox và nút đều do tiện ích Bootstrap đảm
+   nhiệm; tệp này chỉ giữ đúng ràng buộc của đề bài cộng vài tuỳ chọn
+   hiển thị mà framework không tự quyết định. */
+
+/* 1. Ràng buộc duy nhất đề bài yêu cầu viết tay: thẻ biểu mẫu rộng tối
+      đa 720px và tự cân giữa trang nhờ mx-auto. */
+.club-card {
+  max-width: 720px;
+}
+
+/* 2. Mẫu dựng trên phông thân rộng. Đo bằng canvas.measureText: tiêu đề
+      "Đăng ký Câu lạc bộ Lập trình Web" rộng 379px ở cỡ 20px chữ đậm —
+      Verdana cho 378.5px trong khi phông mặc định của Windows (Segoe UI)
+      chỉ 318px. Để Segoe UI thì mọi nhãn dài ra ngắn lại khác mẫu. */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* 3. Vòng focus bàn phím cho điều khiển biểu mẫu. Bootstrap 6 đã vẽ
+      focus-ring riêng cho .form-control/.radio/.check nên ở đây chỉ bổ
+      sung cho hai nút bấm. */
+:where(button, a):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* 4. Tôn trọng tuỳ chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid,
+  .alert,
+  .form-control {
+    transition: none;
+  }
+}
+
+/* 5. Chế độ tối: nền trang, thẻ, ô nhập, nhãn và hộp .alert đã tự đảo theo
+      light-dark(); chỉ hai thứ framework không tự lo là khối màu cố định của
+      đề bài và mũi tên <select>. --bs-success-bg trỏ thẳng green-500 nên chữ
+      trắng trên header chỉ đạt 2,6:1, phải hạ nền xuống; còn Bootstrap 6 đổi
+      mũi tên qua --bs-control-select-bg-dark duy nhất khi gán
+      data-bs-theme="dark" tường minh, trang tự động theo hệ thống thì mũi tên
+      đen biến mất trên nền tối. */
+@media (prefers-color-scheme: dark) {
+  .card {
+    --bs-card-bg: #1b1d21;
+    --bs-card-border-color: #33373d;
+  }
+
+  .card-header.bg-success {
+    background-color: #067a41;
+  }
+
+  select.form-control {
+    background-image: var(--bs-control-select-bg-dark);
+  }
+}
