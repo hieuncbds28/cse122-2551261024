@@ -71,7 +71,7 @@ body {
   gap: 12px;
   padding: 0 16px;
   background-color: var(--do-banner);
-  background-image: linear-gradient(rgba(199, 35, 42, 0.92), rgba(199, 35, 42, 0.92)),
+  background-image: linear-gradient(rgba(199, 35, 42, 0.985), rgba(199, 35, 42, 0.985)),
     url("../images/nen_banner.jpg");
   background-size: cover;
   background-position: center bottom;
@@ -251,7 +251,7 @@ body {
   }
 
   .bai-tap__chu-de {
-    background-color: #6b5310;
+    background-color: #8a6a15;
     color: #fff8e1;
   }
 
