@@ -8,7 +8,7 @@ cấu trúc bắt buộc trong đề.
 
 ## Mô tả (Description)
 
-Repository gồm 24 bài tập lập trình web của môn **CSE122**, chia thành ba nhóm:
+Repository gồm 25 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
 
 - **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
@@ -16,17 +16,20 @@ Repository gồm 24 bài tập lập trình web của môn **CSE122**, chia thà
   danh sách, kiểm tra biểu mẫu và chuyển chủ đề Sáng / Tối.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
+- **Bài dựng bằng framework (ex25):** trang du lịch dùng Bootstrap 6.0.0-alpha.2 nạp qua CDN —
+  navbar giãn bằng drawer, lưới 12 cột và card đồng chiều cao.
 
-Mỗi bài là một thư mục độc lập, chạy được ngay bằng cách mở `index.html`, không cần build và
-không dùng thư viện ngoài. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô
-tả cách sử dụng toàn bộ repo.
+Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25
+nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML và CSS
+thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
+repo.
 
 ## Cấu trúc thư mục
 
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex24)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex25)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -74,9 +77,13 @@ cse122-2551261024/
 │   ├── index.html       # Lưới .luoi-anh 6 figure .anh, mỗi ảnh có .lop-phu
 │   ├── css/style.css    # overflow: hidden, scale(1.12) khi hover, gradient overlay
 │   └── images/          # 6 ảnh kỳ quan dùng lại đúng tên tệp của bài 11
-└── ex24/                # Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
-    ├── index.html       # Ba thẻ .goi, gói giữa mang thêm class .hot
-    └── css/style.css    # repeat(3, 1fr), translateY(-10px), nút thẳng hàng đáy
+├── ex24/                # Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+│   ├── index.html       # Ba thẻ .goi, gói giữa mang thêm class .hot
+│   └── css/style.css    # repeat(3, 1fr), translateY(-10px), nút thẳng hàng đáy
+└── ex25/                # Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6)
+    ├── index.html       # navbar lg:navbar-expand + drawer, hero, row g-7, ba card h-100
+    ├── css/style.css    # font thân rộng, .card-img-top 180px, focus-visible, dark mode
+    └── images/          # 1-vinh-ha-long.jpg, 3-thac-ban-gioc.jpg, 4-fansipan.jpg
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -748,15 +755,117 @@ gắn handler. Tương tác thật của bài nằm ở trạng thái `:hover` t
 - **Chế độ tối và tiếp cận.** `@media (prefers-color-scheme: dark)` làm tối nền và thẻ; thẻ có
   `aria-label`; `:focus-visible` xuất hiện ở 3 selector.
 
-## Kỹ thuật áp dụng chung cho ex01 - ex24
+## Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6)
+
+![Giao diện bài 25](screenshots/ex25.png)
+
+**Mục tiêu.** Dựng lại trang du lịch của giáo trình bằng **Bootstrap 6.0.0-alpha.2** thay vì CSS
+tự viết: thanh định hướng tự giãn thành hàng ngang ở màn rộng và thu vào drawer ở màn hẹp, khối
+Hero nổi trên nền xám, lưới 12 cột xếp ba thẻ địa danh cạnh nhau và **ba ảnh thẻ cao bằng nhau**.
+
+**Bố cục.** Toàn bộ khung do tiện ích Bootstrap đảm nhiệm:
+
+| Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
+| --- | --- | --- |
+| Thanh định hướng | `.navbar lg:navbar-expand bg-primary` | `bg-primary` tô xanh; giãn thành hàng ngang từ `@container (width>=1024px)` |
+| Nút và menu | `.navbar-toggler` + `.navbar-nav ms-auto` | nút ẩn/hiện kéo `<dialog class="drawer drawer-end">` |
+| Khung nội dung | `.container` + `main.py-7` | rộng 1200px từ 1280px, lề trong 12px |
+| Khối Hero | `.p-7.mb-7.bg-white.rounded-5.shadow-sm` | đệm 1.5rem, cách dưới 1.5rem, bo góc lớn |
+| Lưới thẻ | `.row.g-7` > `.md:col-4` | flex + `gap`, mỗi thẻ chiếm 4/12 cột từ 768px |
+| Thẻ | `.card.h-100.shadow-sm` | `height:100%` nên cả ba thẻ cùng chiều cao |
+| Chân trang | `.bg-black.fg-white.text-center.py-5.mt-7` | nền đen, chữ trắng, đệm 1rem |
+
+**Kỹ thuật.** Tệp `css/style.css` chỉ còn những gì Bootstrap không làm thay — đáng chú ý nhất là
+dòng bắt buộc của đề bài về chiều cao ảnh, và khai báo lại phông chữ để cách ngắt dòng khớp mẫu:
+
+```css
+/* Đề bài yêu cầu viết tay: ba ảnh thẻ luôn cao bằng nhau */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Mẫu dựng trên phông thân rộng; nếu để phông mặc định của Windows
+   (Segoe UI, hẹp hơn ~15%) thì câu chữ sẽ ngắt dòng khác và ba nút
+   "Xem thêm" mất thẳng hàng. */
+:root {
+  --bs-body-font-family: "DejaVu Sans", Verdana, "Segoe UI", sans-serif;
+}
+```
+
+Vì `.card-img-top` đặt chiều cao cố định còn `object-fit: cover` cắt ảnh giữa chừng, tỉ lệ gốc của
+mỗi tệp ảnh không bị méo — ba ảnh có kích thước gốc khác nhau (bãi biển, thác, đỉnh núi) đều hiển
+thị trong đúng dải 180px như mẫu.
+
+**Tương tác.** Bài không có JavaScript tự viết. Ba tương tác thật đến từ bundle của Bootstrap:
+
+- **Nút hamburger ↔ drawer.** Ở màn hẹp, `<button class="btn-icon navbar-toggler"
+  data-bs-toggle="drawer" data-bs-target="#menu">` mở `<dialog class="drawer drawer-end" id="menu">`;
+  nút ✕ trong `.drawer-header` đóng bằng `data-bs-dismiss="drawer"`. Đóng/mở bằng phím `Esc` và
+  nhấp nền mờ cũng hoạt động vì drawer là `<dialog>` thật.
+- **Giãn hàng ngang.** Từ màn rộng, variant `lg:navbar-expand` đưa `.navbar-nav` ra thanh trên và ẩn
+  toggler đi; liên kết "Trang chủ" mang `.active` + `aria-current="page"`.
+- **Hover.** `.nav-link` đổi màu chữ, `.btn-outline` đảo nền–viền, `.card` giữ bóng đổ `shadow-sm`.
+
+**Chi tiết xử lý.**
+
+- **Bootstrap 6 đổi API so với 5 — đây là các điểm dễ sai nhất và đã kiểm tra trên tệp CSS thật:**
+  - **Variant phân tầng viết bằng dấu hai chiều:** `lg:navbar-expand`, `md:col-4` — không còn
+    `navbar-expand-lg` / `col-md-4`.
+  - **Hai cơ chế phân tầng khác nhau trong cùng một phiên bản:** `md:col-4` nằm trong `@media
+    (width>=768px)`, còn `lg:navbar-expand` nằm trong **`@container (width>=1024px)`** vì `.navbar`
+    mang `container-type: inline-size`. Muốn biết một variant giãn theo cửa sổ hay theo phần tử cha
+    phải xem trực tiếp tệp CSS, không suy luận từ tên; "lg" của 6 cũng là 1024px chứ không phải
+    992px của 5. Khi giãn, chính framework ẩn nút bằng `.navbar-expand .navbar-toggler{display:none
+    !important}` và trải `.drawer` vào hàng ngang bằng loạt `!important` — đó là `!important` của
+    Bootstrap, không phải của bài.
+  - **Khe lưới dùng `gap`:** `.row` co giãn theo `gap: var(--bs-gutter-y) var(--bs-gutter-x)` nên
+    `row g-7` cho khe 24px cả hai chiều (Bootstrap 5 dùng `margin`/`padding` âm).
+  - **`data-bs-theme="dark"`** thay cho `.navbar-dark`; **`.fg-white`** thay cho `.text-white`;
+    **`.fs-3xl`** thay cho `.display-*`; **`.btn-outline.theme-primary`** thay cho
+    `.btn-outline-primary`. `.card-title` / `.card-text` vẫn giữ nguyên vai trò đánh dấu ngữ nghĩa.
+  - **Thẻ `<script>` phải có `type="module"`** — bundle 6 phát hành dạng module ES, kết thúc bằng
+    `export{...,Drawer,Toggler,...}` và **không gán vào `window.bootstrap`** như 5. Bỏ thuộc tính này
+    thì trình duyệt báo lỗi cú pháp ở dòng `export` và toàn bộ JS chết: drawer không mở.
+- **Phông chữ là lý do thật của dòng `--bs-body-font-family`.** Đo bằng `canvas.measureText`: mẫu
+  render trên phông thân rộng. Segoe UI hẹp hơn 13–19% khiến thẻ "Đỉnh Fansipan" chỉ còn 1 dòng
+  trong khi mẫu có 2 dòng, kéo lệch vị trí nút. Verdana khớp ba chuỗi đo độc lập trong sai số 3%.
+  DejaVu Sans đứng trước để máy Linux dựng đúng như mẫu gốc, Verdana đỡ lại trên Windows.
+- **Hình học đã đo trên ảnh mẫu (viewport 1280px).** Thanh định hướng cao 56px; Hero từ y=80 đến
+  y=206; hàng thẻ từ y=230 đến y=579; chân trang từ y=625 đến y=679. Nội dung `.container` chạy từ
+  x=52 đến x=1228 (rộng 1176px = 1200 − 2×12 đệm); mỗi thẻ 376px, hai khe 24px →
+  `3×376 + 2×24 = 1176`, đúng bằng `.row g-7` mặc định. Ảnh cao 180px theo đúng dòng CSS của đề.
+  Bản dựng khớp các số đo này trong ±3px mà **không cần một dòng layout tự viết nào** — bằng chứng
+  bố cục nằm hoàn toàn trong framework.
+- **CSS của Bootstrap 6 đặt trong `@layer`.** Quy tắc không khai báo tầng luôn có ưu tiên cao hơn
+  mọi quy tắc trong tầng, nên `style.css` ghi đè được `object-fit` và vẽ `:focus-visible` mà **không
+  cần một lệnh `!important` nào** — đây là cơ chế để giữ tệp CSS tuỳ chỉnh ngắn như trên.
+- **Responsive — đã đo bằng DevTools Protocol.** Ở 420px nút hamburger hiển thị, `.navbar-nav` nằm
+  trong `<dialog id="menu">` và một cú kích vào nút làm `dialog.open` chuyển thành `true`; ở 1280px
+  nút ẩn (`display:none`) và menu trải trên thanh. Lưới `md:col-4` mất hiệu lực dưới 768px nên ba thẻ
+  tự xếp một cột. Kết quả giống nhau khi mở tệp thẳng bằng `file://` và khi chạy qua máy chủ tĩnh.
+- **Chế độ tối.** Bootstrap đặt `color-scheme: light dark` nên phần lớn màu tự đảo qua
+  `light-dark()`. Riêng Hero dùng `bg-white` cố định nên phải đỡ lại trong
+  `@media (prefers-color-scheme: dark)` cùng `--bs-card-bg` / `--bs-card-border-color` cho thẻ.
+- **Ảnh dùng lại, không tạo mới.** Ba tệp sao chép nguyên trạng từ `ex23/images/` — cùng bộ kỳ quan
+  bài 11 — và giữ đúng tên `1-vinh-ha-long.jpg`, `3-thac-ban-gioc.jpg`, `4-fansipan.jpg`.
+- **Tiếp cận.** `lang="vi"`, `<nav>`/`<main>`/`<section>`/`<article>`, `aria-label` cho lưới,
+  `aria-current="page"` cho link đang chọn, `aria-controls`/`aria-expanded`/`aria-label` cho nút
+  hamburger, `alt` mô tả cho cả ba ảnh và khối `:focus-visible` cho bàn phím.
+- **Tự chứa và không `!important`.** `css/style.css` không có một lệnh `!important` nào; ghi đè dựa
+  hẳn vào quy tắc tầng `@layer`. Ba ảnh nằm trong `images/` của bài, chỉ riêng CSS/JS của Bootstrap
+  lấy từ CDN — nên đây là bài duy nhất trong repo cần kết nối mạng ở lần mở đầu.
+
+## Kỹ thuật áp dụng chung cho ex01 - ex25
 
 - **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
   khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
 - **Bố cục hiện đại**: CSS Grid (`repeat(3, 1fr)`, `2fr 1fr`, `300px 1fr`, `span 2`)
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
-- **Responsive**: mỗi bài có ít nhất một `@media (max-width: …)` tự xếp lại cột trên màn hẹp.
-- **Dark mode**: 23/24 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+- **Responsive**: mỗi bài tự viết có ít nhất một `@media (max-width: …)` để xếp lại cột trên màn hẹp;
+  riêng **Bài 25** phó phần này cho các breakpoint của Bootstrap 6 (576 / 768 / 1024 / 1280 / 1536px).
+- **Dark mode**: 24/25 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
   nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
 - **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
@@ -765,7 +874,8 @@ gắn handler. Tương tác thật của bài nằm ở trạng thái `:hover` t
   `animation` và `scroll-behavior` khi hệ thống yêu cầu.
 - **Nạp trang**: 7 bài có JavaScript (12, 13, 14, 15, 16, 17, 22) đều nạp bằng
   `<script src="js/script.js" defer>` để không chặn quá trình dựng DOM. Các bài còn lại
-  không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả.
+  không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả. **Bài 25** không viết JS nhưng nạp
+  bundle của Bootstrap bằng `<script type="module">` để bộ định hướng và drawer hoạt động.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
   DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
@@ -780,7 +890,7 @@ gắn handler. Tương tác thật của bài nằm ở trạng thái `:hover` t
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
-- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 24 mỗi
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 25 mỗi
   bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
   **Tương tác.**, **Chi tiết xử lý.**
 
@@ -820,9 +930,10 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 22 — Chế độ Sáng (sau khi bật nút) | ![Giao diện bài 22 chế độ Sáng](screenshots/ex22-sang.png) |
 | Bài 23 — Thư viện ảnh Hover | ![Giao diện bài 23](screenshots/ex23.png) |
 | Bài 24 — Bảng giá 3 gói | ![Giao diện bài 24](screenshots/ex24.png) |
+| Bài 25 — Trang du lịch Bootstrap 6 | ![Giao diện bài 25](screenshots/ex25.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex01` - `ex24` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
+`ex01` - `ex25` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22 và
 bài 24 là hai bài không có ảnh theo đề.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
@@ -832,13 +943,15 @@ sau giữ nguyên tên và tệp ảnh của bài trước:
 
 | Bài | Ảnh | Lấy lại từ |
 | --- | --- | --- |
-| Bài 11 → Bài 14 → Bài 23 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
+| Bài 11 → Bài 14 → Bài 23 → Bài 25 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
 | Bài 5 → Bài 20 | Hoa hồng | `ex05/images/Rose.gif` → `ex20/images/hoahong.gif` |
 
 Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và giữ đúng tên đề yêu cầu: chữ số LED
 `00.gif` - `09.gif`, `haicham.gif` (bài 13); `nen.gif` (bài 12); `diendien.jpg` (bài 18);
 `muine.jpg` (bài 19); `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif` (bài 21).
 Riêng bài 14 và bài 23 dùng lại nguyên tên đánh số `1-vinh-ha-long.jpg` … `6-phong-nha.jpg` của bài 11.
+Bài 25 chỉ dùng ba ảnh mà đề liệt kê — `1-vinh-ha-long.jpg`, `3-thac-ban-gioc.jpg`,
+`4-fansipan.jpg` — sao chép thẳng từ `ex23/images/` nên nội dung từng byte vẫn như bản gốc.
 
 ## Cài đặt (Installation)
 
@@ -852,6 +965,9 @@ cd cse122-2551261024
 Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
 tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
 
+Riêng **Bài 25** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu cần kết nối mạng; 24 bài còn lại
+chạy hoàn toàn ngoại tuyến.
+
 ## Cách chạy (Usage)
 
 - **Cách 1 (nhanh nhất):** mở trực tiếp `ex<n>/index.html` bằng trình duyệt.
@@ -859,6 +975,8 @@ tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dư�
 - **Cách 3 (máy chủ tĩnh):** chạy `npm run serve` (tương đương
   `python -m http.server 8000`) trong thư mục repo rồi mở
   `http://localhost:8000/ex16/`.
+- **Bài 25:** cả ba cách đều dùng được — đã kiểm chứng drawer mở/đóng bằng nút hamburger khi mở
+  tệp thẳng từ `file://` lẫn khi chạy qua máy chủ tĩnh.
 
 ## Tác giả / Liên hệ (Author / Contact)
 
