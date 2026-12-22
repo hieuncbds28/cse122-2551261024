@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 27 - CSE122: Trang danh lam thắng cảnh dựng bằng Bootstrap 6.0.0-alpha.2 — lưới .row.g-7 với sm:col-6 lg:col-4, thẻ .card có ảnh .card-img-top cắt tràn, hộp thoại Dialog viết bằng thẻ dialog gốc nạp JavaScript dạng module và accordion hoạt động nhờ thuộc tính name của details.">
+  <title>Bài 27 — Trang sản phẩm du lịch với Card, Modal &amp; Accordion (Bootstrap 6) | CSE122</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-1 py-9">
+
+  <h1 class="visually-hidden">Bài 27 — Trang sản phẩm du lịch với Card, Dialog và Accordion</h1>
+
+  <main class="container">
+    <h2 class="text-center fg-danger mb-7">Danh lam thắng cảnh</h2>
+
+    <div class="row g-7">
+      <div class="col-12 sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/2-son-doong.jpg"
+               alt="Hang Sơn Đoòng" width="640" height="480">
+          <div class="card-body">
+            <h5 class="card-title">Hang Sơn Đoòng</h5>
+            <p class="card-text fg-3">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
+            <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Hang Sơn Đoòng"
+                    data-info="Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.">Chi tiết</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/5-mekong.jpg"
+               alt="Đồng bằng sông Cửu Long" width="640" height="480">
+          <div class="card-body">
+            <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
+            <p class="card-text fg-3">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
+            <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Đồng bằng sông Cửu Long"
+                    data-info="Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.">Chi tiết</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/6-phong-nha.jpg"
+               alt="Động Phong Nha" width="640" height="480">
+          <div class="card-body">
+            <h5 class="card-title">Động Phong Nha</h5>
+            <p class="card-text fg-3">Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.</p>
+            <button class="btn-solid theme-danger mt-auto w-100" type="button"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Động Phong Nha"
+                    data-info="Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.">Chi tiết</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="accordion theme-primary shadow-sm mt-7" id="acc">
+      <details class="accordion-item" name="acc" open>
+        <summary class="accordion-header">
+          Kinh nghiệm du lịch
+          <svg class="accordion-icon" width="16" height="16" viewBox="0 0 16 16"
+               fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m3.5 6 4.5 4.5L12.5 6"></path>
+          </svg>
+        </summary>
+        <div class="accordion-body">
+          Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.
+        </div>
+      </details>
+
+      <details class="accordion-item" name="acc">
+        <summary class="accordion-header">
+          Chi phí dự kiến
+          <svg class="accordion-icon" width="16" height="16" viewBox="0 0 16 16"
+               fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m3.5 6 4.5 4.5L12.5 6"></path>
+          </svg>
+        </summary>
+        <div class="accordion-body">
+          Chi phí trung bình từ 2.500.000đ đến 5.500.000đ/người.
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="md">
+    <div class="dialog-header">
+      <h5 class="dialog-title" id="mdTitle">Chi tiết du lịch</h5>
+      <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Đóng"></button>
+    </div>
+    <div class="dialog-body" id="mdBody"></div>
+    <div class="dialog-footer">
+      <button class="btn-solid theme-secondary" type="button" data-bs-dismiss="dialog">Đóng</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    const dialog = document.getElementById('md');
+    const title = document.getElementById('mdTitle');
+    const body = document.getElementById('mdBody');
+
+    dialog.addEventListener('show.bs.dialog', (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
+      title.textContent = trigger.dataset.title;
+      body.textContent = trigger.dataset.info;
+    });
+  </script>
+</body>
+</html>
