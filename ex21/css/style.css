@@ -1,17 +1,19 @@
-/* Bài 21 — Bố cục cổng thông tin 4 vùng bằng CSS Grid Areas */
+/* Bài 21 — Cổng thông tin 4 vùng bằng CSS Grid Areas */
 
 :root {
-  --do-banner: #c62828;
-  --do-menu: #8e0000;
-  --do-nhat: #ef5350;
+  --do-banner: #c7232a;
+  --do-menu-duoi: #8f000a;
   --chu-trang: #ffffff;
-  --nen-main: #fdfaf6;
-  --nen-vang: #ffe082;
-  --chu-vang: #5d4037;
-  --vien-nhat: #e0e0e0;
-  --khe-vung: 12px;
-  --rong-menu: 200px;
-  --rong-qc: 170px;
+  --nen-trang: #ffffff;
+  --nen-vang: #fee188;
+  --vien-card: #ededed;
+  --chu-chinh: #000000;
+  --khe-cot: 16px;
+  --rong-menu: 148px;
+  --rong-qc: 118px;
+  --cao-banner: 54px;
+  --bo-goc: 4px;
+  --thoi-gian: 0.2s;
 }
 
 *,
@@ -21,12 +23,12 @@
 }
 
 body {
-  margin: 0;
-  padding: 18px;
-  background-color: #f2f2f2;
+  margin: 4px 8px;
+  background-color: var(--nen-trang);
+  color: var(--chu-chinh);
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: #212121;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* ---------- Sơ đồ 4 vùng ---------- */
@@ -34,12 +36,14 @@ body {
 .cong-thong-tin {
   display: grid;
   grid-template-columns: var(--rong-menu) 1fr var(--rong-qc);
+  grid-template-rows: var(--cao-banner) 1fr;
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc";
-  gap: var(--khe-vung);
-  max-width: 1180px;
-  margin: 0 auto;
+  column-gap: var(--khe-cot);
+  width: 795px;
+  max-width: 100%;
+  min-height: calc(100vh - 8px);
 }
 
 .banner {
@@ -64,107 +68,107 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 64px;
-  padding: 10px 16px;
+  padding: 0 16px;
   background-color: var(--do-banner);
-  background-image: linear-gradient(135deg, rgba(198, 40, 40, 0.9) 0%, rgba(142, 0, 0, 0.9) 100%),
+  background-image: linear-gradient(rgba(199, 35, 42, 0.92), rgba(199, 35, 42, 0.92)),
     url("../images/nen_banner.jpg");
   background-size: cover;
   background-position: center bottom;
-  border-radius: 6px;
-  color: var(--chu-trang);
 }
 
 .banner__logo {
-  width: auto;
-  height: 34px;
-  color: #ffebee;
-  font-size: 12px;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
 }
 
 .banner__tieu-de {
   margin: 0;
-  font-size: 20px;
+  color: var(--chu-trang);
+  font-size: 16px;
   font-weight: 700;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- 2. Vùng menu ---------- */
 
 .menu {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 10px;
-  background-image: linear-gradient(180deg, var(--do-banner) 0%, var(--do-menu) 100%);
-  border-radius: 6px;
+  padding: 10px 0;
+  background-image: linear-gradient(180deg, var(--do-banner) 0%, var(--do-menu-duoi) 100%);
 }
 
 .menu__item {
-  padding: 9px 10px;
-  border-radius: 4px;
-  background-color: rgba(0, 0, 0, 0.16);
+  display: block;
+  padding: 9px 13px;
   color: var(--chu-trang);
-  font-size: 13px;
+  font-size: 10px;
+  line-height: 12px;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color var(--thoi-gian) ease;
 }
 
-.menu__item:hover,
-.menu__item:focus-visible {
-  background-color: rgba(255, 255, 255, 0.22);
-  transform: translateX(3px);
+.menu__item:hover {
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .menu__item:focus-visible {
-  outline: 2px solid var(--nen-vang);
-  outline-offset: 1px;
+  outline: 2px solid var(--chu-trang);
+  outline-offset: -2px;
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 /* ---------- 3. Vùng main ---------- */
 
 .main {
-  padding: 16px 18px;
-  background-color: var(--nen-main);
-  border: 1px solid var(--vien-nhat);
-  border-radius: 6px;
+  padding-top: 14px;
 }
 
 .bai-tap__tieu-de {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--do-banner);
-  font-size: 19px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
 }
 
 .bai-tap__chu-de {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
   margin: 0 0 14px;
-  padding: 8px 12px;
-  list-style: none;
+  padding: 8px 15px 8px 13px;
   background-color: var(--nen-vang);
-  border-radius: 4px;
-  color: var(--chu-vang);
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--bo-goc);
+  color: var(--chu-chinh);
+  font-size: 12px;
+  line-height: 15px;
+  list-style: none;
 }
 
 .bai-tap__chu-de li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: inline;
+  margin-right: 2px;
 }
 
-.bai-tap__chu-de li:not(:last-child)::after {
-  content: "•";
-  color: var(--do-nhat);
+.bai-tap__chu-de li::before {
+  content: "\2022";
+  margin-right: 7px;
 }
 
-.bai-tap__gioi-thieu {
+.bai-tap__khung {
+  padding: 18px 12px 24px;
+  background-color: var(--nen-trang);
+  border: 1px solid var(--vien-card);
+  border-radius: var(--bo-goc);
+}
+
+.bai-tap__yeu-cau {
+  margin: 0 0 11px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bai-tap__mau {
   margin: 0;
-  color: #424242;
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 13px;
+  text-align: center;
 }
 
 /* Mốc cuộn không chiếm chỗ trên trang */
@@ -179,37 +183,35 @@ body {
 .qc {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px 10px;
-  background-color: #ffffff;
-  border: 1px solid var(--vien-nhat);
-  border-radius: 6px;
+  gap: 11px;
+  padding: 12px 9px 0;
 }
 
 .qc__anh {
+  display: block;
   width: 100%;
-  max-height: 120px;
-  object-fit: cover;
-  color: #616161;
-  font-size: 12px;
-  font-style: italic;
+  height: auto;
 }
 
-/* ---------- 5. @media: gộp về một cột trên thiết bị di động ---------- */
+/* ---------- 5. @media: gom về một cột trên thiết bị di động ---------- */
 
 @media (max-width: 768px) {
   .cong-thong-tin {
     grid-template-columns: 1fr;
+    grid-template-rows: var(--cao-banner) auto auto auto;
     grid-template-areas:
       "banner"
       "menu"
       "main"
       "qc";
+    row-gap: var(--khe-cot);
+    min-height: 0;
   }
 
   .menu {
-    flex-direction: row;
+    display: flex;
     flex-wrap: wrap;
+    padding: 6px;
   }
 
   .menu__item {
@@ -227,38 +229,25 @@ body {
   }
 }
 
-/* ---------- Dark mode ---------- */
+/* ---------- Chế độ tối ---------- */
 
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: #141414;
-    color: #eeeeee;
+    background-color: #17181a;
+    color: #f1f1f1;
   }
 
-  .main {
-    background-color: #1d1b1a;
-    border-color: #3a3a3a;
+  .bai-tap__khung {
+    background-color: #1f2124;
+    border-color: #3a3d41;
+  }
+
+  .bai-tap__chu-de {
+    background-color: #6b5310;
+    color: #fff8e1;
   }
 
   .bai-tap__tieu-de {
     color: #ff8a80;
-  }
-
-  .bai-tap__chu-de {
-    background-color: #4e342e;
-    color: #ffe082;
-  }
-
-  .bai-tap__gioi-thieu {
-    color: #cfcfcf;
-  }
-
-  .qc {
-    background-color: #1d1b1a;
-    border-color: #3a3a3a;
-  }
-
-  .qc__anh {
-    color: #b0b0b0;
   }
 }
