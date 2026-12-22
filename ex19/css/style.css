@@ -1,10 +1,10 @@
 /* Bài 19 — Trang địa danh "Mũi Né – Huyền bí và quyến rũ" */
 
 :root {
-  --vang-dong: #c9a227;
-  --vang-vien: #b78800;
+  --vang-dong: #c9a22e;
+  --vang-vien: #e17e1f;
   --do-dia-danh: #c62828;
-  --chu: #222222;
+  --chu: #000000;
   --chu-phu: #555555;
 }
 
@@ -16,18 +16,18 @@
 
 body {
   margin: 0;
-  padding: 32px 16px;
+  padding: 24px 16px;
   background-color: #ffffff;
   color: var(--chu);
   font-family: "Times New Roman", "Noto Serif", Georgia, serif;
   line-height: 1.7;
 }
 
-/* ---------- Bố cục 2 cột: 300px / 1fr ---------- */
+/* ---------- Bố cục 2 cột: 270px / 1fr ---------- */
 
 .trang {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 270px 1fr;
   gap: 24px;
   align-items: start;
   max-width: 900px;
@@ -53,22 +53,26 @@ body {
 /* ---------- Cột phải ---------- */
 
 .tieu-de {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--vang-dong);
   font-size: 28px;
   font-weight: 700;
+  line-height: 1.15;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .noi-dung {
-  padding: 16px 18px;
-  background-color: #fffdf7;
+  padding: 16px;
+  background-color: #ffffff;
   border: 2px dashed var(--vang-vien);
   border-radius: 8px;
 }
 
 .noi-dung p {
-  margin: 0 0 12px;
+  margin: 0 0 11px;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
   text-align: justify;
 }
 
@@ -133,13 +137,13 @@ textarea:focus-visible,
 
 /* ---------- Tôn trọng tuỳ chọn giảm hiệu ứng của hệ thống ---------- */
 
-@media (prefers-reduced-motion: reduce) {{
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {{
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }}
-}}
+  }
+}
