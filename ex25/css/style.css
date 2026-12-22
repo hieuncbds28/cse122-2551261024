@@ -1,0 +1,48 @@
+/* Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6.0.0-alpha.2)
+   Bố cục do tiện ích Bootstrap đảm nhiệm; tệp này chỉ giữ đúng phần
+   đề bài yêu cầu viết tay cùng vài tuỳ chọn hiển thị còn thiếu. */
+
+/* 1. Mẫu dựng trên phông thân rộng (DejaVu Sans của Linux). Khai báo
+      lại biến thể của Bootstrap để số đo chữ — và cả cách ngắt dòng
+      trong thẻ — khớp với mẫu trên mọi máy. */
+:root {
+  --bs-body-font-family: "DejaVu Sans", Verdana, "Segoe UI", sans-serif;
+}
+
+/* 2. Hàng bắt buộc của đề bài: ba ảnh thẻ luôn cao bằng nhau */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* 3. Vòng focus bàn phím cho link và nút */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* 4. Tôn trọng tuỳ chọn giảm chuyển động của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .btn,
+  .card {
+    transition: none;
+  }
+}
+
+/* 5. Chế độ tối: nền và chữ đã tự đổi theo light-dark(), riêng khối
+      Hero dùng bg-white cố định nên phải đỡ lại. */
+@media (prefers-color-scheme: dark) {
+  .bg-white {
+    background-color: #1b1d21;
+  }
+
+  .card {
+    --bs-card-bg: #1b1d21;
+    --bs-card-border-color: #33373d;
+  }
+
+  footer {
+    border-block-start: 1px solid #2a2d31;
+  }
+}
