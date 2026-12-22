@@ -37,14 +37,13 @@ body {
 .cong-thong-tin {
   display: grid;
   grid-template-columns: var(--rong-menu) 1fr var(--rong-qc);
-  grid-template-rows: var(--cao-banner) 1fr;
+  grid-template-rows: var(--cao-banner) auto;
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc";
   column-gap: var(--khe-cot);
   width: min(var(--ro-dai), 100%);
   margin-inline: auto;
-  min-height: calc(100vh - 8px);
 }
 
 .banner {
@@ -208,7 +207,6 @@ body {
     column-gap: 0;
     row-gap: var(--khe-cot);
     padding-inline: 8px;
-    min-height: 0;
   }
 
   .menu {
