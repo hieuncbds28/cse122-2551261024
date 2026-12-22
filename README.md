@@ -8,7 +8,7 @@ cấu trúc bắt buộc trong đề.
 
 ## Mô tả (Description)
 
-Repository gồm 27 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
+Repository gồm 28 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
 
 - **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
@@ -17,14 +17,15 @@ Repository gồm 27 bài tập lập trình web của môn **CSE122**, chia thà
   vào hộp thoại theo từng địa danh.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
-- **Bài dựng bằng framework (ex25, ex26, ex27):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
+- **Bài dựng bằng framework (ex25, ex26, ex27, ex28):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
   navbar giãn bằng drawer, lưới 12 cột, card đồng chiều cao; biểu mẫu đăng ký dựng bằng tiện ích,
   không viết dòng layout nào; trang sản phẩm du lịch ghép lưới card với hộp thoại `<dialog>` và
-  accordion `<details>`.
+  accordion `<details>`; trang trình chiếu ảnh ghép carousel `scroll-snap` với Nav Pills chuyển tab,
+  chạy hoàn toàn bằng thuộc tính `data-bs-*` nên không có tệp `js/script.js`.
 
 Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25,
-Bài 26 và Bài 27 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML và CSS
-thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
+Bài 26, Bài 27 và Bài 28 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML
+và CSS thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
 repo.
 
 ## Cấu trúc thư mục
@@ -32,7 +33,7 @@ repo.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex27)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex28)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -91,10 +92,14 @@ cse122-2551261024/
 │   ├── index.html       # card header xanh lá, row g-5 + md:col-6, form-field, radio, alert
 │   ├── css/style.css    # .club-card 720px, font thân rộng, focus-visible, dark mode
 │   └── js/script.js     # checkValidity + reportValidity, in kết quả vào hộp .alert
-└── ex27/                # Bài 27 — Trang sản phẩm du lịch: Card, Dialog & Accordion (Bootstrap 6)
-    ├── index.html       # row g-7 + sm:col-6 lg:col-4, ba card h-100, dialog, details name="acc"
-    ├── css/style.css    # .card-img-top 175px, font thân rộng, focus-visible, dark mode
-    └── images/          # 2-son-doong.jpg, 5-mekong.jpg, 6-phong-nha.jpg
+├── ex27/                # Bài 27 — Trang sản phẩm du lịch: Card, Dialog & Accordion (Bootstrap 6)
+│   ├── index.html       # row g-7 + sm:col-6 lg:col-4, ba card h-100, dialog, details name="acc"
+│   ├── css/style.css    # .card-img-top 175px, font thân rộng, focus-visible, dark mode
+│   └── images/          # 2-son-doong.jpg, 5-mekong.jpg, 6-phong-nha.jpg
+└── ex28/                # Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+    ├── index.html       # carousel scroll-snap + overlay-controls, nav-pills và tab-content
+    ├── css/style.css    # .container 900px, ảnh carousel 360px, focus-visible, dark mode
+    └── images/          # 1-vinh-ha-long.jpg, 2-son-doong.jpg, 3-thac-ban-gioc.jpg
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -1085,7 +1090,147 @@ giảm chuyển động và chế độ tối.
   trong `index.html` vì đề chỉ liệt kê ba mục cần nộp là `ex27/index.html`, `ex27/css/style.css` và
   `ex27/images/`. Cùng Bài 25 và Bài 26, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
 
-## Kỹ thuật áp dụng chung cho ex01 - ex27
+## Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+
+![Giao diện bài 28](screenshots/ex28.png)
+
+**Mục tiêu.** Trang giới thiệu hành trình du lịch dựng bằng **Bootstrap 6.0.0-alpha.2** nạp qua CDN,
+với đúng hai thành phần đề gọi tên: **Carousel** (bản 6 dựng trên CSS `scroll-snap`, không còn
+`transform`) và **Nav Pills / Tab Content**. Điểm đáng chú ý nhất của bài là **không có một dòng
+JavaScript tự viết nào**: cả bộ trình chiếu lẫn bộ tab chạy trọn bằng thuộc tính `data-bs-*`, nên
+danh sách tệp nộp chỉ có `index.html`, `css/style.css` và `images/`.
+
+**Bố cục.** Toàn bộ khung trang do tiện ích của Bootstrap 6 dựng; cột phải ghi cơ chế thật sự nằm
+sau mỗi lớp.
+
+| Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
+| --- | --- | --- |
+| Nền trang | `body.bg-1.py-9` | `.bg-1` đọc `--bs-bg-1` qua `light-dark()` → `rgb(246,247,248)`; `py-9` = 2rem = 32px |
+| Tiêu đề | `h1.text-center.fg-primary.fw-bold` | `.fg-primary` = `var(--bs-primary-fg)` = `rgb(0,106,201)`; `h1` = `--bs-font-size-3xl` = 40px ở 1280px |
+| Khổ trang | `main.container` | framework chỉ đặt `max-width` theo breakpoint nên `max-width:900px` phải viết tay; lưới nội dung 900 − 2×12 = **876px** |
+| Xoay vòng | `#trinh.carousel.carousel-overlay.slide` | `.carousel` là flex cột **đã có sẵn** `position:relative`; `.carousel-overlay` đổi màu chỉ mục sang `light-dark(white, black)` |
+| Dải ảnh | `.carousel-inner` | flex + `scroll-snap-type:x mandatory`, `overscroll-behavior-x:contain`, `scrollbar-width:none` — hết thời `transform:translate3d` |
+| Từng slide | `.carousel-item.position-relative` | `flex:0 0 calc((100% − (items−1)×gap)/items)` = 100% vì `--bs-carousel-items:1`; `scroll-snap-align:start` |
+| Ảnh | `img.d-block.w-100` | framework **không** định chiều cao ảnh → `height:360px; object-fit:cover` viết tay |
+| Hộp chú thích | `.position-absolute.bottom-0.start-50.translate-middle-x.mb-12` | `bottom:0` cộng `margin-block-end:3rem` ⇒ mép dưới hộp cao đúng 48px so với đáy ảnh |
+| Nền hộp | `.bg-black.bg-opacity-50.fg-white.rounded.px-7.py-3` | `.bg-opacity-50` = `color-mix(in oklch, var(--bs-bg) 50%, transparent)`; `px-7` = 24px, `py-3` = 8px |
+| Hàng điều khiển | `.carousel-overlay-controls` | `position:absolute; inset-block-end:1rem; inset-inline:1rem; justify-content:space-between` — nút và chỉ mục tự trải đều |
+| Nút trượt | `.btn-icon.btn-subtle.theme-secondary` + `.carousel-icon-prev/next` | icon 16px vẽ bằng `mask-image` từ SVG nhúng trong `--bs-carousel-control-prev/next-icon` |
+| Chỉ mục | `.carousel-indicators [data-bs-target]` | mỗi ô 12×12, `border:1px solid var(--bs-carousel-indicator-bg)`, `background-color:#0000`; `.active` rộng `calc(.75rem×2.5)` = 30px |
+| Thanh pill | `ul.nav.nav-pills` trong `.d-flex.justify-content-center.mt-9` | `.nav-pills` là `inline-flex`, đệm `.25rem`, bo góc `3rem`; mỗi `.nav-link` cao 38px |
+| Nút tab | `button.nav-link[data-bs-toggle="tab"]` | nền lúc chọn lấy từ `--bs-nav-pills-link-active-bg` = `--bs-primary-bg` = `rgb(0,135,253)` |
+| Khung nội dung | `.tab-content.bg-body.border.p-7.mt-5.rounded.shadow-sm` | `.tab-content>.tab-pane{display:none}` và `.tab-pane.active{display:block}` — cao 74px vì `p-7` (24px) + một dòng chữ 24px + 2px viền |
+
+**Kỹ thuật.** `css/style.css` chỉ có bốn quy tắc chạm tới hình dạng trang; ba khối còn lại là
+focus-ring, giảm chuyển động và chế độ tối.
+
+```css
+/* 1. Đề nêu rõ .container gợi ý max-width 900px — Bootstrap 6 chỉ giới hạn theo breakpoint. */
+.container {
+  max-width: 900px;
+}
+
+/* 2. Ảnh cao đúng 360px và cắt tràn. .carousel-item của v6 chỉ định BỀ RỘNG theo scroll-snap,
+      tuyệt đối không định chiều cao ảnh. */
+.carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* 3. Đo trên ảnh mẫu: khoảng giữa tiêu đề và carousel là 24px, trong khi margin-bottom mặc
+      định của heading chỉ 6px. */
+h1 {
+  margin-block-end: 1.5rem;
+}
+
+/* 4. Phông chữ dùng chung cả repo (giống các bài trước). */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+```
+
+**Tương tác.** Đã kiểm chứng từng tương tác bằng DevTools Protocol trên trang thật — **không có hàm JS nào
+trong trang tham gia vào bất kỳ bước nào.**
+
+- **Tự chạy** — `data-bs-autoplay="true"` là điều kiện duy nhất. Đo `scrollLeft` của `.carousel-inner`
+  theo thời gian: 2s → `0`, 8s → `876`, 13.5s → `1752`, đúng nhịp `interval:5000`; lớp
+  `.carousel-playing` bật suốt quá trình và trạng thái chỉ mục lần lượt
+  `[true,false,false] → [false,true,false] → [false,false,true]`.
+- **Nút Trước / Tiếp** — `data-bs-slide="prev"|"next"`. Cấu hình mặc định `ends:"loop"` nên bấm Tiếp ở
+  ảnh 3 quay về ảnh 1 và bấm Trước ở ảnh 1 nhảy thẳng ra ảnh 3; cả hai chiều đều đã bấm thật.
+- **Chỉ mục** — `data-bs-slide-to="0|1|2"`; bấm ô thứ nhất từ ảnh 3 đưa `scrollLeft` về `0`.
+- **Bàn phím** — phát `keydown` `ArrowRight` trên `#trinh` làm đổi slide (`keyboard:true` mặc định).
+- **Chuyển tab** — `data-bs-toggle="tab"` + `data-bs-target="#t2"`: sau khi bấm, `#t2` chuyển sang
+  `display:block` trong khi `#t1` về `none`, `aria-selected` đổi thành `['false','true','false']`, và
+  framework tự bơm `role="tablist"` cho `.nav`, `role="tabpanel"` cho pane. Bấm đủ ba nút rồi quay lại
+  nút đầu — cả ba lần đều đúng.
+- **Không cần `.fade`** — đề ghi "tab-pane: #t1 có sẵn .show.active . fade để hiệu ứng mờ không cần
+  lớp bổ sung" và điều đó đúng: `.tab-content>.tab-pane` mang sẵn `--bs-tab-pane-transition-*` kèm
+  `@starting-style{…:not(.tab-pane-instant).active{opacity:0}}`, nên pane mới hiện tự mờ vào.
+
+**Chi tiết xử lý.**
+
+- **Carousel của Bootstrap 6 là cuộn, không phải Trượt — kiểm tra trên tệp CSS thật nạp từ CDN
+  (418.457 byte).** `.carousel-inner` dùng `display:flex` + `scroll-snap-type:x mandatory`; mỗi
+  `.carousel-item` khai báo `scroll-snap-align:start` và `scroll-snap-stop:always`. Hệ quả: các lớp
+  `.carousel-item-next`, `.carousel-item-prev`, `.active` theo kiểu v5 và dòng `transform:translate3d`
+  **biến mất**; index đang hiển thị do một `IntersectionObserver` (ngưỡng `0/.25/.5/.75/1`, dung sai
+  `0.05`) suy ra từ vị trí cuộn chứ không từ class.
+- **`.slide` và `.carousel-caption` không còn tồn tại** — đếm được **0 lần** trong tệp CSS đã nén.
+  Bài vẫn ghi `.slide` vì đề liệt kê đúng chuỗi class `carousel carousel-overlay slide`; lớp này
+  không còn tác dụng, và hiệu ứng mờ nay thuộc về `.carousel-fade`.
+- **`data-bs-ride="carousel"` đã bị thay.** Bundle v6 chỉ tự khởi tạo trong sự kiện
+  `load.bs.carousel.data-api` và bộ chọn là `[data-bs-autoplay="true"]` — đúng như ghi chú của đề.
+  Thuộc tính này cũng đồng thời là cờ bật `cycle()`.
+- **`.carousel` có `position:relative` nhưng `.carousel-item` thì không.** Quy tắc của item chỉ gồm
+  `flex`, `scroll-snap-*` và `min-width`, nên hộp chú thích `bottom-0` chỉ neo vào đúng slide nếu thêm
+  `.position-relative` — chi tiết đề đã nêu và là chỗ dễ quên nhất.
+- **Chỉ mục đang chạy không còn là đĩa đặc.** `Default` của Carousel v6 là
+  `{autoplay:false, ends:"loop", interval:5000, keyboard:true, pause:"hover"}` và khi `.carousel-playing`
+  bật thì `.carousel-indicators .active` bị `background-color:#0000; overflow:hidden`, phần "đang chạy"
+  do một `::after` dài dần trong `--bs-carousel-interval` (5s) vẽ. Đó là lý do ô đầu tiên trên ảnh mẫu
+  trông như chiếc nhẫn rỗng có vạch tiến trình.
+- **Thanh pill vô hình trên ảnh mẫu là chuyện bình thường.** `.nav-pills` tô
+  `background-color:var(--bs-bg-1)` — trùng hẳn nền trang — nên chỉ viên đang chọn hiện màu xanh;
+  không cần viết thêm quy tắc nào.
+- **Bộ tab bắt buộc phải có khung chứa.** `SELECTOR_TAB_PANEL = '.list-group, .nav, [role="tablist"]'`;
+  thiếu một trong ba thì constructor ném `TypeError` ngay. Lúc nạp, chỉ phần tử
+  `.active[data-bs-toggle="tab"]` được khởi tạo, những nút còn lại đi qua handler
+  `click.bs.tab.data-api` — vì vậy `#t1` phải có sẵn `.active` và `.show`.
+- **Thang spacer của 6 (đo từ tệp CSS):** `3 = .5rem`, `4 = .75rem`, `5 = 1rem`, `6 = 1.25rem`,
+  `7 = 1.5rem`, `9 = 2rem`, `12 = 3rem`. Bài dùng `py-9` (32px đệm trang), `mt-9` (32px giữa carousel và
+  pill), `mt-5` (16px giữa pill và thẻ), `p-7`/`px-7` (24px), `py-3` (8px) và `mb-12` (48px cho hộp
+  chú thích).
+- **HÌNH HỌC ĐÃ ĐO TRÊN ẢNH MẪU Ở VIEWPORT 1280px.** Ảnh mẫu là bản chụp trang 1280px thu về 813px
+  nên mọi số đo phải nhân ngược 1280/813. Sau khi quy đổi: dải ảnh **876×360px** (mép trái 202px), nút
+  trượt **38×38px** cách đáy và hai bên **16px**, hộp chú thích **275,7×65,2px** nằm cao **48px** so với
+  đáy ảnh, viên pill đang chọn **103×38px**, thẻ nội dung **876×74px**. Dải này khớp tới từng pixel chỉ
+  với hai ràng buộc đề nêu (container 900px, ảnh 360px) cộng `py-9`/`mt-9`/`mt-5`/`mb-12`; duy nhất
+  khoảng dưới tiêu đề phải viết thêm `1.5rem`.
+- **Cổng điểm ảnh.** So bản dựng thu nhỏ về đúng khổ ảnh mẫu: phần chênh trên 24/255 chỉ còn **2,82%**
+  số điểm ảnh nằm ngoài dải ảnh chụp, và nằm trọn trên nét chữ — lệch ≤1px trên ảnh mẫu (≤1,6px CSS),
+  tức giới hạn lượng tử hoá của chính tấm ảnh mẫu đã thu tỉ lệ. Màu phẳng khớp tuyệt đối: nền trang
+  `rgb(246,247,248)`, chữ tiêu đề `rgb(0,106,201)`, pill đang chọn `rgb(0,135,253)`, thân thẻ
+  `rgb(255,255,255)`.
+- **Vì sao dải ảnh bị loại khỏi cổng.** Bức `1-vinh-ha-long.jpg` của repo (bãi cát chiếm nửa dưới
+  khung, đúng tệp mà đề và các bài 11/14/23/25 đã dùng) khác với bức hiển thị trong ảnh mẫu (chân trời
+  sát đáy khung, nhiều trời hơn). `object-fit:cover` trên khung 876×360 cắt hai bức ra hai nội dung
+  khác nhau nên không thể so màu từng pixel; cổng loại nguyên dải 126→688 × 64→298px của ảnh mẫu và
+  chỉ giữ khung hai nút trượt để đo.
+- **Responsive — đã đo ở 400px, 700px và 1280px:** bề rộng carousel lần lượt **376 / 676 / 876px**,
+  tức luôn tràn hết khổ cột (12px đệm hai bên) và chỉ dừng ở 876px khi `max-width:900px` có tác dụng.
+- **Chế độ tối.** `--bs-bg-1`, `--bs-bg-body` và màu chữ tự đảo qua `light-dark()`; đo được
+  `body` = `oklch(0.18 0.006 245)`, `.tab-content` = `oklch(0.144 0.0048 245)`. Hai chỗ phải viết tay:
+  hạ `--bs-carousel-indicator-bg` xuống nền sáng cho nhìn thấy trên ảnh tối, và nâng hộp chú thích từ
+  50% lên 68% đen vì trên nền ảnh đêm, 50% gần như vô hình.
+- **Tiếp cận.** `lang="vi"`, một `h1` duy nhất làm tên trang, `alt` cho ba tấm ảnh, `aria-label="Ảnh n"`
+  cho ba chỉ mục, `aria-current="true"` trên chỉ mục đang bật, `.visually-hidden` cho chữ "Trước"/"Tiếp"
+  của nút trượt, `:focus-visible` vẽ vòng xanh cho nút, chỉ mục và `.nav-link`,
+  `prefers-reduced-motion` tắt `scroll-behavior:smooth` của dải ảnh và mọi `transition`.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Cùng Bài 25, Bài 26
+  và Bài 27, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
+
+## Kỹ thuật áp dụng chung cho ex01 - ex28
 
 - **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
   khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
@@ -1093,9 +1238,9 @@ giảm chuyển động và chế độ tối.
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
 - **Responsive**: mỗi bài tự viết có ít nhất một `@media (max-width: …)` để xếp lại cột trên màn hẹp;
-  riêng **Bài 25**, **Bài 26** và **Bài 27** phó phần này cho các breakpoint của Bootstrap 6
+  riêng **Bài 25**, **Bài 26**, **Bài 27** và **Bài 28** phó phần này cho các breakpoint của Bootstrap 6
   (576 / 768 / 1024 / 1280 / 1536px).
-- **Dark mode**: 26/27 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+- **Dark mode**: 27/28 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
   nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
 - **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
@@ -1109,7 +1254,10 @@ giảm chuyển động và chế độ tối.
   `<script type="module">` trong `index.html`, vì đề chỉ liệt kê ba mục nộp là `index.html`,
   `css/style.css` và `images/`. Các bài còn lại không có tệp JS — Bài 20 cố ý làm thuần CSS theo đặc tả.
   **Bài 25** không viết JS nhưng nạp bundle của Bootstrap bằng `<script type="module">` để bộ
-  định hướng và drawer hoạt động.
+  định hướng và drawer hoạt động. **Bài 28** cũng không viết dòng JS nào, mà nạp bundle bằng
+  `<script type="module">` (bản 6 là ES module, không còn gán `window.bootstrap`): carousel tự chạy vì
+  `data-bs-autoplay="true"` khớp bộ chọn khởi tạo của bundle, còn tab đổi nội dung nhờ
+  `data-bs-toggle="tab"` do handler `click.bs.tab.data-api` xử lý.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
   DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
@@ -1124,7 +1272,7 @@ giảm chuyển động và chế độ tối.
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
-- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 27 mỗi
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 28 mỗi
   bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
   **Tương tác.**, **Chi tiết xử lý.**
 
@@ -1167,9 +1315,10 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 25 — Trang du lịch Bootstrap 6 | ![Giao diện bài 25](screenshots/ex25.png) |
 | Bài 26 — Form đăng ký CLB Bootstrap 6 | ![Giao diện bài 26](screenshots/ex26.png) |
 | Bài 27 — Card, Dialog & Accordion Bootstrap 6 | ![Giao diện bài 27](screenshots/ex27.png) |
+| Bài 28 — Carousel & Tabs Bootstrap 6 | ![Giao diện bài 28](screenshots/ex28.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex01` - `ex27` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
+`ex01` - `ex28` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
 bài 24 và bài 26 là ba bài không có ảnh theo đề.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
@@ -1179,7 +1328,7 @@ sau giữ nguyên tên và tệp ảnh của bài trước:
 
 | Bài | Ảnh | Lấy lại từ |
 | --- | --- | --- |
-| Bài 11 → Bài 14 → Bài 23 → Bài 25 → Bài 27 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
+| Bài 11 → Bài 14 → Bài 23 → Bài 25 → Bài 27 → Bài 28 | Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha | `ex11/images/1-vinh-ha-long.jpg` … `6-phong-nha.jpg` |
 | Bài 5 → Bài 20 | Hoa hồng | `ex05/images/Rose.gif` → `ex20/images/hoahong.gif` |
 
 Những ảnh chưa từng xuất hiện ở bài trước thì tự tạo và giữ đúng tên đề yêu cầu: chữ số LED
@@ -1191,7 +1340,9 @@ Bài 25 chỉ dùng ba ảnh mà đề liệt kê — `1-vinh-ha-long.jpg`, `3-t
 Bài 26 là biểu mẫu thuần nên không có thư mục `images/`; dấu tick của ô `.check` và mũi tên
 `<select>` đều là SVG nằm sẵn trong CSS của Bootstrap. Bài 27 lấy tiếp ba ảnh còn lại của cùng bộ
 kỳ quan — `2-son-doong.jpg`, `5-mekong.jpg`, `6-phong-nha.jpg` — cũng sao chép nguyên byte từ
-thư mục ảnh của Bài 11.
+thư mục ảnh của Bài 11. Bài 28 dùng ba slide đầu của chính bộ đó — `1-vinh-ha-long.jpg`,
+`2-son-doong.jpg`, `3-thac-ban-gioc.jpg` — nên cả ba tệp trong `ex28/images/` trùng từng byte với
+bản ở `ex11/images/`; không có ảnh nào phải tạo mới.
 
 ## Cài đặt (Installation)
 
@@ -1205,8 +1356,8 @@ cd cse122-2551261024
 Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
 tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
 
-Riêng **Bài 25**, **Bài 26** và **Bài 27** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu cần kết nối mạng;
-24 bài còn lại chạy hoàn toàn ngoại tuyến.
+Riêng **Bài 25**, **Bài 26**, **Bài 27** và **Bài 28** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu
+cần kết nối mạng; 24 bài còn lại chạy hoàn toàn ngoại tuyến.
 
 ## Cách chạy (Usage)
 
@@ -1225,6 +1376,11 @@ Riêng **Bài 25**, **Bài 26** và **Bài 27** nạp Bootstrap 6.0.0-alpha.2 t�
   nhân × hoặc bằng nút "Đóng" dưới chân hộp; hai mục accordion loại trừ nhau nên luôn chỉ một mục
   mở; lưới đổi 1 → 2 → 3 cột tại 576px và 1024px, và màu nền tối đảo đúng theo
   `prefers-color-scheme`.
+- **Bài 28:** cả ba cách đều dùng được — trang cần mạng để tải CDN — đã kiểm chứng bằng DevTools
+  Protocol: carousel tự chạy hết 876 → 1752px theo nhịp 5 giây, bấm "Tiếp"/"Trước" hoặc ô chỉ mục đều
+  đổi đúng ảnh, phím mũi sang phải cũng trượt; hai đầu danh sách nối vòng nên không bị kẹt; ba nút
+  Pills đổi đúng khung nội dung và tự cập nhật `aria-selected`; carousel rộng 376 / 676 / 876px ở
+  400 / 700 / 1280px.
 
 ## Tác giả / Liên hệ (Author / Contact)
 
