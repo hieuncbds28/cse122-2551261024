@@ -1,0 +1,53 @@
+/* Bài 27 — Trang sản phẩm du lịch (Bootstrap 6.0.0-alpha.2)
+   Lưới, thẻ, accordion và hộp thoại đều dùng lớp có sẵn của framework; tệp
+   này chỉ chứa ràng buộc duy nhất đề bài yêu cầu viết tay cùng vài tuỳ chọn
+   hiển thị mà Bootstrap không tự quyết định. */
+
+/* 1. Ràng buộc đề bài: ảnh đầu thẻ cao đúng 175px và cắt tràn thay vì bóp
+      méo. Bootstrap 6 chỉ định bo góc cho .card-img-top, không định chiều cao. */
+.card-img-top {
+  height: 175px;
+  object-fit: cover;
+}
+
+/* 2. Mẫu dựng trên phông Verdana. Đo bằng canvas.measureText ở cỡ 16px:
+      "Hang Sơn Đoòng" rộng 136px, "Hệ thống thạch nhũ kỳ ảo bên dòng sông"
+      rộng 333px — khớp ảnh mẫu (132px và 328px sau khi quy đổi tỉ lệ), trong
+      khi phông mặc định của Windows (Segoe UI) chỉ cho 122px và 295px. */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* 3. Vòng focus bàn phím. Bootstrap 6 đã vẽ focus-ring cho .btn-close và
+      .accordion-header nên chỉ bổ sung cho hai loại nút còn lại. */
+:where(.btn-solid, .btn-close, summary):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* 4. Thu gọn khoảng trống dưới đoạn mô tả để nút .mt-auto bám sát mép thẻ
+      giống ảnh mẫu: Bootstrap đặt margin-bottom cho <p> nhưng .card-body đã
+      là cột Flexbox có gap nên margin đó chỉ tổ cộng thêm khoảng trống. */
+.card-text {
+  margin-bottom: 0;
+}
+
+/* 5. Tôn trọng tuỳ chọn giảm chuyển động của hệ thống: icon accordion xoay,
+      ::details-content mở/đóng và nền hộp thoại đều có transition. */
+@media (prefers-reduced-motion: reduce) {
+  .accordion-icon,
+  .accordion-item::details-content,
+  .btn-solid,
+  .dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* 6. Chế độ tối: nền trang, thẻ, accordion, hộp thoại và chữ .fg-3 đã tự đảo
+      theo light-dark(); chỉ cần hạ nền khối màu cố định của nút danger để chữ
+      trắng đạt tỉ lệ tương phản AA. */
+@media (prefers-color-scheme: dark) {
+  .btn-solid.theme-danger {
+    --bs-btn-bg: #b0204a;
+  }
+}
