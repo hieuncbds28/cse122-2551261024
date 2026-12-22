@@ -1,0 +1,70 @@
+/* ============================================================
+   Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+   Toàn bộ bố cục do Bootstrap 6.0.0-alpha.2 đảm nhiệm.
+   Tệp này chỉ bổ sung bốn thứ đề bài yêu cầu viết tay và ba khối
+   accessibility / dark mode mà framework không tự lo.
+   ============================================================ */
+
+/* 1. Khổ trang: đề nêu rõ .container giới hạn max-width: 900px.
+      Bootstrap chỉ đặt max-width theo breakpoint nên phải ghi đè. */
+.container {
+  max-width: 900px;
+}
+
+/* 2. Ảnh carousel: đề yêu cầu cao 360px và cắt tràn.
+      .carousel-item của v6 chỉ định bề rộng theo scroll-snap,
+      không hề định chiều cao ảnh. */
+.carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* 3. Khoảng dưới tiêu đề: margin-bottom mặc định của heading chỉ 6px,
+      ảnh mẫu đo được 24px (mock-px 50.8 -> 66.0) nên nới lên 1.5rem. */
+h1 {
+  margin-block-end: 1.5rem;
+}
+
+/* 4. Phông chữ dùng chung cả repo (giống các bài trước). */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* Accessibility: v6 vẽ sẵn vòng tiêu điểm cho .btn và .nav-link nhưng
+   riêng ô chỉ mục carousel và nút trượt ảnh cần viền rõ trên nền ảnh. */
+:where(.btn-icon, .btn-solid, .nav-link, .carousel-indicators [data-bs-target]):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* Accessibility: tắt toàn bộ hiệu ứng khi hệ thống yêu cầu giảm chuyển động.
+   Carousel v6 cuộn bằng scroll-behavior:smooth nên phải khoá thêm ở đây. */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-inner {
+    scroll-behavior: auto;
+  }
+
+  .carousel-indicators [data-bs-target],
+  .nav-link,
+  .tab-content > .tab-pane,
+  .btn-icon {
+    transition: none;
+  }
+}
+
+/* Dark mode: .bg-1 và .bg-body đảo tự nhiên qua light-dark(), hai chỗ còn lại
+   phải chỉnh tay — hộp chú thích 50% đen thành gần như vô hình trên ảnh tối,
+   và viền thẻ nội dung biến mất trên nền sẫm. */
+@media (prefers-color-scheme: dark) {
+  .carousel-overlay {
+    --bs-carousel-indicator-bg: var(--bs-white);
+  }
+
+  .bg-black.bg-opacity-50 {
+    background-color: color-mix(in oklch, var(--bs-black) 68%, transparent);
+  }
+
+  .tab-content {
+    border-color: var(--bs-border-color-translucent, rgb(255 255 255 / 0.2));
+  }
+}
