@@ -540,17 +540,28 @@ Grid, thay cho cách chia `<frameset>` đã lỗi thời.
 ```css
 .cong-thong-tin {
   display: grid;
-  grid-template-columns: 200px 1fr 170px;
+  grid-template-columns: var(--rong-menu) 1fr var(--rong-qc); /* 148px · 1fr · 118px */
+  grid-template-rows: var(--cao-banner) 1fr;                  /* 54px · hết chiều cao còn lại */
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc";
+  column-gap: var(--khe-cot); /* 16px */
 }
 ```
 
-Banner nền đỏ `#c62828` phủ lớp gradient lên ảnh `images/nen_banner.jpg`, bên trái là
-`images/logo.gif`, bên cạnh là `<h1 class="banner__tieu-de">` "Hệ thống bài tập Lập trình Web".
-Menu rộng 200px chuyển sắc `#c62828 → #8e0000` với 4 liên kết; vùng `qc` xếp hai ảnh quảng cáo
-`qcao1.gif`, `qcao2.gif`.
+Kích thước lấy trực tiếp từ ảnh mẫu: hàng hai là `148 + 16 + 498 + 16 + 118 = 796px`, nên khối
+`width: 795px` đặt giữa `body { margin: 4px 8px }` cho ra đúng bề rộng 845px của ảnh mẫu.
+
+| Vùng | Kích thước đo từ ảnh mẫu | Style |
+| --- | --- | --- |
+| `banner` | cao 54px, tràn 3 cột | đỏ `#c7232a`, `padding: 0 16px`, Flex `align-items: center`, `gap: 12px` |
+| `menu` | rộng 148px | chuyển sắc `#c7232a → #8f000a`, `padding: 10px 0`, chữ trắng 10px |
+| `main` | rộng 498px | `padding-top: 14px`, không thụt lề trái |
+| `qc` | rộng 118px | Flex cột `gap: 11px`, `padding: 12px 9px 0` |
+
+Banner đặt `images/logo.gif` (thu nhỏ còn 38×38 qua `object-fit: cover`) cạnh
+`<h1 class="banner__tieu-de">` "Hệ thống bài tập Lập trình Web" — chữ trắng đậm 16px. Vùng `qc` xếp
+hai ảnh quảng cáo `qcao1.gif`, `qcao2.gif` co theo cột bằng `width: 100%`.
 
 **Kỹ thuật.** Mỗi liên kết trong menu trỏ tới một id có thật trong trang, nên không có liên kết chết:
 
@@ -559,20 +570,31 @@ Menu rộng 200px chuyển sắc `#c62828 → #8e0000` với 4 liên kết; vùn
 <span class="moc" id="bai-css"></span>
 ```
 
+Vùng `main` là một `<article>` chứa thứ tự: `<h2>` đỏ 18px, danh sách chủ đề nằm trong dải vàng
+`#fee188`, rồi tới khung trắng viền `#ededed` chứa nội dung mẫu.
+
 **Tương tác.** Bấm một mục menu cuộn tới mốc tương ứng trong `.main`. Trang tĩnh, không dùng JavaScript.
 
 **Chi tiết xử lý.**
 
 - **Đổi tên tệp theo quy ước môn học.** Đề ghi `Logo.gif`, `Nen_banner.jpg`, `Qcao1.gif` nên các tệp
   được viết hoa–thường lại thành `logo.gif`, `nen_banner.jpg`, `qcao1.gif`, `qcao2.gif`.
-- **Bốn ảnh đều tự tạo cho riêng bài này.** `nen-banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày
-  có cầu Rồng, phủ gradient đỏ `rgba(198,40,40,.9)` nên banner vẫn đỏ đúng mẫu nhưng thấy rõ lớp nền.
+- **Bốn ảnh đều tự tạo cho riêng bài này.** `nen_banner.jpg` (1280×320) là toàn cảnh Đà Nẵng ban ngày
+  có cầu Rồng, phủ gradient đỏ `rgba(199,35,42,.92)` nên banner vẫn ra đúng `#c7232a` của ảnh mẫu
+  nhưng nhìn thấy lớp nền. Hai tệp GIF quảng cáo giữ nguyên 255×340, hiển thị ở bề rộng 100px.
+- **Dải vàng là `list-style: none` + `::before`.** Ảnh mẫu có dấu đầu dòng sát nhau trên một hàng nên
+  `li { display: inline }` và dấu `\2022` sinh bằng `li::before { margin-right: 7px }`; đo lại được
+  các cụm chữ bắt đầu tại cột 198, 269, 368 — khớp ảnh mẫu trong phạm vi 1px.
+- **Ba cỡ chữ khác nhau trong cùng khối `main`.** `.bai-tap__chu-de` dùng `line-height: 15px` để dải
+  vàng cao đúng 31px, còn `.bai-tap__mau` dùng `line-height: 13px` để ba dòng chữ căn giữa chiếm
+  khoảng 201–224px như ảnh; `.bai-tap__yeu-cau` giữ `line-height: 18px`.
 - **Đường dẫn CSS tương đối.** Vì `style.css` nằm trong thư mục `css/`, quy tắc nền viết
   `url("../images/nen_banner.jpg")`.
-- **Responsive.** `@media (max-width: 768px)` đổi `grid-template-columns` về `1fr` và sơ đồ vùng thành
-  `"banner" "menu" "main" "qc"` một cột.
-- **Chế độ tối và tiêu điểm.** `@media (prefers-color-scheme: dark)` làm tối vùng `main` và `.qc`;
-  menu có 2 selector `:focus-visible`.
+- **Responsive.** `@media (max-width: 768px)` đổi `grid-template-columns` về `1fr`, sơ đồ vùng thành
+  `"banner" "menu" "main" "qc"` một cột và `.menu` chuyển sang Flex `flex-wrap: wrap`.
+- **Chế độ tối và tiêu điểm.** `@media (prefers-color-scheme: dark)` làm tối `body`, `.bai-tap__khung`,
+  dải vàng và đổi màu `<h2>`; menu có `:focus-visible` viền trắng `outline-offset: -2px`.
+- **Giảm hiệu ứng.** `@media (prefers-reduced-motion: reduce)` tắt `transition` của `.menu__item`.
 
 ## Bài 22 — Chuyển đổi giao diện Sáng / Tối với CSS Variables & JS
 
