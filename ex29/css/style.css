@@ -1,0 +1,36 @@
+/* ============================================================
+   Bài 29 — Bảng dữ liệu sinh viên & Phân trang (Bootstrap 6)
+   Bảng, huy hiệu và thanh phân trang đều do Bootstrap 6.0.0-alpha.2 dựng;
+   tệp này chỉ giữ những gì framework không tự lo: phông chữ chung của
+   repo, vòng tiêu điểm bàn phím, tắt hiệu ứng và chế độ tối.
+   ============================================================ */
+
+/* 1. Phông chữ dùng chung cả repo (giống các bài trước). */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* Accessibility: v6 vẽ sẵn vòng tiêu điểm cho .page-link nhưng riêng huy
+   hiệu học kỳ là span trần nên cần viền rõ khi bảng được đưa vào Tab. */
+:where(.page-link, .badge-lg):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* Accessibility: tắt toàn bộ hiệu ứng khi hệ thống yêu cầu giảm chuyển động.
+   .page-link có transition màu và .table-hover đổi nền ngay khi rê chuột. */
+@media (prefers-reduced-motion: reduce) {
+  .page-link,
+  .table-striped > tbody > tr > *,
+  .table-hover > tbody > tr:hover > * {
+    transition: none;
+  }
+}
+
+/* Chế độ tối: thead mang data-bs-theme="dark" nên nền của nó trùng nền thẻ
+   .card, hàng đầu bảng biến mất. Dâng nền header lên một bậc bảng màu. */
+@media (prefers-color-scheme: dark) {
+  thead[data-bs-theme="dark"] th {
+    --bs-table-bg: var(--bs-bg-3);
+  }
+}
