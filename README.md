@@ -8,7 +8,7 @@ cấu trúc bắt buộc trong đề.
 
 ## Mô tả (Description)
 
-Repository gồm 29 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
+Repository gồm 30 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
 
 - **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
@@ -17,15 +17,17 @@ Repository gồm 29 bài tập lập trình web của môn **CSE122**, chia thà
   vào hộp thoại theo từng địa danh.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
-- **Bài dựng bằng framework (ex25, ex26, ex27, ex28, ex29):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
+- **Bài dựng bằng framework (ex25, ex26, ex27, ex28, ex29, ex30):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
   navbar giãn bằng drawer, lưới 12 cột, card đồng chiều cao; biểu mẫu đăng ký dựng bằng tiện ích,
   không viết dòng layout nào; trang sản phẩm du lịch ghép lưới card với hộp thoại `<dialog>` và
   accordion `<details>`; trang trình chiếu ảnh ghép carousel `scroll-snap` với Nav Pills chuyển tab,
   chạy hoàn toàn bằng thuộc tính `data-bs-*` nên không có tệp `js/script.js`; trang bảng kết quả học
-  tập dựng bảng — huy hiệu — phân trang bằng tiện ích và chỉ viết một khối module script cho nút trang.
+  tập dựng bảng — huy hiệu — phân trang bằng tiện ích và chỉ viết một khối module script cho nút trang;
+  trang bảng điều khiển ghép sidebar `bg-inverse` với lưới `md:col-3`, `progress` và `list-group-flush`,
+  không viết dòng JavaScript nào.
 
 Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25,
-Bài 26, Bài 27, Bài 28 và Bài 29 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML
+Bài 26, Bài 27, Bài 28, Bài 29 và Bài 30 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 23 bài còn lại tự chứa hoàn toàn bằng HTML
 và CSS thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
 repo.
 
@@ -34,7 +36,7 @@ repo.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex29)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex30)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -101,9 +103,12 @@ cse122-2551261024/
 │   ├── index.html       # carousel scroll-snap + overlay-controls, nav-pills và tab-content
 │   ├── css/style.css    # .container 900px, ảnh carousel 360px, focus-visible, dark mode
 │   └── images/          # 1-vinh-ha-long.jpg, 2-son-doong.jpg, 3-thac-ban-gioc.jpg
-└── ex29/                # Bài 29 — Bảng kết quả học tập & Phân trang (Bootstrap 6)
-    ├── index.html       # table-responsive + thead data-bs-theme, badge, pagination, module script
-    └── css/style.css    # phông chữ repo, focus-visible, reduced-motion, nền header cho chế độ tối
+├── ex29/                # Bài 29 — Bảng kết quả học tập & Phân trang (Bootstrap 6)
+│   ├── index.html       # table-responsive + thead data-bs-theme, badge, pagination, module script
+│   └── css/style.css    # phông chữ repo, focus-visible, reduced-motion, nền header cho chế độ tối
+└── ex30/                # Bài 30 — Bảng điều khiển quản trị (Bootstrap 6)
+    ├── index.html       # aside bg-inverse + nav flex-column, row g-5 md:col-3, progress, list-group-flush
+    └── css/style.css    # sidebar 230px, progress 6px, khoá nền mục đang chọn, focus-visible, dark mode
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -1374,7 +1379,152 @@ ARIA sau mỗi lần bấm:
   `ex15`, `ex16`, `ex17`, `ex22`, `ex24`, `ex26`. Cùng Bài 25 → Bài 28, đây là bài cần kết nối mạng ở lần
   mở đầu để tải CDN.
 
-## Kỹ thuật áp dụng chung cho ex01 - ex29
+## Bài 30 — Bảng điều khiển quản trị: Sidebar, Stat Cards & Progress (Bootstrap 6)
+
+![Giao diện bài 30](screenshots/ex30.png)
+
+**Mục tiêu.** Trang quản trị học phần dựng bằng **Bootstrap 6.0.0-alpha.2** nạp qua CDN, ghép đúng bốn
+thành phần đề gọi tên: **sidebar điều hướng** (`aside.bg-inverse` chứa `ul.nav.flex-column`), **bốn thẻ
+thống kê** (`row.g-5` + `md:col-3` + `card shadow-sm`), **thanh tiến độ** (`progress` / `progress-bar` sơn
+màu bằng `theme-*`) và **danh sách chương** (`list-group.list-group-flush` gắn `badge` trạng thái). Khác Bài 26
+và Bài 29, bài này **không viết một dòng JavaScript nào** — nút "Thêm bài tập" và bốn mục menu là HTML
+tĩnh; tương tác chỉ gồm `:hover` trên mục menu và `:focus-visible` trên liên kết / nút, cả hai đều do CSS.
+
+**Bố cục.** Hai cột nằm trong một `row`: sidebar 230px bên trái, `main.col` chiếm nốt 1050px còn lại.
+
+| Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
+| --- | --- | --- |
+| Nền trang | `body.bg-1` | `.bg-1` đọc `--bs-bg-1` qua `light-dark()` → `rgb(246,247,248)` |
+| Khung hai cột | `.container-fluid.px-0 > .row.g-0.min-vh-100` | `.container-fluid` của v6 **là flexbox** (`justify-content:space-between; align-items:center`), không còn khối + padding như v5; `.row` = `flex-wrap:wrap` với `gap:var(--bs-gutter-y) var(--bs-gutter-x)`; `g-0` đưa gap về 0 |
+| Sidebar | `aside.sidebar.bg-inverse.fg-white.p-5` | `.bg-inverse` đọc `--bs-inverse-bg` → `rgb(23,26,29)`; `p-5` = 1rem = **16px**; vì `.row > *` đặt `width:100%` nên bề rộng 230px là quy tắc hình học duy nhất phải viết tay |
+| Đề mục sidebar | `h5.fw-bold.border-bottom.pb-3` | `h5` = `--bs-font-size-md` = **16px** (v6 hạ hẳn cỡ heading so với v5); `pb-3` = .5rem = 8px; `.border-bottom` = 1px `--bs-border-color` |
+| Menu dọc | `ul.nav.flex-column.gap-1.mt-5` | `.nav` là flex, `flex-column` đổi trục; `gap-1` = .25rem = **4px**; `mt-5` = 1rem = 16px → nhịp menu **42px** |
+| Mục menu | `a.nav-link.w-100.justify-content-start` | `.nav-link` là flex với đệm `.375rem .75rem` và `border-width:1px`; cộng dòng 24px ⇒ cao **38px** |
+| Mục đang chọn | `.nav-link.active.bg-primary.fg-white.rounded` | `.rounded` = `--bs-rounded-size:.5rem` = **8px**; nền đặc phải khoá bằng CSS tác giả (xem mục "Chi tiết xử lý") |
+| Mục không hoạt động | `.fg-white.fg-opacity-50` | `.fg-opacity-50{color:color-mix(in oklch,var(--bs-fg) 50%,transparent)}` → `rgb(255 255 255 / .5)`, đúng màu chữ ảnh mẫu |
+| Cột chính | `main.col.p-7` | `.col{flex:1 0 0}`; `p-7` = 1.5rem = **24px** → vùng nội dung **1002px** ở viewport 1280px |
+| Hàng tiêu đề | `.d-flex.justify-content-between.align-items-center.mb-7` | `mb-7` = 1.5rem = **24px** — v6 đếm bậc cách 0,25rem nên 7 không còn là 2rem như v5; hàng cao 32,6px |
+| Đề mục trang | `h3.fw-bold.mb-0` | `h3` = `--bs-font-size-xl` = `clamp(1.5rem,1.1rem + .75vw,1.75rem)` = **27,2px** khi viewport ≥1067px, `line-height:1.2` |
+| Nút | `button.btn.btn-solid.btn-sm.theme-primary` | `.btn-sm` trỏ vào `--bs-btn-input-sm-*`: `min-height:2rem`, đệm `.25rem .625rem`, font `--bs-font-size-sm` = 14px, bo góc `--bs-radius-5` = 8px ⇒ **131,3×32px** |
+| Lưới thẻ | `.row.g-5.mb-7` | `g-5` đặt `--bs-gutter-x/y:1rem` ⇒ **gap 16px**; `:where(.row) > .md\:col-3{width:calc((100% + var(--bs-gutter-x)) * .25 - var(--bs-gutter-x))}` = **238,5px** từ breakpoint `md` (768px) |
+| Thẻ thống kê | `.card.shadow-sm.border-0.h-100` | `.card-body` là **flex cột**, đệm `--bs-card-spacer-y/x` = `--bs-spacer-6` = **20px**, `gap:calc(20px * .5)` = 10px và `.card-body > *{margin-block:0}`; `h-100` đồng chiều cao **125,9px** |
+| Nhãn KPI | `span.text-sm.fg-3` | `.text-sm` = 14px/21px; `.fg-3` = `--bs-fg-3` = gray-600 `rgb(108,117,125)` — đúng màu đo được trên ảnh mẫu |
+| Giá trị KPI | `strong.fw-bold.text-xl.mb-0.fg-primary` | `.text-xl` dùng lại đúng clamp của `h3` (27,2px) **và** kèm `line-height:1.42857` ⇒ dòng 38,86px; `.fg-primary` = `--bs-primary-fg` = `rgb(0,106,201)` |
+| Thanh tiến độ | `div.progress > div.progress-bar.theme-*` | `--bs-progress-height` mặc định 1rem nên bài ghi đè xuống **6px**; ray lấy `--bs-progress-bg:var(--bs-bg-2)`, `.progress-bar` lấy `--bs-theme-bg` và có `transition:width .6s` |
+| Thẻ lớn | `div.card.shadow-sm.border-0` | `--bs-card-border-radius` = `--bs-radius-7` = .75rem = **12px**; `.shadow-sm` = hai lớp `0 1px 2px` + `0 2px 6px -.0625rem` |
+| Đầu thẻ | `div.card-header.bg-white.fw-bold` | đệm `--bs-card-cap-padding-y/x` = `--bs-spacer-3`/`--bs-spacer-5` = **8px/16px** ⇒ cao **41px**; `border-bottom:1px solid var(--bs-theme-bg,var(--bs-card-border-color))` |
+| Dòng danh sách | `li.list-group-item.d-flex.justify-content-between.align-items-center` | đệm `--bs-list-group-item-padding-y/x` = `--bs-spacer-2`/`--bs-spacer` = **6px/16px**; `.list-group-flush > .list-group-item` đổi viền thành `0 0 1px` và bỏ nét của dòng cuối ⇒ nhịp **37px**, dòng cuối 36px |
+| Huy hiệu | `span.badge.theme-success` | `--bs-badge-font-size:clamp(12px,.75em,.75em)` = 12px, nặng `--bs-font-weight-semibold` = 600, đệm `.25em/.625em` = 3/7,5px, `min-height:1.375rem` ⇒ **140×22px**, bo góc 12px |
+
+**Kỹ thuật.** `css/style.css` chỉ có năm việc: phông chữ repo, bề rộng sidebar, chiều cao thanh tiến độ,
+trạng thái menu và ba khối truy cập / chế độ tối.
+
+```css
+/* 2. Sidebar rộng cố định 230px. .row > * đặt width:100% nhưng CSS
+   tác giả nằm ngoài @layer của Bootstrap nên thắng mà không cần !important. */
+.sidebar { width: 230px; }
+
+/* 3. Thanh tiến độ mảnh 6px theo bản thiết kế (mặc định 1rem). */
+.progress { --bs-progress-height: 6px; }
+
+/* 4. Mục đang chọn phải là dải xanh đặc: .nav-link.active sơn
+   --bs-theme-bg-subtle với độ đặc hiệu hai lớp, thắng cả .bg-primary. */
+.sidebar .nav-link.active {
+  background-color: var(--bs-primary-bg);
+  color: var(--bs-white);
+}
+
+/* 5. .nav-link:hover đổ --bs-nav-link-hover-bg = bg-1, một mảng sáng chói
+   trên nền tối của sidebar; đổi sang lớp trắng mờ. */
+.sidebar .nav-link:not(.active):hover { background-color: rgb(255 255 255 / 10%); }
+
+:where(.sidebar .nav-link, .btn):focus-visible {
+  outline: 2px solid var(--bs-primary-bg);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar, .sidebar .nav-link, .btn { transition: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .sidebar { --bs-fg: var(--bs-gray-900); }
+  .sidebar .nav-link:not(.active) { color: rgb(33 37 41 / 60%); }
+  .sidebar .nav-link:not(.active):hover { background-color: rgb(0 0 0 / 8%); }
+  .card-header.bg-white { --bs-bg: var(--bs-bg-body); }
+}
+```
+
+**Tương tác.** Đã kiểm chứng thật bằng DevTools Protocol trên trang đang chạy:
+
+- **Mục đang chọn** — `Tổng quan` mang `.active` + `aria-current="page"`; đo `getComputedStyle`: nền
+  `rgb(0,135,254)`, chữ `rgb(255,255,255)`, bo góc 8px, cao 38px.
+- **Rê chuột** — phát `Input.dispatchMouseEvent` vào tâm mục "Sinh viên": `matches(':hover')` trả `true`,
+  nền đổi thành `rgb(255 255 255 / 10%)` theo quy tắc tác giả, chữ giữ `color-mix(… 50%, transparent)`.
+- **Tiêu điểm bàn phím** — gửi phím Tab: `document.activeElement` là `.nav-link`,
+  `matches(':focus-visible')` = `true`, `outline` = `2px solid rgb(0,135,254)` với `outline-offset:2px`.
+- **Bốn thanh tiến độ** — ray `198,5×6px`; phần tô đo được **158,8 / 149 / 50 / 155px** =
+  đúng `80% / 75% / 25% / 78%`, khớp `aria-valuenow` trên từng `role="progressbar"`.
+- **Nhịp menu đều** — đỉnh bốn mục nằm tại y = 60,2 / 102,2 / 144,2 / 186,2 ⇒ 42px một mục
+  (38px ô + 4px `gap-1`), không cần dòng CSS nào căn khoảng cách.
+- **Không có trạng thái JS** — không handler nào được gắn; `scrollHeight` = 640px nên trang gọn trong
+  một màn ở 1280×640.
+
+**Chi tiết xử lý.**
+
+- **Năm tên lớp trong hướng dẫn không tồn tại ở Bootstrap 6.0.0-alpha.2 — kiểm tra trên tệp CSS thật nạp
+  từ CDN (418.457 byte).** `md-col-3`, `w-180`, `fw-white`, `fw-opacity-50`, `btn-7` đều xuất hiện
+  **0 lần**; `.fs-4` cũng không (chuỗi "fs-4" duy nhất nằm trong `.fs-4xl`). Bản đúng: `md:col-3`
+  (breakpoint viết bằng dấu hai chấm), `w-100`, `.fg-white`, `.fg-opacity-50`, `.btn-sm`.
+- **Phải dùng `.text-xl`, không phải `.fs-xl`.** Hai lớp cho cùng cỡ chữ 27,2px vì chúng dùng chung một
+  `clamp`, nhưng chỉ `.text-xl` khai báo `line-height:1.42857`. Dòng 38,86px ngắn hơn dòng thừa kế
+  1,9px — đủ để bốn thanh tiến độ rơi đúng hàng so với ảnh mẫu; với `.fs-xl` cả bốn thanh lệch xuống
+  dưới và thẻ cao thêm 2px.
+- **`.nav-link.active` thắng `.bg-primary`.** Quy tắc
+  `.nav-link.active{background-color:var(--bs-theme-bg-subtle,var(--bs-nav-link-active-bg))}` có độ đặc
+  hiệu (0,2,0) còn `.bg-primary` chỉ (0,1,0), nên nếu chỉ gắn lớp tiện ích thì mục đang chọn hiện ra một
+  dải xanh rất nhạt thay vì xanh đặc như mẫu. Bài khoá lại bằng `.sidebar .nav-link.active`.
+- **`.btn` trần sơn xám.** Nền nút là `background-color:var(--bs-btn-bg,var(--bs-bg-2))`; biến
+  `--bs-btn-bg` chỉ do các lớp biến thể gán, mà biến thể mặc định không tồn tại. Phải thêm `.btn-solid`
+  (khai báo `--bs-btn-bg:var(--bs-theme-bg)`) thì nút mới đọc `rgb(0,135,254)` của `.theme-primary`.
+- **Ảnh mẫu ghi "Sinh viên 80%", hướng dẫn ghi `88%`.** Đo trực tiếp trên ảnh: phần tô xanh dài 104px ảnh
+  = 158,5px CSS trên ray 198,5px ⇒ **80%**. Ba thanh còn lại đo được 73,9 / 24,6 / 77,7px ảnh, khớp lần lượt
+  75 / 25 / 78% mà hướng dẫn nêu, nên phép đo là đáng tin. Bài làm theo ảnh mẫu và giữ `aria-valuenow` đúng
+  số hiển thị.
+- **HÌNH HỌC ĐO TRÊN ẢNH MẪU.** Ảnh mẫu 842×428px là bản chụp trang ở viewport **1280×640** thu còn
+  **0,65625** (840/1280); đỉnh trang nằm ở y = 4,5 và mép trái ở x = 1,5. Quy ngược ra CSS: sidebar
+  **230px**, đệm sidebar **16px**, nhịp menu **42px**, ô menu **38px**, đệm cột chính **24px** ⇒ nội dung
+  **1002px**, bốn thẻ **238,5px** cách nhau **16px**, thẻ cao **125,9px**, ray tiến độ **198,5×6px**, thẻ lớn
+  **1002×188px** bo góc 12px, đầu thẻ **41px**, dòng danh sách **37px**, huy hiệu **140×22px**.
+- **Cổng điểm ảnh.** Render 1280×640 với `deviceScaleFactor:0,65625` — đúng cách ảnh mẫu sinh ra, thay vì
+  tự thu bằng trung bình khối (cách đó làm lệch các đường kẻ 1px) — rồi so từng điểm ảnh: phần chênh trên
+  24/255 là **4,07%** số điểm ảnh và nằm trọn trên nét chữ. Đo theo dải: hàng tiêu đề + nút 19,3%, bốn thẻ
+  KPI 4,2%, dải thanh tiến độ 3,9%, sidebar 3,5%, thẻ lớn 2,8%, còn dải đệm giữa hai cột chỉ 0,25% — tức
+  phần còn lại là lượng tử hoá của ảnh mẫu đã thu tỉ lệ, không phải lệch bố cục. Hình học lệch dưới 1,5px
+  CSS ở mọi mốc: pill menu Δ0, bốn ray tiến độ Δ−0,7, bốn huy hiệu Δ−0,7, nhịp dòng danh sách Δ0, mép trái
+  thẻ Δ0.
+- **Chế độ tối — hai chỗ phải viết tay.** `.bg-inverse` lật sang gần trắng nhưng `.fg-white` vẫn ghim
+  `#fff`, nên ba mục menu biến mất trên nền sáng; khối dark gán lại `--bs-fg` cho sidebar và sơn chữ mục
+  không hoạt động bằng `rgb(33 37 41 / 60%)`. `.card-header.bg-white` cũng ghim nền trắng nên đổi sang
+  `--bs-bg-body`. Đo lại trên ảnh chụp: body `oklch(0.18 0.006 245)`, header `oklch(0.144 0.0048 245)`,
+  bốn giá trị KPI tự sáng lên `oklch(0.68…)` / `(0.71…)` / `(0.90…)` / `(0.68…)`, pill đang chọn vẫn
+  `rgb(0,135,254)` + chữ trắng, bốn huy hiệu giữ nguyên cặp nền–chữ nên tương phản không giảm.
+- **Responsive — đã đo ở 375px, 768px và 1280px.** Ở 1280px bốn thẻ xếp một hàng, rộng 238,5px; ở 768px
+  `md:col-3` vừa kích hoạt nên vẫn bốn cột nhưng hẹp còn 111px; dưới 768px lưới tự xếp một cột (327px ở
+  375px) và `main.col` dồn xuống dưới sidebar vì `.col{flex:1 0 0}` có `min-width:auto` — phần tử không co
+  dưới nội dung nên `.row` (`flex-wrap:wrap`) ngắt dòng. Không khổ nào tràn ngang:
+  `documentElement.scrollWidth == innerWidth` ở cả ba mốc.
+- **Tiếp cận.** `lang="vi"`; `ul.nav` mang `aria-label="Điều hướng quản trị"`; mục đang chọn có
+  `aria-current="page"`; mỗi `div.progress` có `role="progressbar"` kèm `aria-label` mô tả số phần trăm và
+  bộ `aria-valuenow/min/max`; nút là `<button type="button">` vì không gửi biểu mẫu; `:focus-visible` vẽ
+  vòng xanh 2px cho liên kết và nút; `prefers-reduced-motion` tắt `transition` của `.progress-bar`,
+  `.nav-link` và `.btn`.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Đề chỉ liệt kê hai mục
+  nộp là `ex30/index.html` và `ex30/css/style.css`, và trang thuần chữ + khối màu nên `ex30` không có thư
+  mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`, `ex15`, `ex16`, `ex17`, `ex22`, `ex24`,
+  `ex26`, `ex29`. Đây là bài thứ sáu nối tiếp Bài 25 → Bài 29, tức cũng cần kết nối mạng ở lần mở đầu để tải CDN.
+
+## Kỹ thuật áp dụng chung cho ex01 - ex30
 
 - **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
   khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
@@ -1382,9 +1532,9 @@ ARIA sau mỗi lần bấm:
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
 - **Responsive**: mỗi bài tự viết có ít nhất một `@media (max-width: …)` để xếp lại cột trên màn hẹp;
-  riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28** và **Bài 29** phó phần này cho các breakpoint của Bootstrap 6
+  riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28**, **Bài 29** và **Bài 30** phó phần này cho các breakpoint của Bootstrap 6
   (576 / 768 / 1024 / 1280 / 1536px).
-- **Dark mode**: 28/29 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+- **Dark mode**: 29/30 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
   nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
 - **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
@@ -1403,7 +1553,9 @@ ARIA sau mỗi lần bấm:
   `data-bs-autoplay="true"` khớp bộ chọn khởi tạo của bundle, còn tab đổi nội dung nhờ
   `data-bs-toggle="tab"` do handler `click.bs.tab.data-api` xử lý. **Bài 29** cũng ghi thẳng JS vào
   `index.html` dưới dạng `<script type="module">` — không có tệp `js/script.js` vì đề chỉ liệt kê hai mục
-  nộp — và script chỉ đổi lớp/ARIA trên thanh phân trang, không đụng tới nội dung bảng.
+  nộp — và script chỉ đổi lớp/ARIA trên thanh phân trang, không đụng tới nội dung bảng. **Bài 30** nạp
+  bundle bằng `<script type="module">` theo khuôn các bài framework nhưng **không dùng tới nó**: trang không có
+  thành phần nào cần JavaScript (không dropdown, không tab, không modal), nên số bài có JavaScript vẫn là 10.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
   DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
@@ -1418,7 +1570,7 @@ ARIA sau mỗi lần bấm:
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
-- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 29 mỗi
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 30 mỗi
   bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
   **Tương tác.**, **Chi tiết xử lý.**
 
@@ -1463,10 +1615,12 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 27 — Card, Dialog & Accordion Bootstrap 6 | ![Giao diện bài 27](screenshots/ex27.png) |
 | Bài 28 — Carousel & Tabs Bootstrap 6 | ![Giao diện bài 28](screenshots/ex28.png) |
 | Bài 29 — Bảng dữ liệu & Phân trang Bootstrap 6 | ![Giao diện bài 29](screenshots/ex29.png) |
+| Bài 30 — Bảng điều khiển quản trị Bootstrap 6 | ![Giao diện bài 30](screenshots/ex30.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex01` - `ex29` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
-bài 24, bài 26 và bài 29 không tham chiếu tệp ảnh nào — riêng Bài 29 là trang bảng thuần chữ và huy hiệu CSS.
+`ex01` - `ex30` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
+bài 24, bài 26, bài 29 và bài 30 không tham chiếu tệp ảnh nào — riêng Bài 29 là trang bảng thuần chữ và huy hiệu CSS,
+còn Bài 30 là bảng điều khiển thuần chữ, khối màu và thanh tiến độ.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
 
@@ -1490,7 +1644,8 @@ kỳ quan — `2-son-doong.jpg`, `5-mekong.jpg`, `6-phong-nha.jpg` — cũng sao
 thư mục ảnh của Bài 11. Bài 28 dùng ba slide đầu của chính bộ đó — `1-vinh-ha-long.jpg`,
 `2-son-doong.jpg`, `3-thac-ban-gioc.jpg` — nên cả ba tệp trong `ex28/images/` trùng từng byte với
 bản ở `ex11/images/`; không có ảnh nào phải tạo mới. Bài 29 là trang bảng thuần — nội dung hoàn toàn là
-chữ và huy hiệu CSS — nên không có thư mục `images/`.
+chữ và huy hiệu CSS — nên không có thư mục `images/`. Bài 30 cũng vậy: sidebar, thẻ thống kê, thanh tiến độ
+và danh sách chương đều dựng bằng chữ và khối màu, không có tài nguyên ảnh nào.
 
 ## Cài đặt (Installation)
 
@@ -1504,8 +1659,8 @@ cd cse122-2551261024
 Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
 tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
 
-Riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28** và **Bài 29** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu
-cần kết nối mạng; 24 bài còn lại chạy hoàn toàn ngoại tuyến.
+Riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28**, **Bài 29** và **Bài 30** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu
+cần kết nối mạng; 23 bài còn lại chạy hoàn toàn ngoại tuyến.
 
 ## Cách chạy (Usage)
 
@@ -1535,6 +1690,12 @@ cần kết nối mạng; 24 bài còn lại chạy hoàn toàn ngoại tuyến.
   nút bị kẹp không nhảy quá trang; rê chuột vào dòng 3 làm nền dòng sáng lên `rgb(238,238,238)`; bảng cuộn
   ngang ở 375px (`scrollWidth 452` > `clientWidth 301`) mà trang không tràn; màu đảo đúng theo
   `prefers-color-scheme`.
+- **Bài 30:** cả ba cách đều dùng được — trang cần mạng để tải CDN — đã kiểm chứng bằng DevTools
+  Protocol: mục "Tổng quan" giữ `.active` + `aria-current="page"` với nền `rgb(0,135,254)`; rê chuột vào mục
+  "Sinh viên" làm nền đổi thành `rgb(255 255 255 / 10%)`; phím Tab dừng lại liên kết đầu tiên và vẽ
+  `outline: 2px solid rgb(0,135,254)` (`:focus-visible` khớp); bốn thanh tiến độ đo được 158,8 / 149 / 50 /
+  155px trên ray 198,5px tức đúng 80 / 75 / 25 / 78%; lưới đổi 1 → 4 cột tại 768px và không khổ nào tràn
+  ngang (375 / 768 / 1280px); màu đảo đúng theo `prefers-color-scheme`.
 
 ## Tác giả / Liên hệ (Author / Contact)
 
