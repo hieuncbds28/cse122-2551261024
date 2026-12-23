@@ -8,7 +8,7 @@ cấu trúc bắt buộc trong đề.
 
 ## Mô tả (Description)
 
-Repository gồm 28 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
+Repository gồm 29 bài tập lập trình web của môn **CSE122**, chia thành bốn nhóm:
 
 - **Bài bố cục thuần (ex01 - ex11, ex18, ex19, ex21):** dựng trang bằng HTML ngữ nghĩa và CSS
   Grid / Flexbox, không có JavaScript.
@@ -17,14 +17,15 @@ Repository gồm 28 bài tập lập trình web của môn **CSE122**, chia thà
   vào hộp thoại theo từng địa danh.
 - **Bài hiệu ứng và biểu mẫu trình bày (ex20, ex23, ex24):** kỹ thuật CSS filter/SVG, thư viện
   ảnh hover-zoom và bảng giá ba gói.
-- **Bài dựng bằng framework (ex25, ex26, ex27, ex28):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
+- **Bài dựng bằng framework (ex25, ex26, ex27, ex28, ex29):** Bootstrap 6.0.0-alpha.2 nạp qua CDN — trang du lịch có
   navbar giãn bằng drawer, lưới 12 cột, card đồng chiều cao; biểu mẫu đăng ký dựng bằng tiện ích,
   không viết dòng layout nào; trang sản phẩm du lịch ghép lưới card với hộp thoại `<dialog>` và
   accordion `<details>`; trang trình chiếu ảnh ghép carousel `scroll-snap` với Nav Pills chuyển tab,
-  chạy hoàn toàn bằng thuộc tính `data-bs-*` nên không có tệp `js/script.js`.
+  chạy hoàn toàn bằng thuộc tính `data-bs-*` nên không có tệp `js/script.js`; trang bảng kết quả học
+  tập dựng bảng — huy hiệu — phân trang bằng tiện ích và chỉ viết một khối module script cho nút trang.
 
 Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25,
-Bài 26, Bài 27 và Bài 28 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML
+Bài 26, Bài 27, Bài 28 và Bài 29 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 24 bài còn lại tự chứa hoàn toàn bằng HTML
 và CSS thuần. Các mục "Cài đặt", "Cách chạy" và "Tác giả / Liên hệ" bên dưới mô tả cách sử dụng toàn bộ
 repo.
 
@@ -33,7 +34,7 @@ repo.
 ```text
 cse122-2551261024/
 ├── package.json         # Metadata + script `npm run serve` chạy máy chủ tĩnh
-├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex28)
+├── screenshots/         # Ảnh chụp giao diện thực tế của từng bài (ex01 - ex29)
 ├── ex01/ ... ex12/      # Các bài đã nộp trước đó (ex12 vừa bổ sung nền images/nen.gif)
 ├── ex13/                # Bài 13 — Đồng hồ số điện tử thời gian thực (setInterval)
 │   ├── index.html       # Khung đen 8 ảnh: 6 ảnh chữ số + 2 ảnh dấu hai chấm
@@ -96,10 +97,13 @@ cse122-2551261024/
 │   ├── index.html       # row g-7 + sm:col-6 lg:col-4, ba card h-100, dialog, details name="acc"
 │   ├── css/style.css    # .card-img-top 175px, font thân rộng, focus-visible, dark mode
 │   └── images/          # 2-son-doong.jpg, 5-mekong.jpg, 6-phong-nha.jpg
-└── ex28/                # Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
-    ├── index.html       # carousel scroll-snap + overlay-controls, nav-pills và tab-content
-    ├── css/style.css    # .container 900px, ảnh carousel 360px, focus-visible, dark mode
-    └── images/          # 1-vinh-ha-long.jpg, 2-son-doong.jpg, 3-thac-ban-gioc.jpg
+├── ex28/                # Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+│   ├── index.html       # carousel scroll-snap + overlay-controls, nav-pills và tab-content
+│   ├── css/style.css    # .container 900px, ảnh carousel 360px, focus-visible, dark mode
+│   └── images/          # 1-vinh-ha-long.jpg, 2-son-doong.jpg, 3-thac-ban-gioc.jpg
+└── ex29/                # Bài 29 — Bảng kết quả học tập & Phân trang (Bootstrap 6)
+    ├── index.html       # table-responsive + thead data-bs-theme, badge, pagination, module script
+    └── css/style.css    # phông chữ repo, focus-visible, reduced-motion, nền header cho chế độ tối
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -1230,7 +1234,147 @@ trong trang tham gia vào bất kỳ bước nào.**
 - **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Cùng Bài 25, Bài 26
   và Bài 27, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
 
-## Kỹ thuật áp dụng chung cho ex01 - ex28
+## Bài 29 — Bảng kết quả học tập & Phân trang (Bootstrap 6)
+
+![Giao diện bài 29](screenshots/ex29.png)
+
+**Mục tiêu.** Trang tra cứu kết quả học tập dựng bằng **Bootstrap 6.0.0-alpha.2** nạp qua CDN, với đúng
+ba thành phần đề gọi tên: **bảng dữ liệu** (`table table-striped table-hover align-middle` đặt trong
+khung `table-responsive`), **huy hiệu trạng thái** (`badge theme-success` / `theme-warning`) và **thanh
+phân trang** (`pagination` gồm năm ô `page-item`). Đây là bài framework đầu tiên có JavaScript tự viết —
+một khối `<script type="module">` cuối `index.html` — nhưng script chỉ làm đúng việc chuyển trang; mọi
+đường kẻ, màu nền, hover, bo góc và chiều cao ô đều do framework dựng, không một quy tắc hình học nào
+phải viết tay.
+
+**Bố cục.** Trang chỉ có một khối: thẻ `card` chứa tiêu đề, bảng và thanh phân trang.
+
+| Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
+| --- | --- | --- |
+| Nền trang | `body.bg-1.py-8` | `.bg-1` đọc `--bs-bg-1` qua `light-dark()` → `rgb(246,247,248)`; `py-8` = 1.75rem = 28px |
+| Khổ trang | `main.container` | `max-width` theo breakpoint: **960px** từ 992px tới 1199px, 1140px từ 1200px; đệm hai bên 12px |
+| Thẻ | `div.card.shadow-sm` | `.card` bo góc `--bs-radius-4`, nền `--bs-bg-body`; `.shadow-sm` = `0 .125rem .25rem` màu bóng đổ |
+| Đệm trong thẻ | `div.card-body.p-7` | `.card-body` là **flex cột** có `gap:calc(--bs-card-spacer-y*.5)` = 10px; `p-7` = 24px |
+| Hàng tiêu đề | `.d-flex.justify-content-between.align-items-center.mb-5` | `mb-5` = 1rem; cộng gap 10px của `.card-body` ⇒ bảng cách tiêu đề 26px |
+| Đề mục | `h4.fw-bold.mb-0` | `h4` = `--bs-font-size-lg` = `clamp(1.125rem,1rem+.625vw,1.25rem)` = **20px** khi viewport ≥640px |
+| Huy hiệu học kỳ | `span.badge.badge-lg.theme-primary` | `.badge` là `inline-flex`, `min-height:1.375rem`, `border-radius:var(--bs-radius-7)`; `.badge-lg` nâng đệm lên `1rem/.5rem` → **140×30px** |
+| Khung cuộn | `div.table-responsive` | `overflow-x:auto; -webkit-overflow-scrolling:touch; container-type:inline-size` — chính là lý do đề gọi nó là container query |
+| Bảng | `table.table.table-striped.table-hover.align-middle` | `.table` tự đặt `width:100%`, `margin-bottom:var(--bs-spacer)` = 16px, màu kẻ lấy từ `--bs-theme-border` |
+| Ô bảng | `th`, `td` (không class) | `.table>:not(caption)>*>*` cho `padding:.5rem .5rem`, `border-block-end-width:1px` và `box-shadow:inset 0 0 0 9999px` để tô màu trạng thái |
+| Đầu bảng | `thead[data-bs-theme="dark"]` | `[data-bs-theme=dark]{color-scheme:dark}` làm mọi `light-dark()` trong nhánh đảo ngược → nền `rgb(8,10,12)`, chữ sáng |
+| Dòng so le | `.table-striped>tbody>tr:nth-of-type(odd)>*` | `--bs-table-bg-type:color-mix(in srgb,var(--bs-theme-fg,var(--bs-table-color)) 5%,transparent)` → `rgb(243,243,243)` |
+| Rê chuột | `.table-hover>tbody>tr:hover>*` | cùng cơ chế nhưng `--bs-table-hover-bg-factor:7.5%` |
+| Trạng thái | `span.badge.theme-success` / `.theme-warning` | `.theme-*` đặt `--bs-theme-bg` + `--bs-theme-contrast`; `.badge` đọc hai biến đó nên chữ tự đủ tương phản |
+| Khung phân trang | `nav[aria-label] > ul.pagination.justify-content-center.mb-0` | `.pagination` là flex **không có gap**; `padding-inline-start:0` và `list-style-type:""` |
+| Ô phân trang | `li.page-item > a.page-link` | cao `--bs-pagination-min-height:2.375rem` = **38px**, đệm `0.75rem/.375rem`, bo góc `.5rem`; ô liền nhau nhờ `margin-inline-start:calc(-1*var(--bs-pagination-border-width))` |
+| Ô đang chọn | `.page-item.active > .page-link` | `.page-link.active,.active>.page-link{background-color:var(--bs-theme-bg,var(--bs-primary-bg))}` → `rgb(0,135,254)` |
+| Ô khuyết | `.page-item.disabled > .page-link` | `pointer-events:none`, chữ `--bs-fg-3`, nền `--bs-bg-2` = `rgb(241,242,243)` |
+
+**Kỹ thuật.** `css/style.css` không có một quy tắc hình học nào; bốn khối dưới đây lo phông chữ, vòng
+tiêu điểm, giảm hiệu ứng và chế độ tối.
+
+```css
+/* 1. Phông chữ dùng chung cả repo (giống các bài trước). */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* 2. .page-link đã có sẵn vòng tiêu điểm; riêng huy hiệu học kỳ là span trần. */
+:where(.page-link, .badge-lg):focus-visible {
+  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* 3. .page-link có transition màu, .table-hover đổi nền ngay khi rê chuột. */
+@media (prefers-reduced-motion: reduce) {
+  .page-link,
+  .table-striped > tbody > tr > *,
+  .table-hover > tbody > tr:hover > * {
+    transition: none;
+  }
+}
+
+/* 4. Chế độ tối: thead mang data-bs-theme="dark" nên nền của nó trùng nền .card. */
+@media (prefers-color-scheme: dark) {
+  thead[data-bs-theme="dark"] th {
+    --bs-table-bg: var(--bs-bg-3);
+  }
+}
+```
+
+**Tương tác.** Đã bấm thật từng nút bằng DevTools Protocol trên trang thật và đọc lại lớp + thuộc tính
+ARIA sau mỗi lần bấm:
+
+- **Trạng thái khởi đầu** — `Trước[disabled, aria-disabled=true, tabindex=-1]`,
+  `1[active, aria-current=page]`, `2`, `3`, `Sau[đủ điều kiện bấm]`.
+- **Bấm số trang** — bấm `2`: ô 2 nhận `.active` + `aria-current="page"`, ô 1 trả `aria-current` về
+  `null`, đồng thời `Trước` bật lại (`aria-disabled=false`, `tabindex` bị gỡ). Bấm `3` rồi `1` cho kết quả
+  tương tự.
+- **Bấm Trước / Sau** — từ trang 2, `next` đưa sang 3 và tự tắt `Sau`; ở trang 1, `prev` không đi lùi quá
+  `1` vì hàm kẹp `Math.max(1, …)` / `Math.min(tong, …)`. Đã bấm `next` hai lần liên tiếp: lần thứ hai đứng
+  yên ở trang 3, đúng hành trình mong muốn.
+- **Ô khuyết không nhận chuột** — `.page-link.disabled` có `pointer-events:none` và `tabindex="-1"` nên vừa
+  không bấm được vừa bị bước qua khi Tab.
+- **Bảng cuộn về đầu khi đổi trang** — khối script đặt lại `scrollTop` của `.table-responsive`.
+- **Rê chuột sáng dòng** — phát `Input.dispatchMouseEvent` vào giữa dòng 3: nền dòng đổi
+  `rgb(243,243,243)` → `rgb(238,238,238)` đúng 7.5% `--bs-fg-1`, trong khi dòng 2 bên cạnh giữ nguyên.
+
+**Chi tiết xử lý.**
+
+- **`table-dark` và `text-bg-*` không còn tồn tại ở Bootstrap 6 — kiểm tra trên tệp CSS thật nạp từ CDN
+  (418.457 byte).** Đếm được **0 lần** cho cả hai. Cách duy nhất đảo bảng màu đầu bảng là
+  `data-bs-theme="dark"`, và cơ chế của nó là `color-scheme:dark`: mọi token `light-dark()` trong nhánh
+  `<thead>` tự lật, không cần lớp nào khác.
+- **`.table` của v6 không có `min-width`.** Vì thế bảng không tự "giãn ra" trên màn hẹp; việc xếp chồng
+  là trách nhiệm của lớp riêng `.table-stacked` (và `sm:` … `2xl:`) vốn hoạt động trong
+  `@container (width < 576px)`. Bài này theo đúng đề nên chỉ dùng `table-responsive`: khung cuộn
+  `overflow-x:auto` và bảng giữ nguyên 6 cột.
+- **`container-type:inline-size` trên `.table-responsive` là thật.** Đây là lý do đề gọi khung cuộn là
+  "container query": chính phần tử này khai báo ngữ cảnh truy vấn cho các lớp `*:table-stacked`.
+- **`list-style-type:""` chứ không phải `none`.** Bootstrap 6 xoá dấu đầu dòng của `.pagination` bằng
+  chuỗi rỗng — chi tiết nhỏ nhưng khác v5.
+- **Vì sao các ô phân trang dính liền.** `.pagination` không có `gap`; v6 ghép ô bằng
+  `.page-item:not(:first-child) .page-link{margin-inline-start:calc(-1*var(--bs-pagination-border-width))}`,
+  nên hai đường kẻ kề nhau chồng thành một nét 1px.
+- **Huy hiệu làm nở dòng — và cách sửa.** Dòng bảng cao `8 + 24 + 8 + 1 = 41px`. Nhưng `.badge` là
+  `inline-flex` cao 22px căn theo đường đáy chữ, nên nó đẩy dòng chữ 24px lên **25,8px** và mỗi dòng bảng
+  thành **42px** — lệch 1px/dòng so với ảnh mẫu, tích tụ thành 5px ở dòng cuối. Thêm tiện ích
+  `.align-text-top` vào năm huy hiệu trạng thái (lớp có sẵn trong v6: `.align-text-top{vertical-align:text-top}`)
+  đưa dòng về đúng 41px mà không phải viết quy tắc CSS nào.
+- **HÌNH HỌC ĐÃ ĐO TRÊN ẢNH MẪU.** Ảnh mẫu 892×392px là bản chụp trang ở viewport **1115px** thu còn
+  0,80 lần — ba mốc độc lập cùng cho một hệ số: huy hiệu học kỳ 140px → 112px, chiều rộng chữ đề mục
+  237,8px → 190px, nhịp dòng bảng 41px → 32,8px. Sau khi quy ngược: thẻ `card` **936×421px**, đệm trong thẻ
+  **24px**, hàng tiêu đề cao **30px**, đầu bảng **40,5px**, năm dòng thân **41px**, bảng **886px**
+  (= 960 − 2×12 đệm container − 2×1 viền thẻ − 2×24 đệm trong), thanh phân trang **231×38px** với năm ô rộng **69,7 / 36,2 / 36,2 / 36,2 / 56,7px**.
+  Toàn bộ nằm sẵn trong Bootstrap 6; không cần thêm một dòng CSS định hình nào.
+- **Cổng điểm ảnh.** So bản dựng thu nhỏ về đúng khổ ảnh mẫu: phần chênh trên 24/255 là **5,89%** số điểm
+  ảnh, và dồn hết vào nét chữ (8–11% trong các dải có chữ, 3,5% ở dải phân trang, 0% ở nền trang,
+  0,2% ở dải chân thẻ) — tức giới hạn lượng tử hoá của tấm ảnh mẫu đã thu tỉ lệ, không phải lệch bố cục. Màu phẳng khớp
+  tuyệt đối: nền trang `rgb(246,247,248)`, đầu bảng `rgb(8,10,12)`, dòng so le `rgb(243,243,243)`, dòng
+  thường `rgb(255,255,255)`, huy hiệu xanh lá `rgb(0,177,90)`, huy hiệu vàng `rgb(255,201,0)`, ô đang chọn
+  `rgb(0,135,254)`.
+- **Responsive — đã đo ở 375px và 1115px.** Ở 375px, `.table-responsive` có `scrollWidth 452` so với
+  `clientWidth 301` nên bảng cuộn ngang đúng như đề, còn bản thân trang không tràn
+  (`documentElement.scrollWidth = 375 = innerWidth`). Ở 1115px `scrollWidth == clientWidth == 886px`,
+  không cần cuộn.
+- **Chế độ tối — có một chỗ phải viết tay.** `--bs-bg-body` và màu chữ tự đảo qua `light-dark()`; đo được
+  `body` = `oklch(0.18 0.006 245)`, `.card` = `oklch(0.144 0.0048 245)`. Vấn đề: `thead` đã mang sẵn
+  `data-bs-theme="dark"` nên trong đề tối nó nhận **đúng giá trị nền của `.card`** (đều
+  `oklch(0.144 0.0048 245)`) và hàng đầu bảng hoà vào thẻ. Khối `@media (prefers-color-scheme: dark)` nâng
+  `--bs-table-bg` của `th` lên `--bs-bg-3`, đo lại trên ảnh chụp: header `rgb(45,49,54)` so với dòng thường
+  `rgb(8,10,12)` và dòng so le `rgb(19,21,23)`; chữ header vẫn `oklch(1 0 0)`, các huy hiệu trong bảng giữ
+  `rgb(0,177,90)` + chữ trắng và `rgb(255,201,0)` + chữ `oklch(0.216 0.0072 245)` nên tương phản không giảm.
+- **Tiếp cận.** `lang="vi"`, một `h4` duy nhất làm tên bảng, `scope="col"` cho sáu ô đầu bảng,
+  `aria-label="Phân trang bảng kết quả học tập"` trên `nav`, `aria-current="page"` trên ô đang chọn,
+  `aria-disabled` + `tabindex="-1"` do script cập nhật cho hai ô khuyết, `:focus-visible` vẽ vòng xanh cho
+  `.page-link` và huy hiệu, `prefers-reduced-motion` tắt mọi `transition`, và script là
+  `<script type="module">` nên mặc định đã trễ (`defer`) — không chặn dựng DOM.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào; script nằm gọn trong
+  `index.html` vì đề chỉ liệt kê hai mục nộp là `ex29/index.html` và `ex29/css/style.css`. Vì trang thuần
+  chữ và huy hiệu CSS nên `ex29` không có thư mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`,
+  `ex15`, `ex16`, `ex17`, `ex22`, `ex24`, `ex26`. Cùng Bài 25 → Bài 28, đây là bài cần kết nối mạng ở lần
+  mở đầu để tải CDN.
+
+## Kỹ thuật áp dụng chung cho ex01 - ex29
 
 - **Biến CSS**: mỗi bài có khối `:root`; màu sắc, khoảng cách và bán kính bo góc dùng chung được
   khai báo một lần ở đó rồi tham chiếu bằng `var(…)`, nên chế độ tối chỉ cần ghi đè biến.
@@ -1238,16 +1382,16 @@ trong trang tham gia vào bất kỳ bước nào.**
   và Flexbox. `float` chỉ còn ở những bài đề yêu cầu rõ ảnh chạy trong lòng chữ
   (Bài 02, Bài 03, Bài 04, Bài 07).
 - **Responsive**: mỗi bài tự viết có ít nhất một `@media (max-width: …)` để xếp lại cột trên màn hẹp;
-  riêng **Bài 25**, **Bài 26**, **Bài 27** và **Bài 28** phó phần này cho các breakpoint của Bootstrap 6
+  riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28** và **Bài 29** phó phần này cho các breakpoint của Bootstrap 6
   (576 / 768 / 1024 / 1280 / 1536px).
-- **Dark mode**: 27/28 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
+- **Dark mode**: 28/29 bài có khối `@media (prefers-color-scheme: dark)` và đã chỉnh màu
   chữ trong chế độ tối để bảo đảm tương phản (WCAG AA). Riêng **Bài 22** chuyển đề tài bằng
   nút gạt JavaScript (`:root` ↔ `body.toi`) vì đó chính là nội dung đề bài yêu cầu.
 - **Tiêu điểm bàn phím**: mọi bài có khối `:focus-visible` vẽ lại viền tiêu điểm; Bài 20 cần 13
   selector riêng vì các điều khiển là radio ẩn.
 - **Giảm hiệu ứng**: mọi bài có `@media (prefers-reduced-motion: reduce)` tắt `transition`,
   `animation` và `scroll-behavior` khi hệ thống yêu cầu.
-- **Nạp trang**: 9 bài có JavaScript (12, 13, 14, 15, 16, 17, 22, 26, 27) — bảy bài đầu nạp bằng
+- **Nạp trang**: 10 bài có JavaScript (12, 13, 14, 15, 16, 17, 22, 26, 27, 29) — bảy bài đầu nạp bằng
   `<script src="js/script.js" defer>` để không chặn quá trình dựng DOM; **Bài 26** nạp
   `js/script.js` **sau** thẻ `<script type="module">` của Bootstrap nên tệp nằm cuối `<body>` và
   không cần `defer`; **Bài 27** không có tệp JS riêng mà ghi thẳng một khối
@@ -1257,7 +1401,9 @@ trong trang tham gia vào bất kỳ bước nào.**
   định hướng và drawer hoạt động. **Bài 28** cũng không viết dòng JS nào, mà nạp bundle bằng
   `<script type="module">` (bản 6 là ES module, không còn gán `window.bootstrap`): carousel tự chạy vì
   `data-bs-autoplay="true"` khớp bộ chọn khởi tạo của bundle, còn tab đổi nội dung nhờ
-  `data-bs-toggle="tab"` do handler `click.bs.tab.data-api` xử lý.
+  `data-bs-toggle="tab"` do handler `click.bs.tab.data-api` xử lý. **Bài 29** cũng ghi thẳng JS vào
+  `index.html` dưới dạng `<script type="module">` — không có tệp `js/script.js` vì đề chỉ liệt kê hai mục
+  nộp — và script chỉ đổi lớp/ARIA trên thanh phân trang, không đụng tới nội dung bảng.
 - **JavaScript ES6+**: arrow function cho mọi hàm hỗ trợ và callback
   (`const createCard = (wonder) => { … }`, `.map((wonder) => createCard(wonder))`),
   DOM API (`createElement`, `textContent`, `replaceChildren`) thay vì nối chuỗi `innerHTML`.
@@ -1272,7 +1418,7 @@ trong trang tham gia vào bất kỳ bước nào.**
 - **Metadata**: mọi trang đều có `<title>` và `<meta name="description">`.
 - **Tệp dự án**: `.gitignore` bỏ tệp rác của hệ điều hành và thư mục build;
   `package.json` khai báo metadata cùng script `npm run serve`.
-- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 28 mỗi
+- **Cách viết tài liệu**: Bài 01 → Bài 12 mô tả theo bảng vì chung một khuôn; Bài 13 → Bài 29 mỗi
   bài một mục và **cùng sáu khối**: ảnh chụp, **Mục tiêu.**, **Bố cục.**, **Kỹ thuật.**,
   **Tương tác.**, **Chi tiết xử lý.**
 
@@ -1316,10 +1462,11 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 26 — Form đăng ký CLB Bootstrap 6 | ![Giao diện bài 26](screenshots/ex26.png) |
 | Bài 27 — Card, Dialog & Accordion Bootstrap 6 | ![Giao diện bài 27](screenshots/ex27.png) |
 | Bài 28 — Carousel & Tabs Bootstrap 6 | ![Giao diện bài 28](screenshots/ex28.png) |
+| Bài 29 — Bảng dữ liệu & Phân trang Bootstrap 6 | ![Giao diện bài 29](screenshots/ex29.png) |
 
 Không còn bài nào hiển thị ảnh vỡ: mọi thẻ `<img>` và mọi `background-image` trong
-`ex01` - `ex28` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
-bài 24 và bài 26 là ba bài không có ảnh theo đề.
+`ex01` - `ex29` đều trỏ tới tệp có thật trong thư mục `images/` của chính bài đó. Bài 22,
+bài 24, bài 26 và bài 29 không tham chiếu tệp ảnh nào — riêng Bài 29 là trang bảng thuần chữ và huy hiệu CSS.
 
 ## Quy ước dùng lại tệp ảnh giữa các bài
 
@@ -1342,7 +1489,8 @@ Bài 26 là biểu mẫu thuần nên không có thư mục `images/`; dấu tic
 kỳ quan — `2-son-doong.jpg`, `5-mekong.jpg`, `6-phong-nha.jpg` — cũng sao chép nguyên byte từ
 thư mục ảnh của Bài 11. Bài 28 dùng ba slide đầu của chính bộ đó — `1-vinh-ha-long.jpg`,
 `2-son-doong.jpg`, `3-thac-ban-gioc.jpg` — nên cả ba tệp trong `ex28/images/` trùng từng byte với
-bản ở `ex11/images/`; không có ảnh nào phải tạo mới.
+bản ở `ex11/images/`; không có ảnh nào phải tạo mới. Bài 29 là trang bảng thuần — nội dung hoàn toàn là
+chữ và huy hiệu CSS — nên không có thư mục `images/`.
 
 ## Cài đặt (Installation)
 
@@ -1356,7 +1504,7 @@ cd cse122-2551261024
 Yêu cầu duy nhất là một trình duyệt hiện đại (Chrome, Edge, Firefox). Nếu muốn chạy qua máy chủ
 tĩnh thì cần Python 3 hoặc Node.js để dùng các lệnh ở mục dưới.
 
-Riêng **Bài 25**, **Bài 26**, **Bài 27** và **Bài 28** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu
+Riêng **Bài 25**, **Bài 26**, **Bài 27**, **Bài 28** và **Bài 29** nạp Bootstrap 6.0.0-alpha.2 từ CDN nên lần mở đầu
 cần kết nối mạng; 24 bài còn lại chạy hoàn toàn ngoại tuyến.
 
 ## Cách chạy (Usage)
@@ -1381,6 +1529,12 @@ cần kết nối mạng; 24 bài còn lại chạy hoàn toàn ngoại tuyến.
   đổi đúng ảnh, phím mũi sang phải cũng trượt; hai đầu danh sách nối vòng nên không bị kẹt; ba nút
   Pills đổi đúng khung nội dung và tự cập nhật `aria-selected`; carousel rộng 376 / 676 / 876px ở
   400 / 700 / 1280px.
+- **Bài 29:** cả ba cách đều dùng được — trang cần mạng để tải CDN — đã kiểm chứng bằng DevTools
+  Protocol: bấm `2` rồi `next` hai lần, `prev` hai lần, `3`, `1` — lớp `.active`, `aria-current="page"` và
+  cặp `disabled` / `tabindex="-1"` / `aria-disabled` của hai ô Trước–Sau luôn đúng, ở hai đầu danh sách
+  nút bị kẹp không nhảy quá trang; rê chuột vào dòng 3 làm nền dòng sáng lên `rgb(238,238,238)`; bảng cuộn
+  ngang ở 375px (`scrollWidth 452` > `clientWidth 301`) mà trang không tràn; màu đảo đúng theo
+  `prefers-color-scheme`.
 
 ## Tác giả / Liên hệ (Author / Contact)
 
