@@ -1,0 +1,81 @@
+/* ============================================================
+   Bài 30 — Bảng điều khiển quản trị Admin Dashboard (Bootstrap 6)
+   Sidebar, thẻ thống kê, thanh tiến độ và danh sách chương đều do
+   Bootstrap 6.0.0-alpha.2 dựng. Tệp này chỉ giữ ba thứ framework
+   không tự lo: bề rộng cột trái, chiều cao thanh tiến độ theo thiết
+   kế, cùng vòng tiêu điểm / tắt hiệu ứng / chế độ tối.
+   ============================================================ */
+
+/* 1. Phông chữ dùng chung cả repo (giống các bài trước). */
+:root {
+  --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+}
+
+/* 2. Sidebar rộng cố định 230px. .row > * đặt width:100% nhưng CSS
+   tác giả nằm ngoài @layer của Bootstrap nên thắng mà không cần
+   !important; main.col (flex:1 0 0) tự chiếm phần còn lại. */
+.sidebar {
+  width: 230px;
+}
+
+/* 3. Thanh tiến độ mảnh 6px theo bản thiết kế. Mặc định của v6 là
+   --bs-progress-height:1rem (16px) — quá dày so với mẫu. */
+.progress {
+  --bs-progress-height: 6px;
+}
+
+/* 4. Mục đang chọn phải là dải xanh đặc. v6 không còn .nav-pills ở
+   sidebar: .nav-link.active sơn background-color:var(--bs-theme-bg-subtle,
+   var(--bs-nav-link-active-bg)) với độ đặc hiệu hai lớp, thắng cả
+   .bg-primary một lớp — nên khoá lại nền đặc và chữ trắng ở đây. */
+.sidebar .nav-link.active {
+  background-color: var(--bs-primary-bg);
+  color: var(--bs-white);
+}
+
+/* 5. Rê chuột lên mục không hoạt động: .nav-link:hover đổ nền
+   --bs-nav-link-hover-bg = bg-1, một mảng sáng chói trên nền tối của
+   sidebar. Đổi sang lớp trắng mờ để chỉ gợi độ sâu. */
+.sidebar .nav-link:not(.active):hover {
+  background-color: rgb(255 255 255 / 10%);
+}
+
+/* Accessibility: v6 không vẽ vòng tiêu điểm cho nav-link trần nên bàn
+   phím dễ mất dấu mốc. Nút và liên kết đều cần viền rõ. */
+:where(.sidebar .nav-link, .btn):focus-visible {
+  outline: 2px solid var(--bs-primary-bg);
+  outline-offset: 2px;
+}
+
+/* Accessibility: .progress-bar có transition width .6s và .nav-link có
+   transition màu; tắt hết khi hệ thống yêu cầu giảm chuyển động. */
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar,
+  .sidebar .nav-link,
+  .btn {
+    transition: none;
+  }
+}
+
+/* Chế độ tối: hai lớp màu bị ghim giá trị sáng nên không tự lật.
+   - .bg-inverse đổi sang nền gần trắng nhưng .fg-white vẫn là #fff.
+   - .bg-white trên card-header thành mảng trắng giữa thẻ tối. */
+@media (prefers-color-scheme: dark) {
+  .sidebar {
+    --bs-fg: var(--bs-gray-900);
+  }
+
+  /* .fg-white ghim #fff nên chữ mờ trên sidebar sáng biến mất: đổi sang
+     xám đậm có cùng độ tương phản tương đối. */
+  .sidebar .nav-link:not(.active) {
+    color: rgb(33 37 41 / 60%);
+  }
+
+  .sidebar .nav-link:not(.active):hover {
+    background-color: rgb(0 0 0 / 8%);
+  }
+
+  .card-header.bg-white {
+    --bs-bg: var(--bs-bg-body);
+  }
+}
