@@ -18,7 +18,7 @@
       </div>
 
       <div class="card-body p-7">
-        <form id="dang-ky" class="row g-5" data-bs-validate novalidate>
+        <form id="frmClb" class="row g-5" data-bs-validate novalidate>
 
           <div class="md:col-6 form-field">
             <label class="form-label fw-semibold" for="hoTen">Họ và tên</label>
@@ -27,8 +27,8 @@
           </div>
 
           <div class="md:col-6 form-field">
-            <label class="form-label fw-semibold" for="maSV">Mã sinh viên</label>
-            <input class="form-control" type="text" id="maSV" name="maSV"
+            <label class="form-label fw-semibold" for="maSv">Mã sinh viên</label>
+            <input class="form-control" type="text" id="maSv" name="maSv"
                    placeholder="2251172001" inputmode="numeric" autocomplete="off" required>
           </div>
 
@@ -84,13 +84,14 @@
 
         </form>
 
-        <div class="alert theme-success mt-5 mb-0 d-none" id="ketQua" role="alert"></div>
+        <div class="alert theme-success mt-5 mb-0 d-none" id="ketQua" role="alert"
+             aria-live="polite"></div>
       </div>
 
     </div>
   </main>
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
