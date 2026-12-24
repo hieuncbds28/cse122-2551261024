@@ -2,7 +2,7 @@
 // Chỉ hai việc: chặn trang khi gửi, kiểm tra biểu mẫu bằng API chuẩn rồi
 // kết xuất hộp thông báo; và ẩn thông báo khi người dùng bấm "Nhập lại".
 
-const form = document.getElementById('dang-ky');
+const form = document.getElementById('frmClb');
 const ketQua = document.getElementById('ketQua');
 
 const giaTri = (id) => document.getElementById(id).value.trim();
@@ -30,8 +30,8 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  hien(`Đăng ký thành công: ${giaTri('hoTen')} (${giaTri('maSV')} - ${giaTri('lop')})`
-    + ` / Kỹ năng: ${kyNang()}`);
+  hien(`Đăng ký thành công: ${giaTri('hoTen')} (${giaTri('maSv')} - ${giaTri('lop')})`
+    + ` | Kỹ năng: ${kyNang()}`);
 });
 
 form.addEventListener('reset', () => {
