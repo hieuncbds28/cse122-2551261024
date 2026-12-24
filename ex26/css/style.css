@@ -12,16 +12,22 @@
 /* 2. Mẫu dựng trên phông thân rộng. Đo bằng canvas.measureText: tiêu đề
       "Đăng ký Câu lạc bộ Lập trình Web" rộng 379px ở cỡ 20px chữ đậm —
       Verdana cho 378.5px trong khi phông mặc định của Windows (Segoe UI)
-      chỉ 318px. Để Segoe UI thì mọi nhãn dài ra ngắn lại khác mẫu. */
+      chỉ 318px. Để Segoe UI thì mọi nhãn dài ra ngắn lại khác mẫu.
+      Ba biến màu còn lại là bảng màu riêng của dự án: media query tối đọc
+      qua biến chứ không viết hex trực tiếp, đổi một dòng là cả trang đổi. */
 :root {
   --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
+  --surface-dark: #1b1d21;
+  --border-dark: #33373d;
+  --success-deep: #067a41;
 }
 
 /* 3. Vòng focus bàn phím cho điều khiển biểu mẫu. Bootstrap 6 đã vẽ
       focus-ring riêng cho .form-control/.radio/.check nên ở đây chỉ bổ
       sung cho hai nút bấm. */
 :where(button, a):focus-visible {
-  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
@@ -43,12 +49,12 @@
       đen biến mất trên nền tối. */
 @media (prefers-color-scheme: dark) {
   .card {
-    --bs-card-bg: #1b1d21;
-    --bs-card-border-color: #33373d;
+    --bs-card-bg: var(--surface-dark);
+    --bs-card-border-color: var(--border-dark);
   }
 
   .card-header.bg-success {
-    background-color: #067a41;
+    background-color: var(--success-deep);
   }
 
   select.form-control {
