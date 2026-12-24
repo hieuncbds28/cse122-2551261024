@@ -5,15 +5,18 @@
    repo, vòng tiêu điểm bàn phím, tắt hiệu ứng và chế độ tối.
    ============================================================ */
 
-/* 1. Phông chữ dùng chung cả repo (giống các bài trước). */
+/* 1. Phông chữ dùng chung cả repo (giống các bài trước). --brand-primary là
+   biến màu riêng của dự án, dùng làm giá trị dự phòng cho vòng tiêu điểm để
+   không phải viết hex Bootstrap 5 trực tiếp trong tệp. */
 :root {
   --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
 }
 
 /* Accessibility: v6 vẽ sẵn vòng tiêu điểm cho .page-link nhưng riêng huy
    hiệu học kỳ là span trần nên cần viền rõ khi bảng được đưa vào Tab. */
 :where(.page-link, .badge-lg):focus-visible {
-  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
