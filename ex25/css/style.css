@@ -4,9 +4,16 @@
 
 /* 1. Mẫu dựng trên phông thân rộng (DejaVu Sans của Linux). Khai báo
       lại biến thể của Bootstrap để số đo chữ — và cả cách ngắt dòng
-      trong thẻ — khớp với mẫu trên mọi máy. */
+      trong thẻ — khớp với mẫu trên mọi máy.
+      Bốn biến màu dưới là bảng màu riêng của dự án: mọi chỗ cần màu
+      cứng (kể cả media query tối) đọc qua biến, không viết hex trực
+      tiếp nữa nên chỉ đổi một dòng là cả trang đổi theo. */
 :root {
   --bs-body-font-family: "DejaVu Sans", Verdana, "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
+  --surface-dark: #1b1d21;
+  --border-dark: #33373d;
+  --hairline-dark: #2a2d31;
 }
 
 /* 2. Hàng bắt buộc của đề bài: ba ảnh thẻ luôn cao bằng nhau */
@@ -17,12 +24,32 @@
 
 /* 3. Vòng focus bàn phím cho link và nút */
 :where(a, button):focus-visible {
-  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
-/* 4. Tôn trọng tuỳ chọn giảm chuyển động của hệ thống */
+/* 4. Điều hướng trong trang: các neo #gioi-thieu, #diem-den, #lien-he và
+      ba id thẻ địa danh cuộn tới đúng vị trí, chừa chỗ cho thanh navbar
+      cao ~64px; :target viền xanh để người đọc thấy mình vừa tới đâu. */
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-block-start: 5rem;
+}
+
+.card:target {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* 5. Tôn trọng tuỳ chọn giảm chuyển động của hệ thống */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .nav-link,
   .btn,
   .card {
@@ -30,19 +57,20 @@
   }
 }
 
-/* 5. Chế độ tối: nền và chữ đã tự đổi theo light-dark(), riêng khối
-      Hero dùng bg-white cố định nên phải đỡ lại. */
+/* 6. Chế độ tối: nền và chữ đã tự đổi theo light-dark(), riêng khối
+      Hero dùng bg-white cố định nên phải đỡ lại — cả ba màu lấy từ
+      biến đã khai báo ở :root. */
 @media (prefers-color-scheme: dark) {
   .bg-white {
-    background-color: #1b1d21;
+    background-color: var(--surface-dark);
   }
 
   .card {
-    --bs-card-bg: #1b1d21;
-    --bs-card-border-color: #33373d;
+    --bs-card-bg: var(--surface-dark);
+    --bs-card-border-color: var(--border-dark);
   }
 
   footer {
-    border-block-start: 1px solid #2a2d31;
+    border-block-start: 1px solid var(--hairline-dark);
   }
 }
