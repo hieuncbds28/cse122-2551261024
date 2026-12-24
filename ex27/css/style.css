@@ -13,15 +13,19 @@
 /* 2. Mẫu dựng trên phông Verdana. Đo bằng canvas.measureText ở cỡ 16px:
       "Hang Sơn Đoòng" rộng 136px, "Hệ thống thạch nhũ kỳ ảo bên dòng sông"
       rộng 333px — khớp ảnh mẫu (132px và 328px sau khi quy đổi tỉ lệ), trong
-      khi phông mặc định của Windows (Segoe UI) chỉ cho 122px và 295px. */
+      khi phông mặc định của Windows (Segoe UI) chỉ cho 122px và 295px.
+      Hai biến màu dưới là bảng màu riêng của dự án để media query tối và
+      vòng focus đọc qua biến, không viết hex trực tiếp. */
 :root {
   --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
+  --danger-deep: #b0204a;
 }
 
 /* 3. Vòng focus bàn phím. Bootstrap 6 đã vẽ focus-ring cho .btn-close và
       .accordion-header nên chỉ bổ sung cho hai loại nút còn lại. */
 :where(.btn-solid, .btn-close, summary):focus-visible {
-  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
@@ -48,6 +52,6 @@
       trắng đạt tỉ lệ tương phản AA. */
 @media (prefers-color-scheme: dark) {
   .btn-solid.theme-danger {
-    --bs-btn-bg: #b0204a;
+    --bs-btn-bg: var(--danger-deep);
   }
 }
