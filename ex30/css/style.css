@@ -6,9 +6,15 @@
    kế, cùng vòng tiêu điểm / tắt hiệu ứng / chế độ tối.
    ============================================================ */
 
-/* 1. Phông chữ dùng chung cả repo (giống các bài trước). */
+/* 1. Phông chữ dùng chung cả repo (giống các bài trước). Bốn biến màu
+   tiếp theo là bảng màu riêng của dự án: vòng tiêu điểm, nền rê chuột và
+   chế độ tối đọc qua biến thay vì viết giá trị trực tiếp trong media query. */
 :root {
   --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
+  --tint-on-dark: rgb(255 255 255 / 10%);
+  --shade-on-light: rgb(0 0 0 / 8%);
+  --ink-dim: rgb(33 37 41 / 60%);
 }
 
 /* 2. Sidebar rộng cố định 230px. .row > * đặt width:100% nhưng CSS
@@ -37,19 +43,34 @@
    --bs-nav-link-hover-bg = bg-1, một mảng sáng chói trên nền tối của
    sidebar. Đổi sang lớp trắng mờ để chỉ gợi độ sâu. */
 .sidebar .nav-link:not(.active):hover {
-  background-color: rgb(255 255 255 / 10%);
+  background-color: var(--tint-on-dark);
+}
+
+/* 6. Điều hướng trong trang: bốn mục sidebar trỏ tới #tong-quan, #sinh-vien,
+   #bai-tap, #bao-cao — mỗi neo chừa một khoảng trên đầu để tiêu đề vùng không
+   dính mép trình duyệt khi cuộn tới. */
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-block-start: 1.5rem;
 }
 
 /* Accessibility: v6 không vẽ vòng tiêu điểm cho nav-link trần nên bàn
    phím dễ mất dấu mốc. Nút và liên kết đều cần viền rõ. */
 :where(.sidebar .nav-link, .btn):focus-visible {
-  outline: 2px solid var(--bs-primary-bg);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
 /* Accessibility: .progress-bar có transition width .6s và .nav-link có
    transition màu; tắt hết khi hệ thống yêu cầu giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .progress-bar,
   .sidebar .nav-link,
   .btn {
@@ -68,11 +89,11 @@
   /* .fg-white ghim #fff nên chữ mờ trên sidebar sáng biến mất: đổi sang
      xám đậm có cùng độ tương phản tương đối. */
   .sidebar .nav-link:not(.active) {
-    color: rgb(33 37 41 / 60%);
+    color: var(--ink-dim);
   }
 
   .sidebar .nav-link:not(.active):hover {
-    background-color: rgb(0 0 0 / 8%);
+    background-color: var(--shade-on-light);
   }
 
   .card-header.bg-white {
