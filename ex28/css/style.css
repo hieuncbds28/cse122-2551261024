@@ -25,15 +25,20 @@ h1 {
   margin-block-end: 1.5rem;
 }
 
-/* 4. Phông chữ dùng chung cả repo (giống các bài trước). */
+/* 4. Phông chữ dùng chung cả repo (giống các bài trước). Ba biến màu tiếp
+      theo là bảng màu riêng của dự án: vòng focus, hộp chú thích và viền thẻ
+      trong media query tối đọc qua biến thay vì viết giá trị trực tiếp. */
 :root {
   --bs-body-font-family: Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --brand-primary: rgb(0 135 254);
+  --overlay-dark: color-mix(in oklch, rgb(0 0 0) 68%, transparent);
+  --border-translucent: rgb(255 255 255 / 0.2);
 }
 
 /* Accessibility: v6 vẽ sẵn vòng tiêu điểm cho .btn và .nav-link nhưng
    riêng ô chỉ mục carousel và nút trượt ảnh cần viền rõ trên nền ảnh. */
 :where(.btn-icon, .btn-solid, .nav-link, .carousel-indicators [data-bs-target]):focus-visible {
-  outline: 2px solid var(--bs-primary-bg, #0d6efd);
+  outline: 2px solid var(--bs-primary-bg, var(--brand-primary));
   outline-offset: 2px;
 }
 
@@ -61,10 +66,10 @@ h1 {
   }
 
   .bg-black.bg-opacity-50 {
-    background-color: color-mix(in oklch, var(--bs-black) 68%, transparent);
+    background-color: var(--overlay-dark);
   }
 
   .tab-content {
-    border-color: var(--bs-border-color-translucent, rgb(255 255 255 / 0.2));
+    border-color: var(--bs-border-color-translucent, var(--border-translucent));
   }
 }
