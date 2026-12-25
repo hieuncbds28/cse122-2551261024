@@ -24,9 +24,10 @@ Repository gồm 30 bài tập lập trình web của môn **CSE122**, chia thà
   không viết dòng layout nào; trang sản phẩm du lịch ghép lưới card với hộp thoại `<dialog>` và
   accordion `<details>`; trang trình chiếu ảnh ghép carousel `scroll-snap` với Nav Pills chuyển tab,
   chạy hoàn toàn bằng thuộc tính `data-bs-*` nên không có tệp `js/script.js`; trang bảng kết quả học
-  tập dựng bảng — huy hiệu — phân trang bằng tiện ích và chỉ viết một khối module script cho nút trang;
-  trang bảng điều khiển ghép sidebar `bg-inverse` với lưới `md:col-3`, `progress` và `list-group-flush`,
-  kèm bốn neo trong trang cho menu và một `<dialog>` để nút "Thêm bài tập" thật sự nối được dòng mới.
+  tập dựng bảng — huy hiệu — phân trang bằng tiện ích và tách logic phân trang vào `js/script.js` nạp
+  `defer`; trang bảng điều khiển ghép sidebar `bg-inverse` với lưới `md:col-3`, `progress` và
+  `list-group-flush`, kèm bốn neo trong trang cho menu và một `<dialog>`; logic thêm dòng cũng nằm
+  trong `js/script.js` nạp `defer`.
 
 Mỗi bài là một thư mục độc lập, mở `index.html` là chạy được ngay, không cần build. Ngoài Bài 25,
 Bài 26, Bài 27, Bài 28, Bài 29 và Bài 30 nạp Bootstrap 6 qua CDN theo yêu cầu của đề, 23 bài còn lại tự chứa hoàn toàn bằng HTML
@@ -96,21 +97,24 @@ cse122-2551261024/
 ├── ex26/                # Bài 26 — Form đăng ký CLB Lập trình Web (Bootstrap 6)
 │   ├── index.html       # card header xanh lá, row g-5 + md:col-6, form#frmClb + ô #maSv, alert aria-live
 │   ├── css/style.css    # .club-card 720px, font thân rộng, focus-visible, biến màu trong :root, dark mode
-│   └── js/script.js     # checkValidity + reportValidity, in kết quả vào hộp .alert (nạp bằng defer)
+│   └── js/script.js     # checkValidity + reportValidity, in kết quả vào hộp .alert (đặt cuối body)
 ├── ex27/                # Bài 27 — Trang sản phẩm du lịch: Card, Dialog & Accordion (Bootstrap 6)
-│   ├── index.html       # row g-7 + sm:col-6 lg:col-4, ba card h-100, dialog, details name="acc"
+│   ├── index.html       # row g-7 + sm:col-6 lg:col-4, ba card h-100, dialog, details name="ac"
 │   ├── css/style.css    # .card-img-top 175px, font thân rộng, focus-visible, dark mode
+│   ├── js/script.js     # nghe show.bs.dialog, kiểm tra relatedTarget null rồi đổ nội dung (defer)
 │   └── images/          # 2-son-doong.jpg, 5-mekong.jpg, 6-phong-nha.jpg
 ├── ex28/                # Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
 │   ├── index.html       # carousel scroll-snap + overlay-controls, nav-pills và tab-content
 │   ├── css/style.css    # .container 900px, ảnh carousel 360px, focus-visible, dark mode
 │   └── images/          # 1-vinh-ha-long.jpg, 2-son-doong.jpg, 3-thac-ban-gioc.jpg
 ├── ex29/                # Bài 29 — Bảng kết quả học tập & Phân trang (Bootstrap 6)
-│   ├── index.html       # table-responsive #bang-ket-qua + thead data-bs-theme, badge, pagination neo thật, module script
-│   └── css/style.css    # phông chữ repo, focus-visible, reduced-motion, nền header cho chế độ tối
+│   ├── index.html       # table-responsive #bang-ket-qua + thead data-bs-theme, badge, pagination neo thật
+│   ├── css/style.css    # phông chữ repo, focus-visible, reduced-motion, nền header cho chế độ tối
+│   └── js/script.js     # đổi lớp/ARIA trên thanh phân trang, không đổi hash (nạp bằng defer)
 └── ex30/                # Bài 30 — Bảng điều khiển quản trị (Bootstrap 6)
-    ├── index.html       # aside bg-inverse + nav neo #tong-quan/#sinh-vien/#bai-tap/#bao-cao, row g-5 md:col-3, progress, list-group-flush, dialog #themBaiTap + module script
-    └── css/style.css    # sidebar 230px, progress 6px, khoá nền mục đang chọn, biến màu trong :root, neo cuộn, focus-visible, dark mode
+    ├── index.html       # aside bg-inverse + nav neo #tong-quan/#sinh-vien/#bai-tap/#bao-cao, row g-5 md:col-3, progress, list-group-flush, dialog #themBaiTap
+    ├── css/style.css    # sidebar 230px, progress 6px, khoá nền mục đang chọn, biến màu trong :root, neo cuộn, focus-visible, dark mode
+    └── js/script.js     # nối dòng mới vào #bao-cao khi gửi form trong dialog (nạp bằng defer)
 ```
 Quy ước đặt tên: thư mục và tệp dùng **tiếng Anh, chữ thường, nối bằng dấu gạch ngang**.
 Tên class CSS giữ đúng selector mà bảng "Phân tích cấu trúc" của từng bài đã quy định
@@ -1043,8 +1047,8 @@ viên, email, chọn radio "Bootstrap 6" rồi `form.requestSubmit()`, hộp k�
   nút bấm.
 - **Thứ tự thẻ script.** Bundle của Bootstrap nạp bằng `<script type="module">` như hướng dẫn —
   thiếu `type="module"` thì trình duyệt báo lỗi cú pháp ngay dòng `export` cuối tệp vì bundle 6 phát
-  hành dạng ES module. Bài 26 chỉ dùng tiện ích CSS nên bố cục không phụ thuộc bundle; tệp
-  `js/script.js` đặt cuối `<body>` sau bundle, không cần `defer`, và lấy được biểu mẫu đã dựng xong.
+  hành dạng ES module. Bài 26 chỉ dùng tiện ích CSS nên không cần nạp bundle; tệp
+  `js/script.js` đặt cuối `<body>` và lấy được biểu mẫu đã dựng xong.
 - **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào; bài không có
   ảnh riêng nên thư mục `images/` không tồn tại — chỉ CSS/JS Bootstrap lấy từ CDN, vì vậy cùng Bài
   25 và Bài 27, đây là ba bài cần kết nối mạng ở lần mở đầu.
@@ -1070,7 +1074,7 @@ một dòng layout nào tự viết — tệp CSS chỉ cao tấm ảnh đầu t
 | Thân thẻ | `.card-body` | sẵn là flex cột, `gap:calc(--bs-card-spacer-y*.5)` = 10px, đệm `20px 20px` |
 | Nhãn / mô tả | `h5.card-title` · `p.card-text.fg-3` | `h5` = `--bs-font-size-md` = **16px**; `.fg-3` = `gray-600` (mờ), không phải chữ nhỏ |
 | Nút | `.btn-solid.theme-danger.mt-auto.w-100` | cao 38px (`--bs-btn-input-min-height`), nền lấy từ `--bs-theme-bg` của `.theme-danger` |
-| Accordion | `.accordion.theme-primary.shadow-sm.mt-7` | mỗi mục là `<details class="accordion-item" name="acc">` — đóng/mở do trình duyệt |
+| Accordion | `.accordion.theme-primary#ac` | mỗi mục là `<details class="accordion-item" name="ac">` — đóng/mở do trình duyệt |
 | Đầu mục | `summary.accordion-header` + `svg.accordion-icon` | đệm `1rem 1.25rem`, icon `margin-inline-start:auto`, `[open]` xoay −180° |
 | Hộp thoại | `dialog.dialog#md` | `.dialog` rộng 500px, `::backdrop` tối + blur; `<dialog>` gốc tự lo nền mờ, Esc và tiêu điểm |
 
@@ -1094,14 +1098,15 @@ giảm chuyển động và chế độ tối.
 }
 ```
 
-**Tương tác.** Accordion chạy **hoàn toàn bằng HTML**; chỉ hộp thoại cần đúng bảy dòng script.
+**Tương tác.** Accordion chạy **hoàn toàn bằng HTML**; hộp thoại dùng tệp `js/script.js` nạp `defer`.
 
-- **Accordion một mục mở** — hai `<details>` cùng `name="acc"` nên trình duyệt tự đóng mục kia. Đã
+- **Accordion một mục mở** — hai `<details>` cùng `name="ac"` trong `.accordion.theme-primary#ac` nên trình duyệt tự đóng mục kia. Đã
   kiểm chứng qua DevTools Protocol: gán `.open = true` cho mục 2 → trạng thái `[false, true]`; gán lại
   mục 1 → `[true, false]`. Không có một hàm JS nào trong trang làm việc này.
 - **Hộp thoại theo từng địa danh** — mỗi nút "Chi tiết" mang `data-bs-toggle="dialog"
-  data-bs-target="#md"` kèm `data-title` / `data-info`. Script `type="module"` nghe `show.bs.dialog`
-  trên `#md`, đọc `event.relatedTarget.dataset` rồi đổ vào `#mdTitle` và `#mdBody`. Đã bấm cả ba nút:
+  data-bs-target="#md"` kèm `data-title` / `data-info`. Tệp `js/script.js` nghe `show.bs.dialog`
+  trên `#md`, kiểm tra `event.relatedTarget` trước khi đọc `dataset` rồi đổ vào `#mdTitle` và `#mdBody`;
+  nếu `relatedTarget` là `null`, hàm thoát ngay để tránh lỗi. Đã bấm cả ba nút:
   tiêu đề lần lượt là `Hang Sơn Đoòng` · `Đồng bằng sông Cửu Long` · `Động Phong Nha`, nội dung đúng
   chuỗi mô tả của thẻ. Vì `#mdBody` là khối rỗng được điền động nên nó mang
   `aria-live="polite"`, và `<dialog>` gắn `aria-labelledby="mdTitle"` để trình đọc màn hình gọi đúng
@@ -1113,6 +1118,8 @@ giảm chuyển động và chế độ tối.
   `backdrop-filter` cho `.dialog`.
 
 **Chi tiết xử lý.**
+
+![Kết quả bài 27 — Card, Dialog & Accordion](screenshots/ex27.png)
 
 - **Gần hết class quen thuộc của Bootstrap 5 đã đổi tên — kiểm tra trên tệp CSS thật nạp từ CDN
   (418.457 byte):** `.btn-danger`, `.text-muted`, `.col-sm-6`, `.modal` đều xuất hiện **0 lần**. Ở 6
@@ -1127,7 +1134,10 @@ giảm chuyển động và chế độ tối.
   phải đi qua thuộc tính `data-bs-*` và các sự kiện `show.bs.dialog` / `hide.bs.dialog`.
 - **`event.relatedTarget` của `show.bs.dialog` chính là nút vừa bấm** — đây là chỗ duy nhất để nhét dữ
   liệu theo từng thẻ vào hộp thoại dùng chung, và là lý do script chỉ cần lắng nghe chứ không cần tự
-  mở hộp.
+  mở hộp. Giá trị này có thể là `null`; `js/script.js` kiểm tra và thoát trước khi truy cập `dataset`.
+- **Logic đã tách khỏi `index.html`.** `js/script.js` là script cổ điển nạp bằng `defer`, chạy sau khi
+  DOM dựng xong và đúng sau bundle Bootstrap ES module. Không dùng `type="module"` cho tệp cục bộ để
+  trang vẫn mở được bằng chuột kép đúp qua `file://` mà không gặp giới hạn CORS của module cục bộ.
 - **`.card` ở Bootstrap 6 không còn `margin-bottom`.** Quy tắc `margin-bottom:.75rem` chỉ áp cho
   `.card-group>.card`. Nhờ thế `.mt-7` trên accordion là khoảng cách duy nhất giữa hai khối: đo trên
   ảnh mẫu đúng 24,0px, khớp với `1.5rem`.
@@ -1145,9 +1155,10 @@ giảm chuyển động và chế độ tối.
 - **Ảnh khai báo đúng số đo nội tại, không phải số đo ước lệ.** Ba thẻ từng mang
   `width="640" height="480"` — một cặp tỷ lệ 4:3 generic không trùng tệp nào. Đã đọc khối IHDR của
   chính ba nhị phân để lấy số thật (`336×177`, `342×182`, `343×190`) rồi ghi lại kèm
-  `decoding="async"`. `Runtime.evaluate` xác nhận `width/height === naturalWidth/naturalHeight` trên
+  `decoding="async"` và `loading="lazy"`. `Runtime.evaluate` xác nhận `width/height === naturalWidth/naturalHeight` trên
   cả ba thẻ. `.card-img-top{height:175px;object-fit:cover}` vẫn khoá chiều cao nên ảnh không méo và
-  bố cục giữ nguyên — chỉ khác là trình duyệt giờ tính được tỷ lệ hộp ảnh trước khi tải tệp.
+  bố cục giữ nguyên — chỉ khác là trình duyệt giờ tính được tỷ lệ hộp ảnh trước khi tải tệp và hoãn
+  tải các ảnh ngoài vùng nhìn thấy.
 - **Bảng màu riêng trong `:root`.** `--brand-primary` và `--danger-deep` khai báo một lần ở `:root`;
   vòng `:focus-visible` và media query tối đọc `var(...)` thay vì hex viết thẳng. Render trước/sau
   khi đổi khớp nhau tuyệt đối (0 điểm ảnh khác ở cả chế độ sáng và tối).
@@ -1170,13 +1181,16 @@ giảm chuyển động và chế độ tối.
   ghi `images/5-nekong.jpg` nhưng repo không có tệp nào tên vậy; ảnh tương ứng trong bộ kỳ quan là
   `5-mekong.jpg` (chợ nổi miền Tây) và ảnh mẫu cũng hiển thị đúng bức đó, nên bài giữ tên
   `5-mekong.jpg` theo quy ước đặt tên chữ thường, nối bằng dấu gạch ngang.
-- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào; script nằm gọn
-  trong `index.html` vì đề chỉ liệt kê ba mục cần nộp là `ex27/index.html`, `ex27/css/style.css` và
-  `ex27/images/`. Cùng Bài 25 và Bài 26, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Danh mục nộp gồm
+  bốn mục: `ex27/index.html`, `ex27/css/style.css`, `ex27/js/script.js` và `ex27/images/`. Cùng Bài 25
+  và Bài 26, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
 
 ## Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
 
-![Giao diện bài 28](screenshots/ex28.png)
+![Bài 28 — desktop, sáng](screenshots/ex28.png)
+![Bài 28 — desktop, tối](screenshots/ex28-dark.png)
+![Bài 28 — mobile, sáng](screenshots/ex28-mobile.png)
+![Bài 28 — mobile, tối](screenshots/ex28-mobile-dark.png)
 
 **Mục tiêu.** Trang giới thiệu hành trình du lịch dựng bằng **Bootstrap 6.0.0-alpha.2** nạp qua CDN,
 với đúng hai thành phần đề gọi tên: **Carousel** (bản 6 dựng trên CSS `scroll-snap`, không còn
@@ -1190,8 +1204,8 @@ sau mỗi lớp.
 | Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
 | --- | --- | --- |
 | Nền trang | `body.bg-1.py-9` | `.bg-1` đọc `--bs-bg-1` qua `light-dark()` → `rgb(246,247,248)`; `py-9` = 2rem = 32px |
-| Tiêu đề | `h1.text-center.fg-primary.fw-bold` | `.fg-primary` = `var(--bs-primary-fg)` = `rgb(0,106,201)`; `h1` = `--bs-font-size-3xl` = 40px ở 1280px |
-| Khổ trang | `main.container` | framework chỉ đặt `max-width` theo breakpoint nên `max-width:900px` phải viết tay; lưới nội dung 900 − 2×12 = **876px** |
+| Khổ trang và semantics | `div.container > header + main` | `div.container` giới hạn 900px, bọc cả tiêu đề và nội dung; `main` chứa hai `section`, còn `footer.container` nằm ngoài |
+| Tiêu đề | `header > h1.text-center.fg-primary.fw-bold` | `.fg-primary` = `var(--bs-primary-fg)` = `rgb(0,106,201)`; `h1` = `--bs-font-size-3xl` = 40px ở 1280px |
 | Xoay vòng | `#trinh.carousel.carousel-overlay.slide` | `.carousel` là flex cột **đã có sẵn** `position:relative`; `.carousel-overlay` đổi màu chỉ mục sang `light-dark(white, black)` |
 | Dải ảnh | `.carousel-inner` | flex + `scroll-snap-type:x mandatory`, `overscroll-behavior-x:contain`, `scrollbar-width:none` — hết thời `transform:translate3d` |
 | Từng slide | `.carousel-item.position-relative` | `flex:0 0 calc((100% − (items−1)×gap)/items)` = 100% vì `--bs-carousel-items:1`; `scroll-snap-align:start` |
@@ -1201,7 +1215,7 @@ sau mỗi lớp.
 | Hàng điều khiển | `.carousel-overlay-controls` | `position:absolute; inset-block-end:1rem; inset-inline:1rem; justify-content:space-between` — nút và chỉ mục tự trải đều |
 | Nút trượt | `.btn-icon.btn-subtle.theme-secondary` + `.carousel-icon-prev/next` | icon 16px vẽ bằng `mask-image` từ SVG nhúng trong `--bs-carousel-control-prev/next-icon` |
 | Chỉ mục | `.carousel-indicators [data-bs-target]` | mỗi ô 12×12, `border:1px solid var(--bs-carousel-indicator-bg)`, `background-color:#0000`; `.active` rộng `calc(.75rem×2.5)` = 30px |
-| Thanh pill | `ul.nav.nav-pills` trong `.d-flex.justify-content-center.mt-9` | `.nav-pills` là `inline-flex`, đệm `.25rem`, bo góc `3rem`; mỗi `.nav-link` cao 38px |
+| Thanh pill | `ul.nav.nav-pills.mx-auto` trong `.d-flex.mt-9` | `.nav-pills` là `inline-flex`, `mx-auto` căn giữa trong hàng flex; đệm `.25rem`, bo góc `3rem`, mỗi `.nav-link` cao 38px |
 | Nút tab | `button.nav-link[data-bs-toggle="tab"]` | nền lúc chọn lấy từ `--bs-nav-pills-link-active-bg` = `--bs-primary-bg` = `rgb(0,135,253)` |
 | Khung nội dung | `.tab-content.bg-body.border.p-7.mt-5.rounded.shadow-sm` | `.tab-content>.tab-pane{display:none}` và `.tab-pane.active{display:block}` — cao 74px vì `p-7` (24px) + một dòng chữ 24px + 2px viền |
 
@@ -1312,8 +1326,9 @@ trong trang tham gia vào bất kỳ bước nào.**
   `rgb(255 255 255 / 0.2)` và hex dự phòng `#0d6efd` của vòng focus — nay là
   `--overlay-dark`, `--border-translucent`, `--brand-primary`; `getComputedStyle(document.documentElement)`
   đọc lại đúng `color-mix(in oklch, rgb(0 0 0) 68%, transparent)`. Ba `<img>` của dải ảnh đã có
-  `width`/`height` nội tại từ trước nên đợt này chỉ bổ sung `decoding="async"` cho đồng bộ với Bài 25
-  và Bài 27. Render trước/sau khớp nhau tuyệt đối (0 điểm ảnh khác, sáng lẫn tối).
+  `width`/`height` nội tại từ trước; đợt này giữ nguyên các số đo, bổ sung `decoding="async"` và
+  `loading="lazy"` cho hai ảnh sau (ảnh đầu tải ngay). Render desktop giữ nguyên ngoài footer mới;
+  thay đổi ở mobile là đúng yêu cầu đưa tiêu đề vào khổ container chung.
 - **Chế độ tối.** `--bs-bg-1`, `--bs-bg-body` và màu chữ tự đảo qua `light-dark()`; đo được
   `body` = `oklch(0.18 0.006 245)`, `.tab-content` = `oklch(0.144 0.0048 245)`. Hai chỗ phải viết tay:
   hạ `--bs-carousel-indicator-bg` xuống nền sáng cho nhìn thấy trên ảnh tối, và nâng hộp chú thích từ
@@ -1322,6 +1337,18 @@ trong trang tham gia vào bất kỳ bước nào.**
   cho ba chỉ mục, `aria-current="true"` trên chỉ mục đang bật, `.visually-hidden` cho chữ "Trước"/"Tiếp"
   của nút trượt, `:focus-visible` vẽ vòng xanh cho nút, chỉ mục và `.nav-link`,
   `prefers-reduced-motion` tắt `scroll-behavior:smooth` của dải ảnh và mọi `transition`.
+- **Cấu trúc ngữ nghĩa và khổ chung.** `div.container` bọc `header`, `main` và hai `section`: carousel
+  có `aria-label="Trình chiếu ảnh điểm đến"`, khối tab có `aria-label="Thông tin hành trình"`;
+  `footer.container` đóng vai trò chân trang. Nhờ tiêu đề cùng nằm trong container 900px, mobile
+  nhận đúng đệm ngang 12px và không tràn ngang (`scrollWidth == 375` ở khổ 375px).
+- **Bỏ `justify-content-center` không tồn tại.** Tệp Bootstrap 6.0.0-alpha.2 không định nghĩa tiện
+  ích này. Hàng tab giữ `.d-flex.mt-9`, còn `ul.nav.nav-pills` thêm `mx-auto` để tự căn giữa.
+- **Ảnh ngoài màn đầu vẫn giữ kích thước nội tại.** Ảnh carousel đầu giữ tải ngay; hai ảnh sau thêm
+  `loading="lazy"`, đồng thời giữ `width`/`height` thật và `decoding="async"`. Không thêm JavaScript
+  riêng: carousel và tab vẫn do data-api của Bootstrap xử lý.
+- **Bốn ảnh chứng minh desktop/mobile và sáng/tối.** `screenshots/ex28.png`,
+  `screenshots/ex28-dark.png`, `screenshots/ex28-mobile.png` và `screenshots/ex28-mobile-dark.png`
+  được nhúng trực tiếp trong mục này, không chỉ nằm trong bộ sưu tập ảnh cuối README.
 - **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Cùng Bài 25, Bài 26
   và Bài 27, đây là bài cần kết nối mạng ở lần mở đầu để tải CDN.
 
@@ -1333,11 +1360,12 @@ trong trang tham gia vào bất kỳ bước nào.**
 ba thành phần đề gọi tên: **bảng dữ liệu** (`table table-striped table-hover align-middle` đặt trong
 khung `table-responsive`), **huy hiệu trạng thái** (`badge theme-success` / `theme-warning`) và **thanh
 phân trang** (`pagination` gồm năm ô `page-item`). Đây là bài framework đầu tiên có JavaScript tự viết —
-một khối `<script type="module">` cuối `index.html` — nhưng script chỉ làm đúng việc chuyển trang; mọi
+tệp `js/script.js` nạp bằng `defer` — nhưng script chỉ làm đúng việc chuyển trang; mọi
 đường kẻ, màu nền, hover, bo góc và chiều cao ô đều do framework dựng, không một quy tắc hình học nào
 phải viết tay.
 
-**Bố cục.** Trang chỉ có một khối: thẻ `card` chứa tiêu đề, bảng và thanh phân trang.
+**Bố cục.** Trang có `h1.visually-hidden` làm tên trang, rồi một khối `main.container` chứa thẻ `card`;
+trong thẻ, `header` chứa tiêu đề và học kỳ, còn `section` chứa bảng và thanh phân trang.
 
 | Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
 | --- | --- | --- |
@@ -1345,7 +1373,7 @@ phải viết tay.
 | Khổ trang | `main.container` | `max-width` theo breakpoint: **960px** từ 992px tới 1199px, 1140px từ 1200px; đệm hai bên 12px |
 | Thẻ | `div.card.shadow-sm` | `.card` bo góc `--bs-radius-4`, nền `--bs-bg-body`; `.shadow-sm` = `0 .125rem .25rem` màu bóng đổ |
 | Đệm trong thẻ | `div.card-body.p-7` | `.card-body` là **flex cột** có `gap:calc(--bs-card-spacer-y*.5)` = 10px; `p-7` = 24px |
-| Hàng tiêu đề | `.d-flex.justify-content-between.align-items-center.mb-5` | `mb-5` = 1rem; cộng gap 10px của `.card-body` ⇒ bảng cách tiêu đề 26px |
+| Hàng tiêu đề | `header.d-flex.justify-content-between.align-items-center.mb-5` | `mb-5` = 1rem; cộng gap 10px của `.card-body` ⇒ bảng cách tiêu đề 26px |
 | Đề mục | `h4.fw-bold.mb-0` | `h4` = `--bs-font-size-lg` = `clamp(1.125rem,1rem+.625vw,1.25rem)` = **20px** khi viewport ≥640px |
 | Huy hiệu học kỳ | `span.badge.badge-lg.theme-primary` | `.badge` là `inline-flex`, `min-height:1.375rem`, `border-radius:var(--bs-radius-7)`; `.badge-lg` nâng đệm lên `1rem/.5rem` → **140×30px** |
 | Khung cuộn | `div#bang-ket-qua.table-responsive` | `overflow-x:auto; -webkit-overflow-scrolling:touch; container-type:inline-size` — chính là lý do đề gọi nó là container query |
@@ -1355,7 +1383,7 @@ phải viết tay.
 | Dòng so le | `.table-striped>tbody>tr:nth-of-type(odd)>*` | `--bs-table-bg-type:color-mix(in srgb,var(--bs-theme-fg,var(--bs-table-color)) 5%,transparent)` → `rgb(243,243,243)` |
 | Rê chuột | `.table-hover>tbody>tr:hover>*` | cùng cơ chế nhưng `--bs-table-hover-bg-factor:7.5%` |
 | Trạng thái | `span.badge.theme-success` / `.theme-warning` | `.theme-*` đặt `--bs-theme-bg` + `--bs-theme-contrast`; `.badge` đọc hai biến đó nên chữ tự đủ tương phản |
-| Khung phân trang | `nav[aria-label] > ul.pagination.justify-content-center.mb-0` | `.pagination` là flex **không có gap**; `padding-inline-start:0` và `list-style-type:""` |
+| Khung phân trang | `nav.d-flex[aria-label] > ul.pagination.mx-auto.mb-0` | `nav.d-flex` tạo hàng flex; `.pagination` co theo nội dung và `mx-auto` căn giữa thay tiện ích không tồn tại `justify-content-center` |
 | Ô phân trang | `li.page-item > a.page-link` | cao `--bs-pagination-min-height:2.375rem` = **38px**, đệm `0.75rem/.375rem`, bo góc `.5rem`; ô liền nhau nhờ `margin-inline-start:calc(-1*var(--bs-pagination-border-width))` |
 | Ô đang chọn | `.page-item.active > .page-link` | `.page-link.active,.active>.page-link{background-color:var(--bs-theme-bg,var(--bs-primary-bg))}` → `rgb(0,135,254)` |
 | Ô khuyết | `.page-item.disabled > .page-link` | `pointer-events:none`, chữ `--bs-fg-3`, nền `--bs-bg-2` = `rgb(241,242,243)` |
@@ -1464,13 +1492,16 @@ ARIA sau mỗi lần bấm:
 - **Tiếp cận.** `lang="vi"`, một `h4` duy nhất làm tên bảng, `scope="col"` cho sáu ô đầu bảng,
   `aria-label="Phân trang bảng kết quả học tập"` trên `nav`, `aria-current="page"` trên ô đang chọn,
   `aria-disabled` + `tabindex="-1"` do script cập nhật cho hai ô khuyết, `:focus-visible` vẽ vòng xanh cho
-  `.page-link` và huy hiệu, `prefers-reduced-motion` tắt mọi `transition`, và script là
-  `<script type="module">` nên mặc định đã trễ (`defer`) — không chặn dựng DOM.
-- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào; script nằm gọn trong
-  `index.html` vì đề chỉ liệt kê hai mục nộp là `ex29/index.html` và `ex29/css/style.css`. Vì trang thuần
-  chữ và huy hiệu CSS nên `ex29` không có thư mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`,
+  `.page-link` và huy hiệu, `prefers-reduced-motion` tắt mọi `transition`. Tệp `js/script.js` nạp
+  `defer` nên không chặn dựng DOM và vẫn chạy đúng sau bundle Bootstrap.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Danh mục nộp gồm
+  ba mục: `ex29/index.html`, `ex29/css/style.css` và `ex29/js/script.js`. Vì trang thuần chữ và huy
+  hiệu CSS nên `ex29` không có thư mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`,
   `ex15`, `ex16`, `ex17`, `ex22`, `ex24`, `ex26`. Cùng Bài 25 → Bài 28, đây là bài cần kết nối mạng ở lần
   mở đầu để tải CDN.
+- **Cấu trúc và script đợt sửa.** `h1.visually-hidden` đặt tên trang cho trình đọc màn hình; `header`
+  nhóm tiêu đề với học kỳ; `section` nhóm bảng và phân trang. Phân trang chuyển sang tệp
+  `js/script.js` nạp `defer`; lớp `mx-auto` thay `justify-content-center` không có trong CSS Bootstrap 6.
 
 ## Bài 30 — Bảng điều khiển quản trị: Sidebar, Stat Cards & Progress (Bootstrap 6)
 
@@ -1480,11 +1511,12 @@ ARIA sau mỗi lần bấm:
 thành phần đề gọi tên: **sidebar điều hướng** (`aside.bg-inverse` chứa `ul.nav.flex-column`), **bốn thẻ
 thống kê** (`row.g-5` + `md:col-3` + `card shadow-sm`), **thanh tiến độ** (`progress` / `progress-bar` sơn
 màu bằng `theme-*`) và **danh sách chương** (`list-group.list-group-flush` gắn `badge` trạng thái). Bài này
-nạp Bootstrap qua CDN nên **mọi tương tác đều do engine của framework**: bốn mục menu là neo trong trang
-(`#tong-quan`, `#sinh-vien`, `#bai-tap`, `#bao-cao`), còn nút "Thêm bài tập" mở một `<dialog>` mà chính đề
-gợi ý cho Bài 27 — hộp thoại chỉ thêm ~10 dòng module nội tuyến để nối dòng mới vào danh sách.
+nạp Bootstrap qua CDN nên bố cục và điều hướng do engine framework; bốn mục menu là neo trong trang
+(`#tong-quan`, `#sinh-vien`, `#bai-tap`, `#bao-cao`), còn nút "Thêm bài tập" mở một `<dialog>`.
+Tệp `js/script.js` nạp `defer` chỉ nối dòng mới vào danh sách khi biểu mẫu được gửi.
 
 **Bố cục.** Hai cột nằm trong một `row`: sidebar 230px bên trái, `main.col` chiếm nốt 1050px còn lại.
+Trang có `h1.visually-hidden`; `main` gồm `header` tiêu đề, `section` thống kê và `section` tiến độ theo chương.
 
 | Vùng | Selector trong đề | Cách Bootstrap 6 dựng |
 | --- | --- | --- |
@@ -1632,9 +1664,9 @@ html { scroll-behavior: smooth; }
   một dòng. Cách làm này áp dụng thống nhất cho cả sáu bài ex25 → ex30.
 - **Hộp thoại thêm bài tập không làm hỏng ảnh mẫu.** Vì `<dialog>` đóng có `display:none`, thêm cả khối
   `#themBaiTap` vào cuối `</main>` không dịch chuyển một phần tử nào — render lại 1280×640 khớp 100% bản
-  trước. Khối module nội tuyến chỉ làm ba việc: `preventDefault()`, nối `li.list-group-item` vào `#bao-cao`
-  theo đúng cấu trúc sẵn có, rồi bấm nút `.btn-close` của chính hộp thoại (`form="formThemBaiTap"` cho phép
-  nút nằm ngoài `<form>` vẫn gửi được biểu mẫu).
+  trước. Tệp `js/script.js` nạp `defer` chỉ làm ba việc: `preventDefault()`, nối `li.list-group-item` vào
+  `#bao-cao` theo đúng cấu trúc sẵn có, rồi bấm nút `.btn-close` của chính hộp thoại
+  (`form="formThemBaiTap"` cho phép nút nằm ngoài `<form>` vẫn gửi được biểu mẫu).
 - **Responsive — đã đo ở 375px, 768px và 1280px.** Ở 1280px bốn thẻ xếp một hàng, rộng 238,5px; ở 768px
   `md:col-3` vừa kích hoạt nên vẫn bốn cột nhưng hẹp còn 111px; dưới 768px lưới tự xếp một cột (327px ở
   375px) và `main.col` dồn xuống dưới sidebar vì `.col{flex:1 0 0}` có `min-width:auto` — phần tử không co
@@ -1649,10 +1681,14 @@ html { scroll-behavior: smooth; }
   `<dialog>` gắn `aria-labelledby="themBaiTapTitle"`, hai trường đều có `<label for>` khớp `id`
   (`tenBaiTap` `required`, `chonChuong`), nút đóng và nút "Hủy" là `<button type="button">` có
   `aria-label`/chữ visibly.
-- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Đề chỉ liệt kê hai mục
-  nộp là `ex30/index.html` và `ex30/css/style.css`, và trang thuần chữ + khối màu nên `ex30` không có thư
-  mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`, `ex15`, `ex16`, `ex17`, `ex22`, `ex24`,
-  `ex26`, `ex29`. Đây là bài thứ sáu nối tiếp Bài 25 → Bài 29, tức cũng cần kết nối mạng ở lần mở đầu để tải CDN.
+- **Tự chứa và không `!important`.** `css/style.css` không có lệnh `!important` nào. Danh mục nộp gồm
+  ba mục: `ex30/index.html`, `ex30/css/style.css` và `ex30/js/script.js`. Trang thuần chữ + khối màu nên
+  `ex30` không có thư mục `images/` — cùng trường hợp với `ex01`, `ex09`, `ex10`, `ex15`, `ex16`, `ex17`,
+  `ex22`, `ex24`, `ex26`, `ex29`. Đây là bài thứ sáu nối tiếp Bài 25 → Bài 29, tức cũng cần kết nối mạng ở
+  lần mở đầu để tải CDN.
+- **Cấu trúc ngữ nghĩa đợt sửa.** `h1.visually-hidden` cung cấp tên trang; `header` nhóm tiêu đề và nút
+  thêm; `section#sinh-vien` nhóm bốn thẻ KPI; `section#bai-tap` nhóm tiến độ và danh sách chương. Logic
+  thêm dòng đã tách khỏi HTML sang `js/script.js` nạp `defer`.
 
 ## Kỹ thuật áp dụng chung cho ex01 - ex30
 
@@ -1694,17 +1730,19 @@ html { scroll-behavior: smooth; }
   selector riêng vì các điều khiển là radio ẩn.
 - **Giảm hiệu ứng**: mọi bài có `@media (prefers-reduced-motion: reduce)` tắt `transition`,
   `animation` và `scroll-behavior` khi hệ thống yêu cầu.
-- **Nạp trang**: **12 bài có JavaScript** (12, 13, 14, 15, 16, 17, 22, 25, 26, 27, 29, 30). Bài 12 → Bài 22
-  và Bài 26 đặt code trong tệp `js/script.js` nạp bằng `<script src="js/script.js" defer>`; Bài 25, 27, 29
-  và 30 ghi thẳng một khối `<script type="module">` nội tuyến vì đề chỉ liệt kê `index.html`,
-  `css/style.css` (kèm `images/` ở Bài 25/27) trong danh mục nộp. Các bài còn lại không có JS do bài viết —
-  Bài 20 cố ý làm thuần CSS theo đặc tả.
+- **Nạp trang**: **12 bài có JavaScript** (12, 13, 14, 15, 16, 17, 22, 25, 26, 27, 29, 30). Bài 12 → Bài 17,
+  Bài 22, Bài 27, Bài 29 và Bài 30 đặt code trong tệp `js/script.js` nạp bằng
+  `<script src="js/script.js" defer>`; Bài 26 đặt tệp ở cuối `<body>` nên biểu mẫu đã dựng xong; Bài 25
+  giữ khối `<script type="module">` nội tuyến để khép drawer. Script cục bộ dùng dạng classic + `defer`
+  để mở bằng chuột kép qua `file://` không gặp CORS của ES module cục bộ. Bài 28 không có JS do bài
+  viết; các bài còn lại không có JS.
 - **Sáu bài dùng Bootstrap 6.0.0-alpha.2 (ex25 → ex30)** luôn nạp bundle bằng
   `<script type="module">` — bản 6 là ES module nên không còn gán `window.bootstrap`. Phần việc của JS ở
   từng bài: **Bài 25** thêm ~10 dòng để khép drawer trên màn hẹp sau khi bấm neo (nạp `defer`/`type="module"`
-  đều không đủ vì neo thuộc tính `#…` phải tự xử); **Bài 26** là tệp `js/script.js` kiểm tra biểu mẫu, nay đã
-  có `defer` và chạy đúng sau bundle vì cả hai đều hoãn theo thứ tự tài liệu; **Bài 27** đổ nội dung vào
-  `<dialog>`; **Bài 28** *viết 0 dòng JS*, carousel và tab chạy hoàn toàn bằng data-api
+  đều không đủ vì neo thuộc tính `#…` phải tự xử); **Bài 26** là tệp `js/script.js` đặt cuối `<body>` để
+  kiểm tra biểu mẫu sau khi DOM dựng xong; **Bài 27**, **Bài 29** và **Bài 30** dùng tệp `js/script.js`
+  nạp `defer` cho dialog, phân trang và form thêm bài tập;
+  **Bài 28** *viết 0 dòng JS*, carousel và tab chạy hoàn toàn bằng data-api
   (`data-bs-autoplay="true"`, `data-bs-toggle="tab"`); **Bài 29** chỉ đổi lớp/ARIA trên thanh phân trang;
   **Bài 30** nối một `li.list-group-item` khi gửi biểu mẫu trong dialog. Vì thế số bài có JS tăng từ 10 lên 12
   sau đợt sửa theo góp ý.
@@ -1741,12 +1779,15 @@ Cách xử lý:
   push lên `main`, tức ghi đè lịch sử công khai; và tạo cảm giác "nhiều bước" bằng cách đặt lại
   `GIT_AUTHOR_DATE` thì là dữ kiện giả. Vì vậy hai commit gốc vẫn giữ nguyên, còn toàn bộ các bước sửa đều
   được commit tách từng tệp như trên.
-- **Lịch sử của đợt sửa theo góp ý** gồm 14 commit một-tệp cho `ex25` → `ex30` và `README.md`; xem
+- **Lịch sử của đợt sửa theo góp ý Bài 25–30** gồm 14 commit một-tệp cho `ex25` → `ex30` và `README.md`.
+- **Lịch sử của đợt sửa theo góp ý Bài 27–28, áp dụng tiếp cho Bài 29–30** gồm 12 commit một-tệp:
+  ba tệp mã nguồn bài 27–28, bốn tệp mã nguồn bài 29–30, bốn ảnh bài 28 và README. Xem
   `git log --oneline --name-only` để đối chiếu.
 
 ## Ảnh chụp giao diện
 
-Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như những gì trình duyệt hiển thị.
+Ảnh chính chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng. Bài 28 có thêm bộ ảnh desktop/mobile
+ở cả chế độ sáng và tối để kiểm chứng container chung và footer.
 
 | Bài | Kết quả |
 | --- | --- |
@@ -1783,6 +1824,9 @@ Chụp bằng Chrome ở chiều rộng 1280px, chế độ sáng, đúng như n
 | Bài 26 — Form đăng ký CLB Bootstrap 6 | ![Giao diện bài 26](screenshots/ex26.png) |
 | Bài 27 — Card, Dialog & Accordion Bootstrap 6 | ![Giao diện bài 27](screenshots/ex27.png) |
 | Bài 28 — Carousel & Tabs Bootstrap 6 | ![Giao diện bài 28](screenshots/ex28.png) |
+| Bài 28 — Desktop, tối | ![Bài 28 desktop tối](screenshots/ex28-dark.png) |
+| Bài 28 — Mobile, sáng | ![Bài 28 mobile sáng](screenshots/ex28-mobile.png) |
+| Bài 28 — Mobile, tối | ![Bài 28 mobile tối](screenshots/ex28-mobile-dark.png) |
 | Bài 29 — Bảng dữ liệu & Phân trang Bootstrap 6 | ![Giao diện bài 29](screenshots/ex29.png) |
 | Bài 30 — Bảng điều khiển quản trị Bootstrap 6 | ![Giao diện bài 30](screenshots/ex30.png) |
 
